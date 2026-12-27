@@ -23,13 +23,16 @@ from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
 
+import duckdb
 import psutil
 from fastapi.testclient import TestClient
 
 from secondquery.api import create_app
 from secondquery.fixtures import derive
+from secondquery.ingest import pseudonym
 from secondquery.ledger import MINIMUM, POLICY
 from secondquery.query import OFFICIAL, Question, members
+from secondquery.reference import _birthdays, _diabetes
 from secondquery.study import ROLES, prepare, save_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,17 +158,87 @@ def audited_rows(study):
         check(role in ROLES and total == distinct == last and first == 1, "source_row")
         check(total == kept + removed + rejected, "row_balance")
         audit = study.report["files"][role]
-        counts = (total, kept, removed, rejected, audit["facts"])
+        facts = study.con.execute(f"SELECT count(*) FROM {role}").fetchone()[0]
+        if role == "medications":
+            unique = study.con.execute(
+                "SELECT count(DISTINCT (source_row, ingredient)) FROM medications"
+            ).fetchone()[0]
+            check(facts == unique and facts >= kept, "ingredient_lineage")
+        else:
+            check(facts == kept, "fact_lineage")
+        counts = (total, kept, removed, rejected, facts)
         check(counts == tuple(audit[k] for k in fields), "audit_consistency")
+        errors = study.con.execute(
+            f"""
+            WITH a AS (SELECT * FROM audit WHERE source=?),
+            f AS (SELECT DISTINCT source_row FROM {role})
+            SELECT count(*) FROM a FULL JOIN f USING (source_row)
+            LEFT JOIN a original ON a.representative=original.source_row
+            WHERE a.source_row IS NULL OR a.reasons IS NULL
+               OR (a.disposition='retained') <> (f.source_row IS NOT NULL)
+               OR (a.disposition='retained' AND
+                    (len(a.reasons)<>0 OR a.representative IS DISTINCT FROM a.source_row))
+               OR (a.disposition='rejected' AND len(a.reasons)=0)
+               OR (a.disposition='removed' AND
+                    (a.reasons<>['exact_duplicate'] OR a.representative>=a.source_row
+                     OR original.disposition IS DISTINCT FROM 'retained'))
+        """,
+            [role],
+        ).fetchone()[0]
+        check(errors == 0, "audit_lineage")
         result[role] = dict(zip(fields, counts, strict=True))
     check(set(result) == set(ROLES), "missing_role")
     return {role: result[role] for role in ROLES}
+
+
+def compare_all_dates(original, shifted):
+    """Compare full stores by logical fact. No dates or references leave this check."""
+    columns = {
+        "patients": (("birth", "death"), ("name_ref", "address_ref")),
+        "conditions": (("start_day", "stop_day"), ("code", "encounter_ref")),
+        "medications": (
+            ("start_day", "stop_day"),
+            ("code", "age_years", "payer_ref", "encounter_ref"),
+        ),
+        "observations": (("day",), ("code", "value_num", "unit", "encounter_ref", "category_ref")),
+    }
+    verified = {}
+    with duckdb.connect(config={"threads": 4, "memory_limit": "2GB"}) as db:
+        db.execute("SET max_temp_directory_size='0B'")
+        for alias, path in (("plain", original), ("displaced", shifted)):
+            # ATTACH requires a literal. Both filenames are private scratch files.
+            literal = str(path.resolve()).replace("'", "''")
+            db.execute(f"ATTACH '{literal}' AS {alias} (READ_ONLY)")
+        db.execute("""
+            CREATE TEMP TABLE offsets AS
+            SELECT pid, (s.birth - p.birth)::INTEGER AS delta
+            FROM plain.patients p JOIN displaced.patients s USING(pid,source_row)
+        """)
+        for role, (dates, unchanged) in columns.items():
+            keys = "source_row, pid" + (", ingredient" if role == "medications" else "")
+            mismatch = [f"s.{key} IS DISTINCT FROM p.{key} + delta" for key in dates]
+            mismatch += [f"s.{key} IS DISTINCT FROM p.{key}" for key in unchanged]
+            count, bad = db.execute(f"""
+                SELECT count(*), count(*) FILTER (WHERE
+                    p.pid IS NULL OR s.pid IS NULL OR delta IS NULL
+                    OR abs(delta) NOT BETWEEN 1 AND 182 OR {" OR ".join(mismatch)})
+                FROM plain.{role} p FULL JOIN displaced.{role} s USING ({keys})
+                LEFT JOIN offsets USING(pid)
+            """).fetchone()
+            check(count > 0 and bad == 0, f"{role}_shift")
+            verified[role] = {"facts_checked": count, "date_columns": dates, "consistent": True}
+    return verified
 
 
 def latency(study, source, released):
     """Use the real ASGI stack, SQLite ledger and DuckDB. No external socket."""
     measurements = {}
     questions = {"official": OFFICIAL, "diagnosis": Question(diagnosis=OFFICIAL.diagnosis)}
+    expected = {
+        pseudonym(study.ledger.secret, "patient", pid)
+        for pid in _diabetes(source).intersection(_birthdays(source))
+    }
+    check(members(study.con, questions["diagnosis"]) == expected, "diagnosis_members")
     with TestClient(create_app(study, source), base_url="http://127.0.0.1") as client:
         for label, question in questions.items():
             payload = question.model_dump(exclude_none=True)
@@ -180,10 +253,24 @@ def latency(study, source, released):
                 if label == "official":
                     check(body == released, "receipt_replay")
                 else:
-                    check(body.get("status") in {"released", "withheld"}, "diagnosis_status")
+                    check(
+                        body == {"status": "withheld"}
+                        or (
+                            body.get("status") == "released"
+                            and body.get("count") == len(expected)
+                            and len(expected) >= MINIMUM
+                            and body.get("definition") == question.definition()
+                        ),
+                        "diagnosis_status",
+                    )
+                    if len(samples) == 1:
+                        first = body
+                    check(body == first, "diagnosis_repeat")
             timed = samples[WARMUP:]
             ranked = sorted(timed)
             measurements[label] = {
+                "exact_members_matched": True,
+                "decision": body["status"],
                 "warmup_ms": samples[:WARMUP],
                 "timed_ms": timed,
                 "p50_ms": ranked[math.ceil(CALLS * 0.5) - 1],
@@ -288,6 +375,7 @@ def benchmark(source, scratch, result, checkpoint):
     result["input_bytes"] = sum((source / f"{role}.csv").stat().st_size for role in ROLES)
     result["imports"] = []
     baseline = None
+    shifted_copy = scratch / "displaced.duckdb"
     for label, folder, shift in (
         ("fresh", source, True),
         ("renamed", renamed, True),
@@ -314,6 +402,13 @@ def benchmark(source, scratch, result, checkpoint):
                 "row_audit": record["rows"] == first["rows"],
             }
             check(all(record["same_as_fresh"].values()), "replay")
+        if label == "renamed":
+            shutil.copyfile(state / (record["source_sha256"] + ".duckdb"), shifted_copy)
+        if label == "unshifted":
+            result["stage"] = "date_validation"
+            result["all_dates"] = compare_all_dates(
+                state / (record["source_sha256"] + ".duckdb"), shifted_copy
+            )
         checkpoint()
     result["utility"] = {}
     for name, order in ORDERS.items():
@@ -326,6 +421,7 @@ def benchmark(source, scratch, result, checkpoint):
         result["changed_files"] = sorted(
             k for k in before.keys() | after if before.get(k) != after.get(k)
         )
+        raise BenchmarkError("code_changed")
     result["stage"] = "cleanup"
 
 

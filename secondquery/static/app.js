@@ -64,21 +64,32 @@ async function request(path, body) {
   return response.json();
 }
 
+// This is a display guard for a broken or mismatched local service. Only
+// the server can authorize a release, including its complete history check.
+function validMinimum(value) {
+  return Number.isSafeInteger(value) && value >= 10;
+}
+
 function released(result, minimum = study?.minimum) {
-  return result?.status === "released" && Number.isSafeInteger(result.count)
-    && result.count >= minimum && typeof result.definition === "string"
-    && typeof result.receipt === "string";
+  return validMinimum(minimum) && result?.status === "released"
+    && Number.isSafeInteger(result.count) && result.count >= minimum
+    && typeof result.definition === "string" && result.definition.trim().length > 0
+    && typeof result.receipt === "string" && /^SQ-[0-9A-F]{8}$/.test(result.receipt);
+}
+
+function withheld(result) {
+  return result?.status === "withheld" && Object.keys(result).length === 1;
 }
 
 function fillCatalog(catalog) {
   const option = (label, value) => new Option(label, value);
   $("diagnosis").replaceChildren(
-    option("Any diagnosis", ""),
+    option("No diagnosis filter", ""),
     ...catalog.diagnoses.map((d) => option(d.label + "  ·  SNOMED " + d.code, d.code)),
     option("Other SNOMED code…", "other")
   );
   $("drug").replaceChildren(
-    option("Any medication", ""),
+    option("No drug filter", ""),
     ...catalog.drugs.map((d) => option(d.charAt(0).toUpperCase() + d.slice(1), d))
   );
   const named = document.createElement("optgroup");
@@ -92,7 +103,7 @@ function fillCatalog(catalog) {
     if (lab.label === "LOINC " + lab.code) coded.append(option(lab.code + " · " + lab.unit, lab.code));
     else named.append(option(lab.label + " · " + lab.code, lab.code));
   }
-  $("lab-test").replaceChildren(option("Any lab test", ""));
+  $("lab-test").replaceChildren(option("No lab filter", ""));
   for (const group of [named, coded]) {
     if (group.childElementCount) $("lab-test").append(group);
   }
@@ -154,9 +165,11 @@ picker.addEventListener("keydown", (event) => {
   } else if (event.key === "ArrowUp" && item) {
     event.preventDefault();
     (item.previousElementSibling?.firstElementChild ?? search).focus();
-  } else if (event.key === "Enter" && event.target === search && matches.childElementCount === 1) {
+  } else if (event.key === "Enter" && event.target === search) {
     event.preventDefault();
-    matches.querySelector("button").click();
+    const first = matches.querySelector("button");
+    if (matches.childElementCount === 1) first.click();
+    else first?.focus();
   }
 });
 matches.addEventListener("click", (event) => {
@@ -206,8 +219,10 @@ function syncInputs() {
   $("min-age").disabled = !drug;
   $("timing").disabled = !drug || !lab;
   if ($("timing").disabled) $("timing").value = "any";
+  $("min-days").disabled = $("timing").value !== "custom";
+  $("min-days").parentElement.hidden = $("min-days").disabled;
   $("max-days").disabled = $("timing").value === "any";
-  for (const key of ["min-age", "threshold", "max-days"]) {
+  for (const key of ["min-age", "threshold", "min-days", "max-days"]) {
     if ($(key).disabled) $(key).value = "";
   }
   $("run").disabled = loading || !($("diagnosis").value || drug || lab);
@@ -217,6 +232,7 @@ function syncInputs() {
     field.removeAttribute("aria-errormessage");
   }
   if (!loading && $("run").disabled) formError("Select a diagnosis, medication or lab test.");
+  updatePreview(buildQuestion());
 }
 
 function restore() {
@@ -250,11 +266,49 @@ function buildQuestion() {
     q.threshold = $("threshold").value.trim();
     if (q.drug && $("timing").value !== "any") {
       q.after = true;
-      if ($("timing").value !== "after") q.min_days = Number($("timing").value);
+      if ($("timing").value === "custom") q.min_days = $("min-days").valueAsNumber;
+      else if ($("timing").value !== "after") q.min_days = Number($("timing").value);
       if ($("max-days").value !== "") q.max_days = $("max-days").valueAsNumber;
     }
   }
   return q;
+}
+
+const decimal = /^-?[0-9]{1,14}(?:\.[0-9]{1,10})?$/;
+const code = /^[1-9][0-9]{5,17}$/;
+
+// Only describe the active filters. This preview is local and sends no
+// queries. Never echo free text or an unreviewed code outside its input.
+function updatePreview(q) {
+  const preview = $("preview");
+  const preset = Object.entries(study.question).every(([key, value]) => q[key] === value)
+    && Object.keys(q).length === Object.keys(study.question).length;
+  $("result-heading").textContent = preset ? "Cohort result" : "Edited question";
+  preview.hidden = preset || !Object.keys(q).length;
+  preview.textContent = "";
+  if (preview.hidden) return;
+  const parts = [];
+  if ("diagnosis" in q) {
+    const term = study.catalog.diagnoses.find((item) => item.code === q.diagnosis);
+    parts.push(term ? term.label + " (SNOMED " + term.code + ")" : "Custom diagnosis");
+  }
+  if (q.drug) {
+    const age = q.min_age === undefined ? "any age" : "age " + q.min_age + "+";
+    parts.push("First " + q.drug + " start at " + age);
+  }
+  if (q.lab) {
+    const comparison = $("operator").selectedOptions[0].textContent.trim().split(/\s/)[0];
+    const value = decimal.test(q.threshold) ? comparison + " " + q.threshold + " " + q.unit : "needs a value";
+    const first = q.min_days ?? 1;
+    let timing = "on any date";
+    if (q.after) {
+      if (!Number.isInteger(first)) timing = "needs a first day";
+      else if (q.max_days !== undefined) timing = "on days " + first + "–" + q.max_days + " after start";
+      else timing = "from day " + first + " after start";
+    }
+    parts.push(visibleLab().label + " (" + q.lab + ") " + value + " " + timing);
+  }
+  preview.textContent = parts.join(" · ");
 }
 
 function formError(message, field) {
@@ -267,21 +321,29 @@ function formError(message, field) {
   }
 }
 
+function wholeNumber(id) {
+  const field = $(id);
+  return field.disabled || (field.validity.valid && /^\d*$/.test(field.value));
+}
+
 function validate(q) {
-  if (!$("min-age").validity.valid) {
+  if (!wholeNumber("min-age")) {
     return formError("Enter a whole age from 0 to 130, or leave age blank.", "min-age");
   }
-  if (!$("max-days").validity.valid) {
+  if (!wholeNumber("min-days")) {
+    return formError("Enter a first day from 1 to 36,500 after the medication start.", "min-days");
+  }
+  if (!wholeNumber("max-days")) {
     return formError("Enter 1 to 36,500 whole days, or leave the window open.", "max-days");
   }
   if (q.max_days && q.min_days && q.max_days < q.min_days) {
     return formError("The last day must be on or after the first day.", "max-days");
   }
-  if ("diagnosis" in q && !/^[1-9][0-9]{5,17}$/.test(q.diagnosis)) {
+  if ("diagnosis" in q && !code.test(q.diagnosis)) {
     return formError("Use a 6–18 digit SNOMED code without leading zeros.", "custom-diagnosis");
   }
   if (q.lab && !q.threshold) return formError("Enter a value for the selected lab test.", "threshold");
-  if (q.lab && !/^-?[0-9]{1,14}(?:\.[0-9]{1,10})?$/.test(q.threshold)) {
+  if (q.lab && !decimal.test(q.threshold)) {
     return formError("Enter a number with up to 14 whole digits and 10 decimal places.", "threshold");
   }
   return Boolean(q.diagnosis || q.drug || q.lab);
@@ -331,15 +393,19 @@ async function run(follow = true) {
   submitted = JSON.stringify(q);
   showResult({ status: "pending" });
   try {
-    showResult(await request("/api/count", q));
+    const result = await request("/api/count", q);
+    if (!released(result) && !withheld(result) && result?.status !== "invalid") {
+      throw new Error("Incomplete decision");
+    }
+    showResult(result);
   } catch {
     showResult({ status: "unavailable" });
   } finally {
     busy(false);
   }
-  if (follow && !$("study").hidden && window.matchMedia("(max-width: 880px)").matches) {
+  if (follow && !$("study").hidden && document.activeElement === document.body) {
     $("receipt").focus({ preventScroll: true });
-    $("receipt").scrollIntoView({ block: "start" });
+    $("receipt").scrollIntoView({ block: "nearest" });
   }
 }
 
@@ -348,7 +414,8 @@ async function loadStudy() {
   showResult({ status: "pending" });
   try {
     const data = await request("/api/study");
-    if (!Number.isSafeInteger(data.minimum) || data.minimum < 1) throw new Error("Minimum required");
+    if (!validMinimum(data.minimum) || data.checks?.balanced !== true || data.checks.reference !== true
+        || typeof data.checks.shifted !== "boolean") throw new Error("Study checks required");
     fillCatalog(data.catalog);
     showChecks(data.checks);
     document.querySelectorAll(".minimum").forEach((el) => { el.textContent = data.minimum; });
@@ -382,8 +449,8 @@ const stages = [...document.querySelectorAll("#sequence li")];
 const advance = $("advance");
 const messages = [
   "A released answer now shapes the next check.",
-  "The policy checks the questions together.",
-  "The study history is unchanged."
+  "Subtraction would isolate a small group.",
+  "Both parts of the split meet the minimum. The study history is unchanged."
 ];
 const buttons = ["Begin test", "Check follow-up", "Check wider split", "Run again"];
 let test;
@@ -397,15 +464,23 @@ function renderFaults() {
     const text = document.createElement("div");
     const title = document.createElement("h3");
     const detail = document.createElement("p");
-    row.className = fault.passed ? "fault pass" : "fault fail";
+    row.className = "fault pass";
     title.textContent = fault.label;
-    detail.textContent = fault.passed ? fault.detail : "Check failed. Review the test run.";
+    detail.textContent = fault.detail;
     text.append(title, detail);
-    row.append(icon(fault.passed ? "check" : "cross"), text);
+    row.append(icon("check"), text);
     container.append(row);
   }
-  $("verified").textContent = test.verified ? "Verified" : "Review";
-  $("verified").classList.toggle("fail", !test.verified);
+  $("verified").textContent = "Verified";
+}
+
+function verifiedDemo(data, minimum) {
+  return data?.verified === true && Array.isArray(data.steps) && data.steps.length === 3
+    && released(data.steps[0], minimum) && withheld(data.steps[1]) && released(data.steps[2], minimum)
+    && Array.isArray(data.faults) && data.faults.length === 4
+    && new Set(data.faults.map((fault) => fault?.label)).size === data.faults.length
+    && data.faults.every((fault) => fault?.passed === true && typeof fault.label === "string"
+      && fault.label.trim() && typeof fault.detail === "string" && fault.detail.trim());
 }
 
 async function advanceLab() {
@@ -426,14 +501,11 @@ async function advanceLab() {
     try {
       const minimum = study?.minimum ?? (await request("/api/study")).minimum;
       const data = await request("/api/demo", {});
-      if (!Number.isSafeInteger(minimum) || minimum <= 0 ||
-          data.steps?.length !== stages.length || !Array.isArray(data.faults)) {
-        throw new Error("Incomplete demonstration");
-      }
-      test = { ...data, minimum };
+      if (!verifiedDemo(data, minimum)) throw new Error("Incomplete demonstration");
+      test = data;
       renderFaults();
     } catch {
-      $("step-message").textContent = "The test could not run. Check the local server and retry.";
+      $("step-message").textContent = "Could not verify this test. Check the local server and retry.";
       label.textContent = "Retry test";
       test = undefined;
       return;
@@ -443,12 +515,10 @@ async function advanceLab() {
   }
   const item = stages[stage];
   const answer = test.steps[stage];
-  const status = released(answer, test.minimum) ? "released" : answer?.status === "withheld" ? "withheld" : "unavailable";
-  const result = status === "released" ? formatCount.format(answer.count) + " patients"
-    : status === "withheld" ? "Withheld" : "Unavailable";
-  item.dataset.state = status;
+  const result = answer.status === "released" ? formatCount.format(answer.count) + " patients" : "Withheld";
+  item.dataset.state = answer.status;
   item.querySelector("strong").textContent = result;
-  $("step-message").textContent = result + ". " + (test.verified ? messages[stage] : "Review the test outcome.");
+  $("step-message").textContent = result + ". " + messages[stage];
   stage++;
   label.textContent = buttons[stage];
 }
@@ -462,10 +532,11 @@ const comparisons = document.querySelectorAll("#history-comparison dd");
 let historyResult;
 
 function verifiedHistory(data) {
-  return data?.verified === true && Number.isSafeInteger(data.minimum) && data.minimum > 0
-    && data.steps?.length === 3 && released(data.steps[0], data.minimum)
-    && released(data.steps[1], data.minimum) && data.steps[2]?.status === "withheld"
-    && data.pairwise?.length === 2 && data.pairwise[0] === true && data.pairwise[1] === true;
+  return data?.verified === true && validMinimum(data.minimum)
+    && Array.isArray(data.steps) && data.steps.length === 3 && released(data.steps[0], data.minimum)
+    && released(data.steps[1], data.minimum) && withheld(data.steps[2])
+    && Array.isArray(data.pairwise) && data.pairwise.length === 2
+    && data.pairwise[0] === true && data.pairwise[1] === true;
 }
 
 async function advanceHistory() {
@@ -524,7 +595,7 @@ async function advanceHistory() {
 $("criteria").addEventListener("input", (event) => {
   if (event.target.id === "lab-test") $("threshold").value = "";
   syncInputs();
-  if (submitted !== undefined && submitted !== JSON.stringify(buildQuestion())) {
+  if (submitted !== undefined && (submitted !== JSON.stringify(buildQuestion()) || !event.target.validity.valid)) {
     submitted = undefined;
     showResult({ status: "draft" });
   }

@@ -107,16 +107,26 @@ def derive(source: Path, target: Path, size: int = 40) -> Path:
     return target
 
 
-def add_faults(folder: Path) -> None:
-    """Append three independent observation faults to a generated test folder."""
+def add_faults(folder: Path) -> dict[str, int]:
+    """Return the private ordinal of each injected fault, never its contents."""
     path = folder / "observations.csv"
     if not (folder / _MARKER).is_file() or path.is_symlink() or path.stat().st_nlink != 1:
         raise ValueError("Faults may only be appended to a generated fixture.")
-    columns, example = _template(path)
-    if not example:
-        raise ValueError("A generated observation is required.")
+    columns, _ = _template(path)
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file, strict=True)
+        reader.fieldnames = [key.strip().upper() for key in reader.fieldnames]
+        rows = list(reader)
+    if len(rows) < 2:
+        raise ValueError("Two generated observations are required.")
+    # Use nonqualifying templates from the default example. Accidentally
+    # accepting the high value with the wrong unit would change membership.
+    faults = {
+        "invalid_date": dict(rows[-1], DATE="2020-04-31T10:00:00Z", VALUE="8"),
+        "wrong_unit": dict(rows[-2], UNITS="mg/dL", VALUE="8"),
+        "unknown_patient": dict(rows[-1], PATIENT=_id("orphan", 0), VALUE="8"),
+    }
     with path.open("a", encoding="utf-8", newline="") as file:
         writer = csv.writer(file)
-        writer.writerow(_values(columns, dict(example, DATE="2020-04-31T10:00:00Z")))
-        writer.writerow(_values(columns, dict(example, UNITS="mg/dL")))
-        writer.writerow(_values(columns, dict(example, PATIENT=_id("orphan", 0))))
+        writer.writerows(_values(columns, row) for row in faults.values())
+    return {reason: len(rows) + offset for offset, reason in enumerate(faults, 1)}

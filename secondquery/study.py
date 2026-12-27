@@ -9,7 +9,6 @@ import secrets
 import tempfile
 import threading
 from collections.abc import Callable
-from contextlib import suppress
 from dataclasses import dataclass, field
 from datetime import timedelta
 from pathlib import Path
@@ -22,6 +21,7 @@ from .ingest import ingest, pseudonym, shift_days
 from .ledger import MINIMUM, IntegrityError, Ledger, initialize
 from .query import DIAGNOSES, DRUGS, LABS, OFFICIAL, Question, members
 from .reference import oracle
+from .runtime import check_locations
 
 ROLES = ("patients", "conditions", "medications", "observations")
 
@@ -39,8 +39,11 @@ def workspace(root: Path) -> bytes:
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     key = root / "identity.key"
     ledger = root / "history.sqlite"
-    if key.is_symlink() or ledger.is_symlink():
+    marker = root / "secondquery.workspace"
+    if key.is_symlink() or ledger.is_symlink() or marker.is_symlink():
         raise IntegrityError("Unsafe state link")
+    if marker.exists() and marker.read_bytes() != b"Second Query v1\n":
+        raise IntegrityError("Unknown workspace marker")
     if not key.exists() and not any(p.name != "operator.lock" for p in root.iterdir()):
         with os.fdopen(os.open(key, os.O_EXCL | os.O_CREAT | os.O_WRONLY, 0o600), "wb") as f:
             f.write(secrets.token_bytes(32))
@@ -124,7 +127,9 @@ class Study:
                 ).fetchone()
             ):
                 return {"status": "withheld"}
-            return self.ledger.release(members(self.con, question), question.definition())
+            return self.ledger.release(
+                members(self.con, question), question.definition(), custom_code=question.custom_code
+            )
 
     def close(self):
         self.con.close()
@@ -135,6 +140,7 @@ def prepare(
 ) -> Study:
     """Always parse the requested folder. Publish only a fully checked clinical store."""
     t0 = perf_counter()
+    check_locations(folder, root)
     if progress:
         progress("Checking the four source files")
     fingerprint_before = fingerprint(folder)
@@ -190,6 +196,7 @@ def prepare(
             strict=True,
         )
     )
+    save_text(root / "secondquery.workspace", "Second Query v1\n")
     save_json(root / "audit.json", report)
     con = duckdb.connect(str(final), read_only=True, config={"threads": 4})
     return Study(con, ledger, {"balanced": True, "shifted": shift, "reference": True}, report)
@@ -206,7 +213,8 @@ def demonstration(source: Path) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         folder = derive(source, root / "fixture")
-        add_faults(folder)
+        baseline = oracle(folder)
+        injected = add_faults(folder)
         case = prepare(folder, root / "workspace")
         try:
             questions = [
@@ -214,25 +222,38 @@ def demonstration(source: Path) -> dict:
             ]
             steps = [case.count(q) for q in questions]
             file = case.report["files"]["observations"]
-            rules = file["rules"]
-            invalid = True
-            with suppress(ValidationError):
-                Question.model_validate({"patient": "forbidden"})
-                invalid = False
+            rejected = dict(
+                case.con.execute(
+                    "SELECT source_row, reasons FROM audit "
+                    "WHERE source='observations' AND disposition='rejected'"
+                ).fetchall()
+            )
+
+            def caught(reason):
+                return rejected.get(injected[reason]) == [reason]
+
+            # An empty question would fail even if the model ignored extra fields.
+            invalid = False
+            try:
+                Question.model_validate({**OFFICIAL.model_dump(), "patient": "forbidden"})
+            except ValidationError as exc:
+                invalid = [(e["loc"], e["type"]) for e in exc.errors()] == [
+                    (("patient",), "extra_forbidden")
+                ]
             faults = [
                 {
                     "label": "Wrong lab unit",
-                    "passed": bool(rules.get("wrong_unit")),
+                    "passed": caught("wrong_unit"),
                     "detail": "A result in mg/dL was rejected because HbA1c requires percent.",
                 },
                 {
                     "label": "Impossible date",
-                    "passed": bool(rules.get("invalid_date")),
+                    "passed": caught("invalid_date"),
                     "detail": "31 April was rejected before comparing calendar days.",
                 },
                 {
                     "label": "Unknown patient",
-                    "passed": bool(rules.get("unknown_patient")),
+                    "passed": caught("unknown_patient"),
                     "detail": "An observation without a matching patient was rejected.",
                 },
                 {
@@ -246,6 +267,7 @@ def demonstration(source: Path) -> dict:
                 "faults": faults,
                 "verified": all(f["passed"] for f in faults)
                 and file["rejected"] == 3
+                and oracle(folder) == baseline
                 and [s.get("count") for s in steps] == [20, None, 10]
                 and [s["status"] for s in steps] == ["released", "withheld", "released"],
             }

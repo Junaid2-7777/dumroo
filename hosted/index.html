@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f6">
+  <title>Metformin and HbA1c · Second Query</title>
+  <meta name="description" content="Explore a verified study on synthetic clinical data, change a practice query and see how overlapping counts can expose small groups.">
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/hosted.css">
+  <script src="/static/evidence.js" defer></script>
+  <script src="/static/practice.js" defer></script>
+  <script src="/static/app.js" defer></script>
+  <script src="/static/ui.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="study-icon" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m6 4V6m6 10V9"/></symbol>
+    <symbol id="matrix" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="m8.5 11.5 2.5 2.4 4.5-4.8"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h3m5 0h10M3 18h3m5 0h10M3 12h11m5 0h2"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="8.5" cy="18" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 1 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5c0-1.2.8-2 2-2h9a2 2 0 0 1 2 1"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></symbol>
+    <symbol id="activity" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="lab-icon" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4 19c-.8 1.2 0 2 1 2h14c1 0 1.8-.8 1-2l-6-9V3M7 15h10"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></symbol>
+    <symbol id="paper-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+    <symbol id="terminal-icon" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#study"><img src="/static/mark.svg" alt="" width="38" height="38">Second Query</a>
+      <nav aria-label="Workspace">
+        <a href="#study"><svg aria-hidden="true"><use href="#study-icon"/></svg>Study</a>
+        <a href="#sandbox"><svg aria-hidden="true"><use href="#tune"/></svg>Sandbox</a>
+        <a href="#lab"><svg aria-hidden="true"><use href="#lab-icon"/></svg>Privacy lab</a>
+        <a href="#history"><svg aria-hidden="true"><use href="#matrix"/></svg>History test</a>
+      </nav>
+      <span class="source"><svg aria-hidden="true"><use href="#database"/></svg>Synthetic data</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to view the recorded study and run the practice query. The video and proposal are also available below.</noscript>
+    <section id="study" aria-labelledby="study-title">
+      <div class="heading study-heading">
+        <div>
+          <a class="quiet back-home" href="/"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to overview</a>
+          <h1 id="study-title" tabindex="-1">Metformin and HbA1c</h1>
+          <p>How many patients met all three criteria in the Dumroo synthetic dataset?</p>
+        </div>
+        <div class="study-actions">
+          <a class="secondary" href="/Second-Query.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper-icon"/></svg>Proposal <span class="mono">PDF</span></a>
+          <a class="primary" href="/Second-Query.mp4" id="watch" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#play-icon"/></svg>Watch demo</a>
+        </div>
+      </div>
+      <div class="overview">
+        <section class="measured" aria-labelledby="measured-title">
+          <div class="receipt-top">
+            <h2 id="measured-title" class="eyebrow">Recorded study</h2>
+            <span class="badge" id="official-badge" hidden><svg aria-hidden="true"><use href="#check"/></svg>Released</span>
+          </div>
+          <div class="total-stage">
+            <svg class="traces" aria-hidden="true" viewBox="0 0 320 230" fill="none">
+              <defs><linearGradient id="ink-flow" x1="0" y1="1" x2="1" y2="0">
+                <stop stop-color="#2e9299"/><stop offset=".39" stop-color="#7de8cc"/><stop offset=".8" stop-color="#adfbe4"/><stop offset="1" stop-color="#6ac6e3"/>
+              </linearGradient></defs>
+              <g id="strands" stroke="url(#ink-flow)" stroke-width=".82"></g>
+            </svg>
+            <div id="official-result" role="status">
+              <strong id="official-count">—</strong>
+              <span id="official-measure">Loading result…</span>
+            </div>
+          </div>
+          <p id="official-check"></p>
+          <div class="proof-foot"><span class="mono" id="official-receipt"></span>
+            <button class="quiet" type="button" id="copy-study" hidden><svg aria-hidden="true"><use href="#copy-icon"/></svg><span role="status">Copy result</span></button>
+          </div>
+        </section>
+        <section class="panel criteria-overview" aria-labelledby="rules-heading">
+          <div class="panel-head">
+            <h2 id="rules-heading"><svg aria-hidden="true"><use href="#tune"/></svg>Study criteria</h2>
+            <button type="button" class="quiet" data-info><svg aria-hidden="true"><use href="#book"/></svg>Protocol</button>
+          </div>
+          <ol class="rules">
+            <li><span class="step">01</span><div><h3>Type 2 diabetes</h3><p>SNOMED 44054006 recorded on any date, including after treatment began.</p></div></li>
+            <li><span class="step">02</span><div><h3>First metformin start at age 18 or older</h3><p>Use the earliest prescription, including combination drugs. A later refill cannot replace it.</p></div></li>
+            <li><span class="step">03</span><div><h3>HbA1c strictly above 5.7%</h3><p>At least one LOINC 4548-4 result in percent on a later calendar day. Same-day tests do not qualify.</p></div></li>
+          </ol>
+        </section>
+        <section class="panel benchmarks" aria-labelledby="benchmark-heading" hidden>
+          <div class="panel-head">
+            <h2 id="benchmark-heading"><svg aria-hidden="true"><use href="#activity"/></svg>Benchmark highlights</h2>
+            <span class="environment">Windows 11 <b>·</b> Python 3.14.7</span>
+          </div>
+          <div class="metrics">
+            <div><strong id="fact-count"></strong><h3>Facts checked</h3><p>Consistent date shifts across all four files.</p></div>
+            <div><strong id="test-count"></strong><h3>Python tests passed</h3><p id="lab-coverage"></p></div>
+            <div><strong id="browser-count"></strong><h3>Browser checks passed</h3><p id="browser-detail"></p></div>
+            <div><strong id="sandbox-matches"></strong><h3>Decisions matched</h3><p>Sandbox and Python agreed across 11 query histories.</p></div>
+          </div>
+          <div class="timings">
+            <section>
+              <h3>Same patients and first dates in every run</h3>
+              <table>
+                <caption class="visually-hidden">Preparation time in seconds</caption>
+                <thead><tr><th scope="col">Fresh</th><th scope="col">Renamed folder</th><th scope="col">Shifts off</th></tr></thead>
+                <tbody><tr><td id="time-fresh"></td><td id="time-replay"></td><td id="time-unshifted"></td></tr></tbody>
+              </table>
+              <p id="import-time"></p>
+            </section>
+            <section>
+              <h3>Local API response time</h3>
+              <table>
+                <caption class="visually-hidden">Warm in-process response times in milliseconds</caption>
+                <thead><tr><th scope="col">Query</th><th scope="col">Median</th><th scope="col">95th percentile</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Full study</th><td id="full-median"></td><td id="full-p95"></td></tr>
+                  <tr><th scope="row">Diagnosis only</th><td id="diagnosis-median"></td><td id="diagnosis-p95"></td></tr>
+                </tbody>
+              </table>
+              <p>50 timed requests per query after warmup, measured in process.</p>
+            </section>
+          </div>
+        </section>
+        <section class="panel practice-door" aria-labelledby="practice-heading">
+          <div>
+            <h2 id="practice-heading">Try another question</h2>
+            <p>Change the criteria on a separate set of 40 synthetic cases. The sandbox runs in this tab. The study result stays fixed.</p>
+            <p id="privacy-win"></p>
+          </div>
+          <div class="study-actions">
+            <a href="#sandbox" class="primary">Open sandbox<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#lab" class="quiet"><svg aria-hidden="true"><use href="#shield"/></svg>Explore privacy</a>
+          </div>
+        </section>
+        <section class="panel import-summary" aria-labelledby="import-heading">
+          <div class="panel-head">
+            <h2 id="import-heading"><svg aria-hidden="true"><use href="#database"/></svg>Source rows</h2>
+            <span id="row-total" class="mono"></span>
+          </div>
+          <div class="import-body">
+            <table>
+              <caption class="visually-hidden">Reconciled rows and checked facts in the recorded run</caption>
+              <thead><tr><th scope="col">File</th><th scope="col">Rows</th><th scope="col">Facts</th></tr></thead>
+              <tbody id="file-totals"></tbody>
+            </table>
+            <p id="row-note" role="status"></p>
+          </div>
+        </section>
+      </div>
+      <details class="panel local-steps">
+        <summary><svg aria-hidden="true"><use href="#terminal-icon"/></svg>Reproduce the study locally<svg aria-hidden="true"><use href="#arrow"/></svg></summary>
+        <div>
+          <p>From the project folder, install the requirements and extract the four supplied CSV files outside the repository. Replace the example folder in this command with your own path.</p>
+          <div class="command"><code id="local-command">python -m secondquery --data "path/to/coherent-clinical-data-csv" --no-serve --demo</code>
+            <button type="button" class="quiet" id="copy-command"><svg aria-hidden="true"><use href="#copy-icon"/></svg><span role="status">Copy command</span></button>
+          </div>
+          <p>The Python application imports the files, checks the result against a second calculation and runs both privacy tests. Omit the last two flags to open the full local workbench.</p>
+        </div>
+      </details>
+    </section>
+    <section id="sandbox" aria-labelledby="sandbox-title" hidden>
+      <div class="heading">
+        <div>
+          <h1 id="sandbox-title" tabindex="-1">Query sandbox</h1>
+          <p>Practice on 40 synthetic cases in this tab. The recorded study is separate.</p>
+        </div>
+        <a href="#study" class="secondary">Recorded study<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="workspace">
+        <form class="panel builder" id="builder" autocomplete="off" novalidate>
+          <div class="panel-head">
+            <h2><svg aria-hidden="true"><use href="#tune"/></svg>Query builder</h2>
+            <button class="quiet" type="button" id="reset" disabled><svg aria-hidden="true"><use href="#reset-icon"/></svg>Restore preset</button>
+          </div>
+          <fieldset id="criteria" disabled>
+            <legend class="visually-hidden">Inclusion criteria</legend>
+            <div class="fields">
+              <label for="diagnosis">Diagnosis <small>Any date</small></label>
+              <select id="diagnosis"><option>Loading terms…</option></select>
+              <label for="custom-diagnosis" class="custom" hidden>SNOMED code
+                <input id="custom-diagnosis" type="text" inputmode="numeric" pattern="[1-9][0-9]{5,17}" placeholder="Enter a numeric code" disabled>
+              </label>
+            </div>
+            <div class="pair">
+              <div class="fields">
+                <label for="drug">Medication</label>
+                <select id="drug"><option>Loading terms…</option></select>
+              </div>
+              <div class="fields">
+                <label for="min-age">Age at first start</label>
+                <div class="with-unit"><input id="min-age" type="number" min="0" max="130" inputmode="numeric" placeholder="Any" aria-describedby="age-unit"><span id="age-unit">years or older</span></div>
+              </div>
+            </div>
+            <div class="lab-fields">
+              <div class="fields">
+                <div class="lab-label">
+                  <label for="lab-test">Lab test</label>
+                  <button type="button" id="find-lab" aria-haspopup="dialog" aria-label="Find lab test"><svg aria-hidden="true"><use href="#search-icon"/></svg>Find</button>
+                </div>
+                <select id="lab-test" aria-describedby="lab-detail"><option>Loading terms…</option></select>
+                <p id="lab-detail" hidden></p>
+              </div>
+              <div class="fields">
+                <label for="operator">Comparison</label>
+                <select id="operator">
+                  <option value="gt">&gt; &nbsp; Above</option>
+                  <option value="gte">≥ &nbsp; At least</option>
+                  <option value="lt">&lt; &nbsp; Below</option>
+                  <option value="lte">≤ &nbsp; At most</option>
+                  <option value="eq">= &nbsp; Equal to</option>
+                </select>
+              </div>
+              <div class="fields">
+                <label for="threshold">Value</label>
+                <div class="with-unit"><input id="threshold" type="text" inputmode="decimal" placeholder="Value" required aria-describedby="unit"><span id="unit"></span></div>
+              </div>
+            </div>
+            <div class="pair">
+              <div class="fields">
+                <label for="timing">Lab timing</label>
+                <select id="timing">
+                  <option value="after">After first medication day</option>
+                  <option value="30">At least 30 days after start</option>
+                  <option value="90">At least 90 days after start</option>
+                  <option value="custom">Custom first day…</option>
+                  <option value="any">Any date</option>
+                </select>
+                <label for="min-days" class="custom" hidden>First day after start
+                  <input id="min-days" type="number" min="1" max="36500" required inputmode="numeric" placeholder="1 to 36,500" disabled>
+                </label>
+              </div>
+              <div class="fields">
+                <label for="max-days">Within</label>
+                <div class="with-unit"><input id="max-days" type="number" min="1" max="36500" inputmode="numeric" placeholder="No limit" aria-describedby="period-unit"><span id="period-unit">days</span></div>
+              </div>
+            </div>
+          </fieldset>
+          <p class="preview" id="preview" hidden></p>
+          <p class="error" id="form-error" role="alert" hidden></p>
+          <div class="form-footer">
+            <span><svg aria-hidden="true"><use href="#lock"/></svg>Counts only</span>
+            <button class="primary" id="run" type="submit" disabled><span>Run query</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </form>
+        <div class="sidebar">
+          <section class="receipt" aria-labelledby="result-heading" id="receipt" tabindex="-1">
+            <div class="receipt-top">
+              <h2 id="result-heading" class="eyebrow">Cohort result</h2>
+              <span id="badge" class="badge" hidden></span>
+            </div>
+            <svg class="weave" aria-hidden="true" viewBox="0 0 220 165" fill="none">
+              <defs><linearGradient id="ribbon" x1="0" x2="1" y1="0" y2="0.75">
+                <stop stop-color="#69f1ca"/><stop offset=".56" stop-color="#79d2d5"/><stop offset="1" stop-color="#349a98"/>
+              </linearGradient></defs>
+              <g id="filaments" stroke="url(#ribbon)" stroke-width=".85"></g>
+            </svg>
+            <div class="answer" id="answer" aria-live="polite" aria-atomic="true">
+              <div class="stat"><strong id="count">Checking…</strong><span id="measure"></span></div>
+              <p id="definition"></p>
+            </div>
+            <div class="receipt-bottom">
+              <span id="receipt-id" class="mono"></span>
+              <button id="copy" type="button" hidden><svg aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy result</span></button>
+              <button id="retry" type="button" hidden>Retry</button>
+            </div>
+          </section>
+          <section class="panel quality sandbox-notes" aria-labelledby="check-title">
+            <h2 id="check-title"><svg aria-hidden="true"><use href="#activity"/></svg>About these practice cases</h2>
+            <p>Each case has a first prescription at age 17 or 35 and one HbA1c reading on day 30 or 120. The examples use the supplied file templates.</p>
+            <p>Keep at least 10 people in each group created by released answers. History lasts for this page session. Restoring the preset keeps it.</p>
+            <p id="sandbox-parity"></p>
+            <ul id="checks" hidden>
+              <li>Source rows reconciled <span id="balanced">Checking</span></li>
+              <li>Consistent date shifts <span id="shifted">Checking</span></li>
+              <li>Independent preset match <span id="reference">Checking</span></li>
+            </ul>
+            <a href="#lab" class="lab-link"><svg aria-hidden="true"><use href="#shield"/></svg>Explore the privacy checks<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section id="lab" aria-labelledby="lab-title" hidden>
+      <div class="heading">
+        <div>
+          <h1 id="lab-title" tabindex="-1">Privacy lab</h1>
+          <p>Replay a verified local run to see how one answer affects the next.</p>
+        </div>
+        <a class="secondary" href="#study">Back to study<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="workspace">
+        <div class="panel experiment">
+          <div class="lab-intro">
+            <div class="eyebrow"><svg aria-hidden="true"><use href="#lab-icon"/></svg>Isolated test replay</div>
+            <h2>Three questions. One release history.</h2>
+            <p>Subtracting two large counts can reveal a small group. On a separate synthetic population, keep diabetes and first metformin use at age 18+ fixed. Vary only the later HbA1c threshold.</p>
+          </div>
+          <ol id="sequence" class="sequence">
+            <li><span class="step">01</span><div><h3>Initial count</h3><p>HbA1c above 5.7%.</p></div><strong></strong></li>
+            <li><span class="step">02</span><div><h3>Close follow-up</h3><p>HbA1c above 6%.</p></div><strong></strong></li>
+            <li><span class="step">03</span><div><h3>Wider split</h3><p>HbA1c above 7%.</p></div><strong></strong></li>
+          </ol>
+          <div class="lab-footer">
+            <p role="status" id="step-message">The study history is unchanged.</p>
+            <button type="button" id="advance" class="primary"><span>Begin test</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="sidebar">
+          <section class="panel faults" aria-labelledby="fault-title">
+            <div class="panel-head">
+              <h2 id="fault-title"><svg aria-hidden="true"><use href="#shield"/></svg>Bad input tests</h2>
+              <span id="verified" class="mono"></span>
+            </div>
+            <div id="fault-body" aria-live="polite">
+              <p>Begin the test to inspect how the pipeline handles invalid inputs.</p>
+            </div>
+          </section>
+          <section class="note">
+            <h2>What the check covers</h2>
+            <p>A new answer must leave at least <span class="minimum">10</span> people in every nonempty group formed by released questions. This can block useful queries too.</p>
+            <p>Refusals and outside information can still give clues. The rule applies to one dataset at a time.</p>
+            <a href="#history" class="quiet"><svg aria-hidden="true"><use href="#matrix"/></svg>Try the history test<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section id="history" aria-labelledby="history-title" hidden>
+      <div class="heading">
+        <div>
+          <h1 id="history-title" tabindex="-1">History test</h1>
+          <p>Replay a verified local run where two separate checks miss a small group.</p>
+        </div>
+        <a class="secondary" href="#lab">Back to lab<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="workspace" id="history-workspace" data-step="0">
+        <div class="panel experiment">
+          <div class="lab-intro">
+            <div class="eyebrow"><svg aria-hidden="true"><use href="#lab-icon"/></svg>Isolated test replay</div>
+            <h2>What a pairwise check can miss</h2>
+            <p>Compare C with each earlier answer, then with both together. This test uses a separate synthetic population.</p>
+          </div>
+          <ol id="history-questions" class="sequence">
+            <li><span class="step">A</span><div><h3>Diabetes diagnosis</h3><p>Recorded on any date</p></div><strong></strong></li>
+            <li><span class="step">B</span><div><h3>Metformin prescription</h3><p>At any age</p></div><strong></strong></li>
+            <li><span class="step">C</span><div><h3>HbA1c above 5.7%</h3><p>Measured on any date</p></div><strong></strong></li>
+          </ol>
+          <div class="lab-footer">
+            <p role="status" id="history-message">This test leaves the study history unchanged.</p>
+            <button type="button" id="history-advance" class="primary"><span>Begin test</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <section class="panel matrix-panel" aria-labelledby="matrix-title">
+          <div class="panel-head">
+            <h2 id="matrix-title"><svg aria-hidden="true"><use href="#matrix"/></svg>Groups formed by A and B</h2>
+          </div>
+          <div class="matrix-body">
+            <table id="matrix-table">
+              <caption>Rows show a diabetes diagnosis (A). Columns show a metformin prescription (B).</caption>
+              <thead><tr>
+                <td></td>
+                <th scope="col">B · Yes</th>
+                <th scope="col">B · No</th>
+              </tr></thead>
+              <tbody>
+                <tr><th scope="row">A · Yes</th><td>Both</td><td>A only</td></tr>
+                <tr><th scope="row">A · No</th><td>B only</td><td>Neither</td></tr>
+              </tbody>
+            </table>
+            <p>A pairwise check sees only whole rows or columns. The full history also checks how C splits each cell.</p>
+          </div>
+          <div class="comparison">
+            <h3>Would the check permit C?</h3>
+            <dl id="history-comparison">
+              <div><dt>After A alone</dt><dd>Pending</dd></div>
+              <div><dt>After B alone</dt><dd>Pending</dd></div>
+              <div><dt>After both A and B</dt><dd>Pending</dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </section>
+    <footer><span>Dumroo Hackathon 2026<span class="scope"> <b>·</b> Problem 3</span></span><button class="quiet" type="button" data-info>Release policy <svg aria-hidden="true"><use href="#arrow"/></svg></button></footer>
+  </main>
+  <dialog id="movie" aria-labelledby="movie-title">
+    <div class="panel-head">
+      <h2 id="movie-title">Second Query demo</h2>
+      <form method="dialog"><button aria-label="Close video" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+    </div>
+    <video controls playsinline preload="none" src="/Second-Query.mp4" aria-label="Narrated local workbench demonstration with on-screen captions"></video>
+    <a class="quiet" href="/Second-Query.mp4">Open video file <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </dialog>
+  <dialog id="lab-picker" aria-labelledby="picker-title">
+    <div class="panel-head">
+      <h2 id="picker-title"><svg aria-hidden="true"><use href="#search-icon"/></svg>Find a lab test</h2>
+      <form method="dialog"><button aria-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+    </div>
+    <div class="picker-search">
+      <label for="lab-search">Name, LOINC code or unit</label>
+      <input id="lab-search" type="search" autocomplete="off" spellcheck="false" autofocus placeholder="Search the lab catalog" aria-controls="lab-matches" aria-describedby="picker-help">
+      <span class="visually-hidden" id="picker-help">Browse with the up and down arrows. Enter selects a single match or moves to the first of several. Press Enter on a test to select it, or Escape to close.</span>
+      <p id="match-message" role="status"></p>
+    </div>
+    <ul id="lab-matches" aria-label="Matching lab tests"></ul>
+  </dialog>
+  <dialog id="protocol" aria-labelledby="protocol-title">
+    <div class="panel-head">
+      <h2 id="protocol-title">Study protocol</h2>
+      <form method="dialog"><button aria-label="Close" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+    </div>
+    <div class="prose">
+      <h3>Study question</h3>
+      <p>How many patients with type 2 diabetes were at least 18 at their first recorded metformin start and had an HbA1c above 5.7% on a later day?</p>
+      <h3>Counting rules</h3>
+      <ul>
+        <li>Count each patient once. Diabetes (SNOMED 44054006) may be recorded on any date.</li>
+        <li>Use the earliest start across metformin formulations, including combination drugs. A later refill cannot replace an earlier start.</li>
+        <li>Compare age on the original calendar date. For the study question, HbA1c (LOINC 4548-4) must be in percent, strictly above 5.7 and on a later calendar day. A same-day test never qualifies.</li>
+      </ul>
+      <h3>Browser sandbox</h3>
+      <p>Only the 40 practice cases respond to edits here. This browser simulation has no file upload or persistent clinical database. The privacy lab and history test replay separate recorded experiments.</p>
+      <p>An omitted filter requires no record of that type. Age applies only to the first medication start. Removing the medication clears age and follow-up timing. Removing the lab clears its value and timing. Both ends of a follow-up window are inclusive. Day 1 is the next calendar day.</p>
+      <h3>Release policy</h3>
+      <p>Withhold counts below <span class="minimum">10</span>. Every new answer must also preserve that minimum in each nonempty group formed by previous releases on this dataset. Restoring the study question does not clear the release history.</p>
+      <p>Uncertain medication evidence can also prevent a release. The same message covers all refusals. Denials can still reveal information. This safeguard has no formal differential privacy guarantee.</p>
+      <p>The SQ label identifies a question under the release policy. It does not certify the dataset or count.</p>
+      <h3>Study checks</h3>
+      <p>The local study accounted for every row, shifted each person’s dates together and independently verified the qualifying group and first prescription dates. These checks apply to the recorded study only.</p>
+      <p class="credit">MITRE Coherent Data Set, Dumroo synthetic subset · CC BY 4.0. Records are normalized and pseudonymized for this exercise.</p>
+    </div>
+  </dialog>
+</body>
+</html>

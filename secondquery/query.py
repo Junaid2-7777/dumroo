@@ -60,12 +60,24 @@ class Question(BaseModel):
     def exact_threshold(cls, v: object) -> str | None:
         if v is None:
             return None
-        if type(v) not in (str, int, Decimal) or not re.fullmatch(
-            r"-?[0-9]{1,14}(?:\.[0-9]{1,10})?", str(v)
-        ):
+        if type(v) is Decimal:
+            # JSON numbers may arrive as 1E-10. Check the fixed-point bounds
+            # before formatting so a huge exponent cannot expand in memory.
+            if not v.is_finite() or v.adjusted() > 13 or v.as_tuple().exponent < -10:
+                raise ValueError("Outside decimal precision")
+            text = format(v, "f")
+        elif type(v) in (str, int):
+            text = str(v)
+        else:
             raise ValueError("Expected decimal")
-        n = Decimal(v)
-        return format(n.normalize(), "f") if n else "0"
+        if not re.fullmatch(r"-?[0-9]{1,14}(?:\.[0-9]{1,10})?", text):
+            raise ValueError("Expected decimal")
+        n = Decimal(text)
+        if not n:
+            return "0"
+        # Decimal.normalize() applies the ambient context and can round a threshold.
+        canonical = format(n, "f")
+        return canonical.rstrip("0").rstrip(".") if "." in canonical else canonical
 
     @model_validator(mode="after")
     def combination(self) -> Self:
@@ -85,10 +97,15 @@ class Question(BaseModel):
                 raise ValueError("Incomplete or incompatible laboratory predicate")
         return self
 
+    @property
+    def custom_code(self) -> str | None:
+        """Unreviewed matching code. Never copy caller-supplied digits into a label."""
+        return self.diagnosis if self.diagnosis not in DIAGNOSES else None
+
     def definition(self) -> str:
         parts = []
         if self.diagnosis:
-            name = DIAGNOSES.get(self.diagnosis, f"SNOMED {self.diagnosis}")
+            name = DIAGNOSES.get(self.diagnosis, "Custom SNOMED diagnosis")
             parts.append(f"{name} at any time")
         if self.drug:
             phrase = f"First {self.drug} start"

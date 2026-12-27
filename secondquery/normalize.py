@@ -254,6 +254,12 @@ _STRENGTH = re.compile(
     r"(?<![a-z])(?:mg|unt|mcg|g|meq|ml|units?)\s*/\s*"
     r"(?:(?:[0-9]+(?:\.[0-9]+)?\s*)?ml|hr|day|g|gm|actuat|h|liter|m2)\b"
 )
+# A product field containing an instruction or a denial cannot establish an
+# exposure. Keep identified terms for the affected-question guard.
+_AMBIGUOUS = re.compile(
+    r"\b(?:no|not|non|never|without|free|or|unknown|avoid|allergic|allergy|"
+    r"hold|held|stop|stopped|discontinue[ds]?|contraindicated)\b"
+)
 
 
 def medication(code: str, description: str) -> tuple[tuple[str, ...], str]:
@@ -269,9 +275,9 @@ def medication(code: str, description: str) -> tuple[tuple[str, ...], str]:
         return expected, "code_only"
     names = {name for term in _TERM.findall(label) for name in _ALIASES[term]}
     # Protect strength denominators and fixed package numbers (e.g. 1+50).
-    product = re.sub(r"(?<=\d)[+/](?=\d)", " ", _STRENGTH.sub(" ", label))
-    parts = re.split(r"[+/]|\band\b", product)
-    unresolved = any(not _TERM.search(part) for part in parts)
+    product = re.sub(r"(?<=\d)[+/,](?=\d)", " ", _STRENGTH.sub(" ", label))
+    parts = re.split(r"[+/&,;|]|\b(?:and|plus|with)\b", product)
+    unresolved = bool(_AMBIGUOUS.search(label)) or any(not _TERM.search(part) for part in parts)
     if expected:
         if set(expected) == names and not unresolved:
             return expected, "reviewed_product"

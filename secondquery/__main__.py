@@ -17,7 +17,7 @@ from .history_test import history_test
 from .ingest import IngestionError
 from .ledger import IntegrityError
 from .query import OFFICIAL
-from .runtime import InUse, loopback, operator_lease
+from .runtime import InUse, check_locations, loopback, operator_lease
 from .study import ROLES, demonstration, prepare, save_json, save_text
 
 
@@ -25,21 +25,62 @@ def _progress(message: str) -> None:
     print(f"  {message}…", file=sys.stderr, flush=True)
 
 
+class SafeArguments(argparse.ArgumentParser):
+    """Do not echo unknown fields, option values or filesystem paths."""
+
+    def error(self, message):
+        self.exit(
+            2, json.dumps({"status": "invalid", "check": "Check options with --help."}) + "\n"
+        )
+
+
+def _invalidate(root: Path):
+    marker = root / "secondquery.workspace"
+    if marker.is_symlink():
+        raise IntegrityError("Unsafe workspace marker")
+    if marker.exists():
+        if not marker.is_file() or marker.read_bytes() != b"Second Query v1\n":
+            raise IntegrityError("Unknown workspace marker")
+    else:
+        # A filename alone is insufficient evidence of legacy ownership.
+        audit = root / "audit.json"
+        if not audit.is_file() or audit.is_symlink():
+            return
+        try:
+            legacy = json.loads(audit.read_text(encoding="utf-8"))
+        except (ValueError, RecursionError):
+            return
+        if not isinstance(legacy, dict):
+            return
+        digest = legacy.get("input_sha256")
+        if not (
+            isinstance(digest, str)
+            and len(digest) == 64
+            and all(c in "0123456789abcdef" for c in digest)
+            and (root / (digest + ".duckdb")).is_file()
+            and isinstance(legacy.get("files"), dict)
+            and set(legacy["files"]) == set(ROLES)
+            and legacy.get("reference") == {"same_members": True, "same_index_dates": True}
+        ):
+            return
+    for name in ("receipt.json", "audit.json"):
+        save_json(root / name, {"status": "unavailable"})
+    if (root / "audit.html").exists():
+        save_text(
+            root / "audit.html",
+            "<!doctype html><title>Study unavailable</title>"
+            "<p>The last import did not complete. No current report is available.</p>",
+        )
+
+
 def run(args) -> int:
     root = args.state
+    check_locations(args.data, root)
     interactive = not args.no_serve and sys.stderr.isatty()
     with loopback(args.port) if not args.no_serve else nullcontext() as sock, operator_lease(root):
         # A failed refresh must not leave prior operator reports looking current.
         # Invalidate only known reports in an existing workspace under its lease.
-        if (root / "identity.key").is_file() or (root / "history.sqlite").is_file():
-            for name in ("receipt.json", "audit.json"):
-                save_json(root / name, {"status": "unavailable"})
-            if (root / "audit.html").exists():
-                save_text(
-                    root / "audit.html",
-                    "<!doctype html><title>Study unavailable</title>"
-                    "<p>The last import did not complete. No current report is available.</p>",
-                )
+        _invalidate(root)
         for role in ROLES:
             path = args.data / f"{role}.csv"
             if not path.is_file() or path.is_symlink():
@@ -81,7 +122,9 @@ def run(args) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Second Query · synthetic clinical counts")
+    parser = SafeArguments(
+        description="Second Query · synthetic clinical counts", allow_abbrev=False
+    )
     parser.add_argument(
         "--data", required=True, type=Path, help="Folder with the four supplied CSVs"
     )
@@ -112,9 +155,11 @@ def main() -> int:
             if role in ROLES
             else "Check the four input files and available memory."
         )
-    except IntegrityError:
+    except IntegrityError as error:
         message = (
-            "Check study integrity and preserve the original workspace key and release history."
+            "Changed files overlap an existing study. Preserve the workspace and review the snapshot."
+            if str(error) == "Overlapping snapshot requires review"
+            else "Check study integrity and preserve the original workspace key and release history."
         )
     except (OSError, ValueError):
         message = "Check input layout, local state and file permissions."

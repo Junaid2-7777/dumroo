@@ -30,8 +30,21 @@ __pycache__/
 build/
 dist/
 .secondquery/
+secondquery.workspace
+operator.lock
+audit.html
+audit.json
+receipt.json
 *.sqlite3*
 *.mp4
 *.webm
 *.woff2.tmp
 *.tmp
+
+# Generated preview assets and local framework state
+node_modules/
+.next/
+.vercel/
+hosted/public/
+hosted/evidence.json
+hosted/out/

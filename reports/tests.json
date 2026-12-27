@@ -1,25 +1,27 @@
 {
-  "completed": "2026-12-27T16:05:32.488275+00:00",
-  "seconds": 56.08,
+  "completed": "2026-12-27T17:13:01.642060+00:00",
+  "seconds": 52.9291,
   "full": true,
   "exit_code": 0,
-  "collected": 102,
+  "collected": 147,
   "failed": 0,
+  "passed": 147,
+  "skipped": 0,
   "results": [
     {
       "name": "tests/test_api.py::test_p03_reject_unsafe_language_before_evaluation",
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.743847
+          "seconds": 0.703099
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.088634
+          "seconds": 0.068271
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.004763
+          "seconds": 0.002978
         }
       }
     },
@@ -28,15 +30,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.236738
+          "seconds": 0.193045
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.329456
+          "seconds": 0.285754
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.003949
+          "seconds": 0.003538
         }
       }
     },
@@ -45,15 +47,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.200132
+          "seconds": 0.192707
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.051611
+          "seconds": 0.04388
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.004056
+          "seconds": 0.003832
         }
       }
     },
@@ -62,15 +64,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.198232
+          "seconds": 0.186674
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.015364
+          "seconds": 0.015269
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.004186
+          "seconds": 0.003431
         }
       }
     },
@@ -79,15 +81,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.199407
+          "seconds": 0.190376
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.081631
+          "seconds": 0.076372
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.004709
+          "seconds": 0.003958
         }
       }
     },
@@ -96,15 +98,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.00938
+          "seconds": 0.006555
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.199356
+          "seconds": 0.191467
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000268
+          "seconds": 0.000206
         }
       }
     },
@@ -113,15 +115,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.00701
+          "seconds": 0.006666
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.70395
+          "seconds": 0.66999
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000278
+          "seconds": 0.000185
         }
       }
     },
@@ -130,15 +132,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.006639
+          "seconds": 0.006185
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.705536
+          "seconds": 0.677848
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000255
+          "seconds": 0.000179
         }
       }
     },
@@ -147,15 +149,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.005489
+          "seconds": 0.004992
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.325222
+          "seconds": 0.316257
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000224
+          "seconds": 0.000197
         }
       }
     },
@@ -164,15 +166,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015344
+          "seconds": 0.014129
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.157919
+          "seconds": 0.157522
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.004572
+          "seconds": 0.003073
         }
       }
     },
@@ -181,15 +183,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015132
+          "seconds": 0.014098
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.159533
+          "seconds": 0.158941
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.003148
+          "seconds": 0.005689
         }
       }
     },
@@ -198,15 +200,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015314
+          "seconds": 0.015094
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.157069
+          "seconds": 0.166552
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.003214
+          "seconds": 0.00303
         }
       }
     },
@@ -215,15 +217,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015651
+          "seconds": 0.014391
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.157944
+          "seconds": 0.159072
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.003396
+          "seconds": 0.004212
         }
       }
     },
@@ -232,15 +234,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015737
+          "seconds": 0.014752
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.155245
+          "seconds": 0.160029
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.003296
+          "seconds": 0.00318
         }
       }
     },
@@ -249,15 +251,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015778
+          "seconds": 0.015182
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.165919
+          "seconds": 0.163929
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.003976
+          "seconds": 0.003081
         }
       }
     },
@@ -266,15 +268,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015685
+          "seconds": 0.014381
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.161426
+          "seconds": 0.16169
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.003181
+          "seconds": 0.005035
         }
       }
     },
@@ -283,15 +285,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015293
+          "seconds": 0.015244
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.165333
+          "seconds": 0.164611
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.003283
+          "seconds": 0.003122
         }
       }
     },
@@ -300,15 +302,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015692
+          "seconds": 0.015938
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.109777
+          "seconds": 0.160015
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.003875
+          "seconds": 0.00352
         }
       }
     },
@@ -317,15 +319,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015475
+          "seconds": 0.016467
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.110609
+          "seconds": 0.118412
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.002819
+          "seconds": 0.005333
         }
       }
     },
@@ -334,15 +336,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015525
+          "seconds": 0.015141
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.114023
+          "seconds": 0.116757
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.003481
+          "seconds": 0.002906
         }
       }
     },
@@ -351,15 +353,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015669
+          "seconds": 0.014766
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.106749
+          "seconds": 0.10755
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.003021
+          "seconds": 0.002629
         }
       }
     },
@@ -368,15 +370,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015312
+          "seconds": 0.014995
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.104347
+          "seconds": 0.10758
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.004919
+          "seconds": 0.002675
         }
       }
     },
@@ -385,15 +387,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015595
+          "seconds": 0.014366
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.109996
+          "seconds": 0.10867
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.002963
+          "seconds": 0.004439
         }
       }
     },
@@ -402,15 +404,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015487
+          "seconds": 0.014847
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.115611
+          "seconds": 0.111989
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.002863
+          "seconds": 0.002945
         }
       }
     },
@@ -419,15 +421,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015413
+          "seconds": 0.014728
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.023365
+          "seconds": 0.023398
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.00282
+          "seconds": 0.002622
         }
       }
     },
@@ -436,15 +438,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.000129
+          "seconds": 0.000134
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.000899
+          "seconds": 0.001015
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000174
+          "seconds": 0.000119
         }
       }
     },
@@ -453,15 +455,780 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.006789
+          "seconds": 0.00655
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.236837
+          "seconds": 0.227618
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000299
+          "seconds": 0.000176
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_literal_path_even_when_sibling_has_same_size_and_same_study",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006969
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.203151
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.00018
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_ambiguous_labels_cannot_certify_an_exposure",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000262
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.00019
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000139
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_ambiguous_labels_cannot_certify_an_exposure",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000191
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.00015
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000122
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_ambiguous_labels_cannot_certify_an_exposure",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000179
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.000158
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000117
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_ambiguous_labels_cannot_certify_an_exposure",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00018
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.000161
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000116
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_ambiguous_labels_cannot_certify_an_exposure",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000174
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.000141
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000118
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_ambiguous_labels_cannot_certify_an_exposure",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00017
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.000159
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000114
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_ambiguous_labels_cannot_certify_an_exposure",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000178
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.000142
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000117
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_ambiguous_labels_cannot_certify_an_exposure",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000171
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.00016
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000154
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_ambiguous_labels_cannot_certify_an_exposure",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000178
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.000161
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000115
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_ambiguous_labels_cannot_certify_an_exposure",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00017
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.00014
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000113
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_recognized_combo_and_strength_still_work",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000108
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.000503
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000109
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_corrupt_header_or_bare_quote_cannot_publish",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006812
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.086017
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000189
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_corrupt_header_or_bare_quote_cannot_publish",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.0069
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.086758
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000217
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_corrupt_header_or_bare_quote_cannot_publish",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007136
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.092708
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000196
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_mixed_line_endings_multiline_quotes_and_audit",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.0071
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.202311
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000192
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_transformation_denominators_and_chronology_warnings",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007076
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.199112
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000184
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_transformation_denominators_and_chronology_warnings",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007019
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.19101
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000221
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_condition_code_syntax_matches_public_model",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00675
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.185693
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000184
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_unidentified_product_can_block_a_later_refill_only_where_relevant",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006997
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.196116
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000222
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_unidentified_product_can_block_a_later_refill_only_where_relevant",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006945
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.193965
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000202
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_unidentified_product_can_block_a_later_refill_only_where_relevant",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007074
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.198573
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000188
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_unidentified_product_can_block_a_later_refill_only_where_relevant",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006861
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.20132
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000221
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_ingest.py::test_unidentified_product_can_block_a_later_refill_only_where_relevant",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007483
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.194588
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000206
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_operator.py::test_demo_needs_the_identifier_guard",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007699
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.210652
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000198
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_operator.py::test_demo_needs_the_correct_disposition_on_each_row",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006185
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.208123
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000194
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_operator.py::test_launcher_rejects_untrusted_options",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006513
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.647135
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000193
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_operator.py::test_launcher_invalidates_stale_audit_even_if_both_state_files_lost",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006769
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 3.383247
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000192
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_operator.py::test_launcher_preserves_source_and_web_assets",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00653
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.002112
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.00015
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_operator.py::test_loopback_is_listening_before_the_first_import",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000131
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.000561
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000119
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_operator.py::test_reject_balanced_but_inconsistent_operator_report",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006472
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.176634
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000212
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_operator.py::test_full_store_check_catches_date_drift_outside_cohort",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00713
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.436951
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000197
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_operator.py::test_legacy_ownership_requires_corresponding_report",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007358
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.222806
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000186
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_operator.py::test_benchmark_detects_fact_count_and_ingredient_corruption",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006736
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.213676
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000205
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_privacy.py::test_static_resources_are_explicit_even_when_other_files_exist",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001847
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.103845
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000181
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_privacy.py::test_external_link_only_opens_the_home_page_after_user_navigation",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001753
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.024114
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000193
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_privacy.py::test_custom_diagnoses_do_not_echo_input_and_have_distinct_receipts",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00671
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.205204
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000176
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_privacy.py::test_decimal_precision_from_http_to_database",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006771
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.21834
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000208
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_privacy.py::test_ambiguous_metadata_is_rejected_before_reading_the_study",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006769
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.19484
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.00023
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_privacy.py::test_live_handle_refuses_older_or_differently_split_copy",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007442
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.232565
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000221
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_privacy.py::test_live_handle_refuses_older_or_differently_split_copy",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006925
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.281227
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000189
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_privacy.py::test_witness_accepts_other_writers_and_remembers_denied_reads",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007111
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.22473
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000335
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_privacy.py::test_fresh_population_floor_is_enforced_for_every_predicate",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.003955
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.239981
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000179
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_privacy.py::test_fresh_population_floor_is_enforced_for_every_predicate",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001991
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.216156
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000217
+        }
+      }
+    },
+    {
+      "name": "tests/test_judge_privacy.py::test_fresh_population_floor_is_enforced_for_every_predicate",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001932
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.226984
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000185
         }
       }
     },
@@ -470,15 +1237,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.007249
+          "seconds": 0.007541
         },
         "call": {
           "outcome": "passed",
-          "seconds": 2.680435
+          "seconds": 2.478092
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000299
+          "seconds": 0.000183
         }
       }
     },
@@ -487,15 +1254,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.00803
+          "seconds": 0.007321
         },
         "call": {
           "outcome": "passed",
-          "seconds": 1.187468
+          "seconds": 0.887192
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000319
+          "seconds": 0.000197
         }
       }
     },
@@ -504,15 +1271,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.009222
+          "seconds": 0.007079
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.839638
+          "seconds": 0.653647
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000261
+          "seconds": 0.000207
         }
       }
     },
@@ -521,15 +1288,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.009359
+          "seconds": 0.007416
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.398844
+          "seconds": 0.332071
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000239
+          "seconds": 0.000192
         }
       }
     },
@@ -538,15 +1305,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001796
+          "seconds": 0.001753
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.003127
+          "seconds": 0.003125
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.00024
+          "seconds": 0.000163
         }
       }
     },
@@ -555,15 +1322,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.008943
+          "seconds": 0.006679
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.210254
+          "seconds": 0.195916
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000244
+          "seconds": 0.000178
         }
       }
     },
@@ -572,15 +1339,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.000159
+          "seconds": 0.000148
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.000861
+          "seconds": 0.000867
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000153
+          "seconds": 0.000115
         }
       }
     },
@@ -589,15 +1356,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.000113
+          "seconds": 0.000116
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.000159
+          "seconds": 0.000163
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000146
+          "seconds": 0.00011
         }
       }
     },
@@ -606,11 +1373,62 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001654
+          "seconds": 0.001771
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.010295
+          "seconds": 0.009212
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000179
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.002043
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.008962
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000167
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001692
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.008577
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.00017
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001986
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011773
         },
         "teardown": {
           "outcome": "passed",
@@ -623,15 +1441,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001651
+          "seconds": 0.001805
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.009021
+          "seconds": 0.01085
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000233
+          "seconds": 0.000191
         }
       }
     },
@@ -640,15 +1458,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001596
+          "seconds": 0.001918
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.00949
+          "seconds": 0.010989
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000221
+          "seconds": 0.000189
         }
       }
     },
@@ -657,15 +1475,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001625
+          "seconds": 0.00238
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.011916
+          "seconds": 0.009598
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000217
+          "seconds": 0.000175
         }
       }
     },
@@ -674,15 +1492,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001903
+          "seconds": 0.002093
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.011784
+          "seconds": 0.010864
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000254
+          "seconds": 0.000162
         }
       }
     },
@@ -691,66 +1509,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001664
+          "seconds": 0.001704
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.011426
+          "seconds": 0.010773
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000246
-        }
-      }
-    },
-    {
-      "name": "tests/test_privacy.py::test_p02_boundaries",
-      "stages": {
-        "setup": {
-          "outcome": "passed",
-          "seconds": 0.001801
-        },
-        "call": {
-          "outcome": "passed",
-          "seconds": 0.009291
-        },
-        "teardown": {
-          "outcome": "passed",
-          "seconds": 0.000226
-        }
-      }
-    },
-    {
-      "name": "tests/test_privacy.py::test_p02_boundaries",
-      "stages": {
-        "setup": {
-          "outcome": "passed",
-          "seconds": 0.001652
-        },
-        "call": {
-          "outcome": "passed",
-          "seconds": 0.0094
-        },
-        "teardown": {
-          "outcome": "passed",
-          "seconds": 0.000227
-        }
-      }
-    },
-    {
-      "name": "tests/test_privacy.py::test_p02_boundaries",
-      "stages": {
-        "setup": {
-          "outcome": "passed",
-          "seconds": 0.001834
-        },
-        "call": {
-          "outcome": "passed",
-          "seconds": 0.009083
-        },
-        "teardown": {
-          "outcome": "passed",
-          "seconds": 0.000187
+          "seconds": 0.000182
         }
       }
     },
@@ -759,15 +1526,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001712
+          "seconds": 0.001915
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.017257
+          "seconds": 0.016989
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000246
+          "seconds": 0.00018
         }
       }
     },
@@ -776,15 +1543,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001857
+          "seconds": 0.001827
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.016857
+          "seconds": 0.016687
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000194
+          "seconds": 0.000171
         }
       }
     },
@@ -793,15 +1560,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001608
+          "seconds": 0.00189
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.045868
+          "seconds": 0.02926
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000226
+          "seconds": 0.000177
         }
       }
     },
@@ -810,15 +1577,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001943
+          "seconds": 0.001779
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.013923
+          "seconds": 0.014393
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000239
+          "seconds": 0.000173
         }
       }
     },
@@ -827,15 +1594,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.00162
+          "seconds": 0.002
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.01556
+          "seconds": 0.015064
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000181
+          "seconds": 0.000167
         }
       }
     },
@@ -844,15 +1611,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001723
+          "seconds": 0.001699
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.013185
+          "seconds": 0.011948
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000194
+          "seconds": 0.000159
         }
       }
     },
@@ -861,15 +1628,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001901
+          "seconds": 0.001839
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.019278
+          "seconds": 0.017547
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000207
+          "seconds": 0.000188
         }
       }
     },
@@ -878,15 +1645,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002003
+          "seconds": 0.002015
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.025486
+          "seconds": 0.024012
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000246
+          "seconds": 0.000177
         }
       }
     },
@@ -895,15 +1662,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.00173
+          "seconds": 0.001925
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.017738
+          "seconds": 0.018022
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000202
+          "seconds": 0.000169
         }
       }
     },
@@ -912,15 +1679,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002119
+          "seconds": 0.001865
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.013411
+          "seconds": 0.013348
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000235
+          "seconds": 0.000177
         }
       }
     },
@@ -929,15 +1696,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001819
+          "seconds": 0.001808
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.012966
+          "seconds": 0.012847
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000206
+          "seconds": 0.000172
         }
       }
     },
@@ -946,15 +1713,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002118
+          "seconds": 0.001942
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.013572
+          "seconds": 0.013206
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000227
+          "seconds": 0.000188
         }
       }
     },
@@ -963,15 +1730,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002007
+          "seconds": 0.001916
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.015002
+          "seconds": 0.014626
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.00028
+          "seconds": 0.000191
         }
       }
     },
@@ -980,15 +1747,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002064
+          "seconds": 0.001969
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.013964
+          "seconds": 0.016737
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000291
+          "seconds": 0.000189
         }
       }
     },
@@ -997,15 +1764,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002463
+          "seconds": 0.001993
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.013815
+          "seconds": 0.013148
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000218
+          "seconds": 0.000176
         }
       }
     },
@@ -1014,15 +1781,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002538
+          "seconds": 0.00198
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.02956
+          "seconds": 0.024736
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000241
+          "seconds": 0.000171
         }
       }
     },
@@ -1031,15 +1798,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002758
+          "seconds": 0.00187
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.016654
+          "seconds": 0.012534
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000223
+          "seconds": 0.000168
         }
       }
     },
@@ -1048,15 +1815,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002295
+          "seconds": 0.001997
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.019817
+          "seconds": 0.015224
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000214
+          "seconds": 0.000161
         }
       }
     },
@@ -1065,15 +1832,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.001959
+          "seconds": 0.001909
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.028862
+          "seconds": 0.022803
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000282
+          "seconds": 0.00019
         }
       }
     },
@@ -1082,15 +1849,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.00283
+          "seconds": 0.002174
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.019766
+          "seconds": 0.014859
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000301
+          "seconds": 0.000317
         }
       }
     },
@@ -1099,15 +1866,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002521
+          "seconds": 0.002105
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.025291
+          "seconds": 0.017904
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000234
+          "seconds": 0.000179
         }
       }
     },
@@ -1116,15 +1883,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002438
+          "seconds": 0.00209
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.547192
+          "seconds": 0.413378
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000332
+          "seconds": 0.000185
         }
       }
     },
@@ -1133,15 +1900,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002389
+          "seconds": 0.002373
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.035038
+          "seconds": 0.02712
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000256
+          "seconds": 0.000169
         }
       }
     },
@@ -1150,15 +1917,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.00301
+          "seconds": 0.002163
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.024662
+          "seconds": 0.017017
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000283
+          "seconds": 0.000197
         }
       }
     },
@@ -1167,15 +1934,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.000202
+          "seconds": 0.000131
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.162123
+          "seconds": 0.106728
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000211
+          "seconds": 0.000159
         }
       }
     },
@@ -1184,15 +1951,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.000167
+          "seconds": 0.000157
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.003304
+          "seconds": 0.002364
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000156
+          "seconds": 0.000111
         }
       }
     },
@@ -1201,15 +1968,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.010005
+          "seconds": 0.008001
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.225793
+          "seconds": 0.187251
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000263
+          "seconds": 0.000192
         }
       }
     },
@@ -1218,15 +1985,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.009352
+          "seconds": 0.007147
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.227339
+          "seconds": 0.18675
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000242
+          "seconds": 0.000205
         }
       }
     },
@@ -1235,15 +2002,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.00896
+          "seconds": 0.007219
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.222835
+          "seconds": 0.18596
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000318
+          "seconds": 0.000196
         }
       }
     },
@@ -1252,15 +2019,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.008929
+          "seconds": 0.007534
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.228653
+          "seconds": 0.186194
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.00028
+          "seconds": 0.000196
         }
       }
     },
@@ -1269,15 +2036,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.00781
+          "seconds": 0.007342
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.233481
+          "seconds": 0.194475
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000276
+          "seconds": 0.000188
         }
       }
     },
@@ -1286,113 +2053,11 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.008488
+          "seconds": 0.007632
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.212516
-        },
-        "teardown": {
-          "outcome": "passed",
-          "seconds": 0.000252
-        }
-      }
-    },
-    {
-      "name": "tests/test_reference.py::test_uncertain_first_start_blocks_related_questions_only",
-      "stages": {
-        "setup": {
-          "outcome": "passed",
-          "seconds": 0.008496
-        },
-        "call": {
-          "outcome": "passed",
-          "seconds": 0.234156
-        },
-        "teardown": {
-          "outcome": "passed",
-          "seconds": 0.000326
-        }
-      }
-    },
-    {
-      "name": "tests/test_reference.py::test_reordered_mixed_case_headers_work_end_to_end",
-      "stages": {
-        "setup": {
-          "outcome": "passed",
-          "seconds": 0.009388
-        },
-        "call": {
-          "outcome": "passed",
-          "seconds": 0.524174
-        },
-        "teardown": {
-          "outcome": "passed",
-          "seconds": 0.000252
-        }
-      }
-    },
-    {
-      "name": "tests/test_reference.py::test_demo_uses_only_layout_and_calendar_seed",
-      "stages": {
-        "setup": {
-          "outcome": "passed",
-          "seconds": 0.0091
-        },
-        "call": {
-          "outcome": "passed",
-          "seconds": 0.291358
-        },
-        "teardown": {
-          "outcome": "passed",
-          "seconds": 0.000308
-        }
-      }
-    },
-    {
-      "name": "tests/test_reference.py::test_clock_rollover_stays_invalid_on_python_314",
-      "stages": {
-        "setup": {
-          "outcome": "passed",
-          "seconds": 0.010891
-        },
-        "call": {
-          "outcome": "passed",
-          "seconds": 0.243445
-        },
-        "teardown": {
-          "outcome": "passed",
-          "seconds": 0.000302
-        }
-      }
-    },
-    {
-      "name": "tests/test_reference.py::test_quoted_padding_cleaned_after_duplicate_classification",
-      "stages": {
-        "setup": {
-          "outcome": "passed",
-          "seconds": 0.008272
-        },
-        "call": {
-          "outcome": "passed",
-          "seconds": 0.231844
-        },
-        "teardown": {
-          "outcome": "passed",
-          "seconds": 0.000287
-        }
-      }
-    },
-    {
-      "name": "tests/test_reference.py::test_liquid_strengths_retain_ingredients_and_first_day",
-      "stages": {
-        "setup": {
-          "outcome": "passed",
-          "seconds": 0.007609
-        },
-        "call": {
-          "outcome": "passed",
-          "seconds": 0.214801
+          "seconds": 0.19004
         },
         "teardown": {
           "outcome": "passed",
@@ -1401,19 +2066,121 @@
       }
     },
     {
+      "name": "tests/test_reference.py::test_uncertain_first_start_blocks_related_questions_only",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007498
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.188942
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000204
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_reordered_mixed_case_headers_work_end_to_end",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00704
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.454321
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000184
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_demo_uses_only_layout_and_calendar_seed",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007699
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.226892
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000211
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_clock_rollover_stays_invalid_on_python_314",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006885
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.18733
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000196
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_quoted_padding_cleaned_after_duplicate_classification",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007275
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.205974
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000193
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_liquid_strengths_retain_ingredients_and_first_day",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007296
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.203455
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000217
+        }
+      }
+    },
+    {
       "name": "tests/test_reference.py::test_offset_precision_and_zero_padding_boundaries",
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.008747
+          "seconds": 0.007262
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.213312
+          "seconds": 0.203993
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000307
+          "seconds": 0.000189
         }
       }
     },
@@ -1422,15 +2189,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.007654
+          "seconds": 0.00721
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.167095
+          "seconds": 0.163233
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000306
+          "seconds": 0.000233
         }
       }
     },
@@ -1439,15 +2206,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.007732
+          "seconds": 0.007465
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.174837
+          "seconds": 0.170051
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000316
+          "seconds": 0.000263
         }
       }
     },
@@ -1456,15 +2223,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.014492
+          "seconds": 0.010596
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.170643
+          "seconds": 0.133
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000256
+          "seconds": 0.000183
         }
       }
     },
@@ -1473,15 +2240,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.013405
+          "seconds": 0.010672
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.307461
+          "seconds": 0.252826
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000258
+          "seconds": 0.000189
         }
       }
     },
@@ -1490,15 +2257,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.0131
+          "seconds": 0.010494
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.149501
+          "seconds": 0.131604
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000293
+          "seconds": 0.000209
         }
       }
     },
@@ -1507,15 +2274,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.015676
+          "seconds": 0.010653
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.157116
+          "seconds": 0.127728
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000268
+          "seconds": 0.000203
         }
       }
     },
@@ -1524,15 +2291,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.011076
+          "seconds": 0.010246
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.308343
+          "seconds": 0.264657
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000288
+          "seconds": 0.00019
         }
       }
     },
@@ -1541,15 +2308,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.014533
+          "seconds": 0.010558
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.159983
+          "seconds": 0.129121
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000256
+          "seconds": 0.000183
         }
       }
     },
@@ -1558,15 +2325,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.012026
+          "seconds": 0.010365
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.30968
+          "seconds": 0.257948
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000242
+          "seconds": 0.000189
         }
       }
     },
@@ -1575,15 +2342,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.013455
+          "seconds": 0.010604
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.307695
+          "seconds": 0.26329
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000257
+          "seconds": 0.000184
         }
       }
     },
@@ -1592,15 +2359,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.013612
+          "seconds": 0.010727
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.461912
+          "seconds": 0.374104
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.00024
+          "seconds": 0.000225
         }
       }
     },
@@ -1609,15 +2376,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.012154
+          "seconds": 0.010343
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.16704
+          "seconds": 0.127384
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000311
+          "seconds": 0.000215
         }
       }
     },
@@ -1626,15 +2393,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.013705
+          "seconds": 0.010186
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.301741
+          "seconds": 0.258769
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000226
+          "seconds": 0.000191
         }
       }
     },
@@ -1643,15 +2410,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002108
+          "seconds": 0.003257
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.295195
+          "seconds": 0.222373
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000347
+          "seconds": 0.000175
         }
       }
     },
@@ -1660,15 +2427,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.002993
+          "seconds": 0.002786
         },
         "call": {
           "outcome": "passed",
-          "seconds": 30.745795
+          "seconds": 19.625048
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000265
+          "seconds": 0.00022
         }
       }
     },
@@ -1677,15 +2444,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.008624
+          "seconds": 0.007441
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.42009
+          "seconds": 0.459465
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000248
+          "seconds": 0.000186
         }
       }
     },
@@ -1694,15 +2461,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.008118
+          "seconds": 0.007371
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.610448
+          "seconds": 0.633795
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000272
+          "seconds": 0.000195
         }
       }
     },
@@ -1711,15 +2478,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.008666
+          "seconds": 0.007549
         },
         "call": {
           "outcome": "passed",
-          "seconds": 0.329172
+          "seconds": 0.319225
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000242
+          "seconds": 0.000199
         }
       }
     },
@@ -1728,15 +2495,15 @@
       "stages": {
         "setup": {
           "outcome": "passed",
-          "seconds": 0.008136
+          "seconds": 0.007294
         },
         "call": {
           "outcome": "passed",
-          "seconds": 2.936049
+          "seconds": 3.040593
         },
         "teardown": {
           "outcome": "passed",
-          "seconds": 0.000532
+          "seconds": 0.000473
         }
       }
     }

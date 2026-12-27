@@ -1,27 +1,50 @@
 # Results on the supplied synthetic folder
 
-**66 distinct qualifying patients.** Both calculations agreed on the exact set and all first exposure dates. The challenge definition does not establish a clinical diagnosis, recommendation or causal effect.
+**66 distinct patients qualified.** A separate calculation read the four CSVs directly. It agreed on exactly who qualified and on the earliest metformin day for every accepted exposure history, including starts before age 18. The result answers the challenge definition. It makes no clinical or causal claim.
 
-## Can the result survive a different run?
+## Where the 1,891,032 input rows went
 
-| Preparation | Seconds | Same people | Same first dates as raw reference | Same persisted history |
-| --- | ---: | --- | --- | --- |
-| Fresh state, shifted dates | 28.36 | Yes | Yes | Baseline |
-| Same files under a path with spaces | 22.65 | Yes | Yes | Yes |
-| Date shifting disabled | 23.11 | Yes | Yes | Yes |
+| File | Input | Retained | Exact repeats removed | Rejected | Stored facts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Patients | 3,539 | 3,539 | 0 | 0 | 3,539 |
+| Conditions | 35,874 | 35,874 | 0 | 0 | 35,874 |
+| Medications | 371,210 | 371,210 | 0 | 0 | 423,290 |
+| Observations | 1,480,409 | 1,464,490 | 1,249 | 14,670 | 1,464,490 |
+| **Total** | **1,891,032** | **1,875,113** | **1,249** | **14,670** | **1,927,193** |
 
-The [recorded run](../reports/benchmark.json) took 77.94 seconds in total on Windows 11 with Python 3.14.7, an AMD Ryzen 9 5900HX, 16 GB of RAM and four DuckDB threads. The process peaked at 1.57 GiB across all three imports and the extra tests. The first clinical database occupied 54,276,096 bytes. The measurement excludes installation. Filesystem caches could have been warm.
+The [benchmark](../reports/benchmark.json) recounts decisions and stored facts. The operator report on the same input explains the differences. These are source-row statistics. A single patient can contribute many rows, and several checks can apply to one row.
 
-A warmed, serial, in-process HTTP test made 50 timed requests per predicate after five warmups each. Official question p50 and p95 were 33.24 and 37.46 ms. Diagnosis-only p50 and p95 were 10.43 and 14.36 ms. The test measured repeated decisions, including JSON handling and database work. Network round trips, initial import and browser rendering are outside this metric. The previous pinned build measured 27.30 and 30.20 ms on the official question. The current build verifies every partition and the full overlap index on each request. Machine load also varied, so this comparison cannot isolate the cost of the new checks. See [methods and caveats](benchmarks.md).
+- **Optional fields.** The importer kept 2,000 patient rows with no death date and 22,007 diagnoses with no stop. It found 11,819 blank medication stops and cleared 70 unusable stops while preserving the valid starts.
+- **Ingredients.** All 371,210 prescriptions matched reviewed products. The 51,277 combination prescriptions produced multiple ingredient facts. An ingredient can appear in several prescriptions for the same person.
+- **Observations.** All 14,670 rejections failed the unit policy. The importer converted 10 globulin results from g/dL to g/L. All 51,831 blank units belonged to categorical observations. The 69,531 blank encounters did not by themselves invalidate a result.
+- **Chronology.** The operator report flagged 141 prescription starts and 2,081 observations after recorded death. The question specifies no death cutoff. These flags invite review while the study uses the stated event criteria.
 
-## Attempts to break the workflow
+For a new folder, inspect the private `audit.html` or `audit.json` for every rule, including zero hits. The [ingestion guide](ingest.md) explains the denominators and how retained, removed and rejected rows reconcile.
 
-- [102 Python tests](../reports/tests.json) passed without skips, including a full-source reference comparison. Two installed framework dependencies produced deprecation warnings. The test client uses its pinned HTTPX version.
-- [46 desktop and emulated phone checks](../reports/browser.json) covered the live preset, lab search and both privacy examples in Chrome. [An earlier set of 21 checks](../reports/interval-ui.json) exercised time windows, upper-bound errors, restoring the preset and withholding in isolated sessions.
-- [Four faulty inputs](../reports/demo.json) triggered the intended decisions. The guarded demonstration produced a released answer, a uniform refusal and another permitted release.
-- In the [third-question example](../reports/history-test.json), the first two counts were 40 each. Both pairwise checks passed. The full history withheld the third answer. The study history was separate.
-- The private [operator report](../reports/audit-ui.json) opened and expanded all four sections at widths of 320, 390 and 1,440 pixels with no external requests.
-- Two orders of the same five questions produced four and three permitted answers respectively, against five for a plain threshold. This is a constructed example of lost utility. It does not estimate refusal rates for other workflows.
-- The source replacement test changes the people, source order, cohort membership and file sizes. The result changes. A separate test swaps members while preserving the total to challenge the independent check.
+## Does moving the files or shifting dates change the answer?
 
-An early clean run failed to register a Python database function without NumPy. A later run suffered severe callback overhead without pandas and was interrupted. The locked runtime includes both. The first native timing run coincided with code edits, so the table uses only the final pinned, unchanged-code run.
+| Preparation | Seconds | Same members and first dates as CSV calculation | Same history file |
+| --- | ---: | --- | --- |
+| Fresh workspace with date shifts | 23.09 | Yes | Baseline |
+| Same files under a path with spaces | 20.22 | Yes | Yes |
+| Date shifting disabled | 19.96 | Yes | Yes |
+
+The full comparison matched **1,927,193 facts** between shifted and unshifted stores. Every persisted date moved by its patient's fixed offset, including birth, death, starts, stops and measurements. Missing dates stayed missing. Ages at drug start stayed the same. This check includes people outside the qualifying cohort.
+
+The final [measured attempt](../reports/benchmark.json) took **67.98 seconds** for three imports and the additional checks. Windows 11 ran Python 3.14.7 on an AMD Ryzen 9 5900HX with four DuckDB threads. Peak process memory was 1.61 GiB. The first database occupied 52,703,232 bytes. Installation time is excluded. Filesystem caches could have been warm.
+
+| Question after import | Decision | Median | 95th percentile |
+| --- | --- | ---: | ---: |
+| Study preset | Released | 24.54 ms | 27.39 ms |
+| Diabetes diagnosis alone | Released | 11.11 ms | 12.03 ms |
+
+Each row summarizes 50 timed in-process HTTP requests after five warmups. These timings include database work and the release decision. They exclude network transit and browser rendering. See [benchmark methods](benchmarks.md).
+
+## What the checks establish
+
+- [147 Python tests](../reports/tests.json) passed without skips. They include replacement data, shuffled rows, equal totals with different members, malformed fields, concurrent requests and damaged history.
+- [Chrome](../reports/browser.json) and [Edge](../reports/browser-edge.json) each passed 80 checks covering desktop and emulated mobile layouts. The preset and isolated demonstrations used the running local service. Editor, retry and malformed-response checks used intercepted responses.
+- The [privacy lab](../reports/demo.json) rejected four faulty inputs and released 20, withheld the next answer, then released 10. In the [history test](../reports/history-test.json), the first two counts were 40 each. The third passed both separate comparisons and failed the combined check.
+- In two orders of five controlled questions, a simple floor allowed all five. The full history allowed four in one order and three in the other. This illustrates a cost of stricter protection on constructed examples. It does not estimate refusal rates for other workloads.
+
+The [earlier interval exercise](../reports/interval-ui.json) and [operator layout check](../reports/audit-ui.json) are historical development evidence. They are excluded from the browser totals above.

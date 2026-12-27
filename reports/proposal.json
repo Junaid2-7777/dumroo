@@ -279,6 +279,17 @@
       "links": 3,
       "sha256": "9aa3f9c0429cb45170d1a6f643eb7953d5d917c44c21b2e5bfcc328b7d77acb7",
       "passed": true
+    },
+    {
+      "time": "2026-12-27T22:45:50.670023+05:30",
+      "event": "Final proposal verified against stable benchmark and four faults. Two Poppler render inspections, final columns balanced, all text legible.",
+      "pages": 1,
+      "passed": true,
+      "bytes": 36826,
+      "sha256": "a004cd33d09e4c050523faa3f837f6adecc93d159216289d1837c1a2ca1e89ea",
+      "fonts_embedded": 3,
+      "repeat_identical": true,
+      "links": 3
     }
   ],
   "passed": true

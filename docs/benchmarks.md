@@ -1,6 +1,6 @@
 # Reproducing the benchmark
 
-[The JSON report](../reports/benchmark.json) contains the measurements. Read the last entry in `attempts` that has `status: passed`, `unchanged_code: true` and `scratch_removed: true`. Check its interpreter, package versions and file hashes against the version under review. A successful comparison can still have `unchanged_code: false` if files changed while the process was running. Exclude that attempt from performance claims. The report keeps interrupted attempts and development probes.
+The [results](results.md) use the last completed attempt in the [JSON report](../reports/benchmark.json). Its elapsed time was 67.976223 seconds. Check that `status` is `passed` and both `unchanged_code` and `scratch_removed` are true. Compare the interpreter, package versions and file hashes with the release under review. The report preserves earlier probes, interrupted runs and an attempt during which code changed. Exclude those from current performance claims.
 
 ## Run locally
 
@@ -11,15 +11,18 @@ python -m pip install -r requirements-dev.txt
 python -m tools.benchmark --data "path/to/coherent-clinical-data-csv" --output ".private/benchmark.json"
 ```
 
-The installation step can require internet access. The benchmark uses local files and an in-process HTTP client. It needs no external server, model or paid service. The command appends each attempt to a compatible report. Keep reports local until reviewed. Use only the supplied synthetic study for this test. Creating a separate history to get another answer on a live study would defeat the privacy controls.
+Installation can require internet access. The benchmark uses local files and an in-process HTTP client. It needs no external server, model or paid service. The command appends each attempt to a compatible report. Keep new reports local until reviewed.
+
+This harness expects the supplied synthetic study, four populated tables and an approved preset answer. For a replacement dataset, use the [normal launcher](judge.md). A valid withheld decision on a small replacement population would fail the benchmark's preset-release requirement. Never create a separate history to retry a refused question.
 
 ## What must agree
 
 The first import creates a temporary workspace and a random study key. The second reads the same bytes under a path containing spaces, using hard links where supported and copies otherwise. The third reads the original folder with date shifting disabled. All three rebuild the database and share one release history.
 
-* For each file, the harness recounts terminal outcomes in the audit table. It checks that logical row numbers run from one through the input total without gaps or duplicates, and that retained, removed and rejected rows sum to the input. The [importer](ingest.md) also checks materialized facts. A medication with several ingredients can produce several facts.
-* Each preparation compares the exact qualifying set and every first metformin date with an [independent CSV calculation](../secondquery/reference.py), allowing for each person's date offset. A shared misunderstanding of the study definition could still affect both implementations. The [semantic tests](../tests/test_semantics.py) challenge boundaries and deliberately change membership.
-* The harness requests the official result through `Study.count`. The two replays must preserve the receipt, private membership, source fingerprint, row totals and release history file. Only the approved receipt is included as a clinical answer. Private membership sets and history digests stay in memory.
+1. **Reconcile the four files.** `audited_rows` checks that logical row numbers run from one through the input total without gaps or duplicates. It recounts terminal outcomes and stored facts. Retained rows must produce facts, rejected rows must have reasons and removed repeats must point to an earlier retained row. A combination prescription creates one fact for each distinct ingredient. The harness checks the uniqueness of each prescription and ingredient pair.
+2. **Compare the study.** Each preparation checks the exact qualifying set and every first recorded metformin date against an [independent CSV calculation](../secondquery/reference.py), allowing for each person's date offset. A shared misunderstanding could affect both implementations. The [semantic tests](../tests/test_semantics.py) deliberately change membership while holding the count fixed.
+3. **Replay the release.** The harness asks the official question through `Study.count`. Both replays must preserve the receipt, membership, source fingerprint, row totals and release history file. The report includes only an approved clinical answer. The harness compares membership sets and history digests privately.
+4. **Check every shifted fact.** The harness saves a temporary copy of the second store and compares it with the third. `compare_all_dates` derives each person's displacement from the two birth dates and requires a nonzero magnitude of at most 182 days. It joins facts by person and source ordinal, adding ingredient for medication facts. It checks each date against the same displacement, preserves missing values, and compares non-date fields such as age at first start and numeric lab value. The `all_dates` section reports fact totals and consistency by file. A [mutation test](../tests/test_judge_operator.py) changes a date outside the qualifying group and requires the comparison to fail.
 
 ## Interpreting timings
 
@@ -32,9 +35,11 @@ The first import creates a temporary workspace and a random study key. The secon
 | `process_peak_rss_bytes` | OS-reported peak resident memory for the entire benchmark process, including Python, DuckDB and the client. |
 | `imports[].resources` | Sampled resident memory and logical sizes of files in the study workspace, with a 50 ms wait between samples. Also records final workspace bytes. |
 
-The timer uses a monotonic performance counter. API samples include JSON encoding and decoding, request validation, query evaluation and the ledger. Each response must return HTTP 200 with caching disabled. Official replays must match the approved receipt. A valid policy refusal is a completed response. Sort the fifty timed samples and take ranks 25 and 48 for p50 and p95. The measurements exclude browser rendering, network transit and concurrent traffic.
+For the fresh study, the harness also computes the diagnosis-only set from the raw patient and condition files. It checks exact membership before timing. Every response must return HTTP 200 with caching disabled. Official replays must match the approved receipt. A diagnosis-only response must be either a uniform refusal or the correct approved count and definition. All repetitions must agree. Both questions were released in the recorded run.
 
-These are sequential local runs on one machine. A fresh workspace can benefit from the operating system's file cache. Background load and random date shifts can affect timings and compression. Reimports can temporarily hold the previous and staged stores at once. Disk samples exclude input files and dependencies and can miss short spikes. The run does not measure installation time or establish performance on a clean machine.
+The timer uses a monotonic performance counter. API samples include JSON encoding and decoding, request validation, query evaluation and the ledger. Sort the fifty timed samples and take ranks 25 and 48 for p50 and p95. The measurements exclude browser rendering, network transit and concurrent traffic.
+
+These are sequential local runs on one machine. A fresh workspace can benefit from the operating system's file cache. Background load and random date shifts can affect timings and compression. Reimports can temporarily hold the previous and staged stores at once. Disk samples exclude the separate copy used for the date comparison, input files and dependencies. Samples can miss short spikes. The run does not measure installation time or establish performance on another machine.
 
 ## How much utility does history cost?
 

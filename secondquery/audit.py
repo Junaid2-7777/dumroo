@@ -84,10 +84,24 @@ def operator_report(report: dict) -> str:
     files = report["files"]
     fields = ("input", "retained", "removed", "rejected", "facts")
     totals = {key: sum(files[role][key] for role in ROLES) for key in fields}
-    if not report["balanced"] or not all(report["reference"].values()):
+    if (
+        report["balanced"] is not True
+        or set(files) != set(ROLES)
+        or set(report["reference"]) != {"same_members", "same_index_dates"}
+        or any(passed is not True for passed in report["reference"].values())
+    ):
         raise ValueError("Report requires verified study")
     for role in ROLES:
         row = files[role]
+        if (
+            any(type(row[k]) is not int or row[k] < 0 for k in fields)
+            or not row["rules"]
+            or any(type(n) is not int or not 0 <= n <= row["input"] for n in row["rules"].values())
+            or row["rules"].get("exact_duplicate") != row["removed"]
+            or row["facts"] < row["retained"]
+            or (role != "medications" and row["facts"] != row["retained"])
+        ):
+            raise ValueError("Invalid operator counts")
         if row["input"] != row["retained"] + row["removed"] + row["rejected"]:
             raise ValueError("Unbalanced operator report")
 

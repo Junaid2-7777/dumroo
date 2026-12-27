@@ -69,7 +69,8 @@ button, .secondary, a, select, input, .with-unit {
 }
 button:disabled { cursor: default; opacity: .65; }
 :focus-visible { outline: 3px solid #cf7857; outline-offset: 3px; border-radius: 5px; }
-h1:focus, .receipt:focus { outline: none; }
+h1:focus { outline: none; }
+.receipt:focus-visible { border-radius: var(--radius); }
 ::selection { background: #abedd8; color: var(--deep); }
 .mono, .eyebrow { font: 500 12px/1.5 var(--mono); }
 .eyebrow { text-transform: uppercase; letter-spacing: .1em; }
@@ -200,7 +201,9 @@ select:enabled:hover, .custom input:enabled:hover, .with-unit:hover:has(input:en
 select:focus-visible, .custom input:focus-visible, .with-unit:focus-within {
   background-color: white; outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px #008b741b;
 }
-.error { margin: 0 var(--inset) 18px; font-size: 14px; color: var(--coral); }
+.error, .preview { margin: 0 var(--inset) 18px; font-size: 14px; overflow-wrap: anywhere; }
+.error { color: var(--coral); }
+.preview { color: var(--deep); padding-left: 12px; border-left: 3px solid #88c8b9; }
 input[aria-invalid], .with-unit:has(input[aria-invalid]), .custom input[aria-invalid] {
   border-color: var(--coral); box-shadow: 0 0 0 3px #a13e2b18;
 }
@@ -429,7 +432,7 @@ body:has(dialog[open]) { overflow: hidden; }
   select, input, .with-unit { font-size: 16px; }
   .lab-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 10px; }
   .lab-fields .fields:first-child { grid-column: span 2; }
-  .pair { grid-template-columns: 1.3fr minmax(120px, 1fr); }
+  .pair { grid-template-columns: 1.55fr minmax(120px, 1fr); }
   #min-age + span { white-space: normal; max-width: 64px; line-height: 1.15; }
   .receipt { padding-block: 19px 9px; }
   .receipt-bottom { margin-top: 16px; }
@@ -451,11 +454,21 @@ body:has(dialog[open]) { overflow: hidden; }
   .lab-intro h2 { text-wrap: balance; }
   footer { flex-wrap: wrap; padding: 14px 0; }
 }
-@media (max-width: 480px) {
-  nav a { font-size: 14px; gap: 6px; }
+@media (max-width: 530px) {
   .pair { grid-template-columns: 1fr; gap: 15px; }
   #min-age + span { white-space: nowrap; max-width: none; }
+}
+@media (max-width: 480px) {
+  nav a { font-size: 14px; gap: 6px; }
   footer .scope { display: none; }
+}
+@media (max-height: 420px) {
+  #lab-picker[open] { height: 96dvh; max-height: 96dvh; grid-template-rows: auto auto minmax(80px, 1fr); }
+  #lab-picker .panel-head { position: static; min-height: 43px; padding-block: 4px; }
+  .picker-search { padding-block: 4px; }
+  .picker-search label { margin-bottom: 3px; }
+  #match-message { margin-top: 3px; }
+  #lab-search { height: 38px; }
 }
 @media (max-width: 370px) {
   nav a svg { display: none; }

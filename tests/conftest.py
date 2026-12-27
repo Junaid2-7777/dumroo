@@ -47,6 +47,17 @@ def pytest_sessionfinish(session, exitstatus):
             "exit_code": int(exitstatus),
             "collected": session.testscollected,
             "failed": session.testsfailed,
+            "passed": sum(
+                all(
+                    case["stages"].get(step, {}).get("outcome") == "passed"
+                    for step in ("setup", "call", "teardown")
+                )
+                for case in _results.values()
+            ),
+            "skipped": sum(
+                any(stage["outcome"] == "skipped" for stage in case["stages"].values())
+                for case in _results.values()
+            ),
             "results": list(_results.values()),
         }
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

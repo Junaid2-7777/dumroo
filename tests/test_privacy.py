@@ -106,6 +106,9 @@ def test_p07_failed_commit_rolls_back(tmp_path, monkeypatch):
     monkeypatch.setattr(ledger, "_open", broken)
     with pytest.raises(sqlite3.DatabaseError):
         ledger.release(group(0, 20), "first")
+    # Failed commits must not advance the live handle's remembered partition.
+    monkeypatch.setattr(ledger, "_open", original)
+    assert ledger.release(group(0, 19), "second")["count"] == 19
     assert reopen(ledger).release(group(0, 19), "second")["count"] == 19
 
 

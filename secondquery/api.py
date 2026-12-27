@@ -7,9 +7,8 @@ import threading
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -18,6 +17,32 @@ from .query import Question
 from .study import Study, demonstration
 
 STATIC = Path(__file__).with_name("static")
+# The browser needs only these files. Never expose an entire directory, even
+# when the trusted operator accidentally stores something under static/.
+PUBLIC_ASSETS = frozenset(
+    {
+        "index.html",
+        "app.js",
+        "styles.css",
+        "mark.svg",
+        "chevron.svg",
+        "fonts/ibm-plex-mono-latin-500-normal.woff2",
+        "fonts/instrument-sans-latin-wght-normal.woff2",
+        "fonts/ibm-plex-mono-LICENSE.txt",
+        "fonts/instrument-sans-LICENSE.txt",
+    }
+)
+SINGLE_HEADERS = (
+    "host",
+    "origin",
+    "sec-fetch-site",
+    "sec-fetch-user",
+    "sec-fetch-mode",
+    "sec-fetch-dest",
+    "content-type",
+    "content-encoding",
+    "content-length",
+)
 LIMIT = 2048
 POLICY = (
     "default-src 'self'; connect-src 'self'; img-src 'self'; script-src 'self'; "
@@ -41,9 +66,29 @@ def _unique(pairs):
     return values
 
 
+def _allowed_site(request: Request) -> bool:
+    site = request.headers.get("sec-fetch-site")
+    if site in (None, "none", "same-site", "same-origin"):
+        return True
+    # A user can follow the README link to the home page. This does not grant
+    # access to the API, embedded documents or background requests.
+    return (
+        site == "cross-site"
+        and request.method == "GET"
+        and request.scope["path"] == "/"
+        and request.headers.get("sec-fetch-mode") == "navigate"
+        and request.headers.get("sec-fetch-dest") == "document"
+        and request.headers.get("sec-fetch-user") == "?1"
+    )
+
+
 async def read_request(request: Request) -> dict:
-    content_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
-    if content_type != "application/json" or request.query_params:
+    media_type, _, params = request.headers.get("content-type", "").lower().partition(";")
+    if media_type.strip() != "application/json" or params.strip() not in (
+        "",
+        "charset=utf-8",
+        'charset="utf-8"',
+    ):
         raise ValueError("Expected JSON")
     data = bytearray()
     async for chunk in request.stream():
@@ -64,9 +109,13 @@ def create_app(study: Study, source: Path) -> FastAPI:
     @app.middleware("http")
     async def protect(request, call_next):
         origin = request.headers.get("origin")
-        if origin and origin != f"http://{request.headers.get('host')}":
-            response = invalid()
-        elif request.headers.get("sec-fetch-site") == "cross-site":
+        if (
+            request.scope.get("query_string")
+            or any(len(request.headers.getlist(h)) > 1 for h in SINGLE_HEADERS)
+            or (origin is not None and origin != f"http://{request.headers.get('host')}")
+            or not _allowed_site(request)
+            or request.headers.get("content-encoding", "identity").lower() != "identity"
+        ):
             response = invalid()
         else:
             try:
@@ -85,9 +134,18 @@ def create_app(study: Study, source: Path) -> FastAPI:
         )
         return response
 
+    @app.api_route("/static/{asset:path}", methods=["GET", "HEAD"])
+    def public_file(asset: str):
+        if asset not in PUBLIC_ASSETS:
+            raise HTTPException(status_code=404)
+        path = STATIC / asset
+        if path.resolve() != STATIC.resolve() / asset or not path.is_file():
+            raise HTTPException(status_code=404)
+        return FileResponse(path)
+
     @app.get("/")
     def home():
-        return FileResponse(STATIC / "index.html")
+        return public_file("index.html")
 
     @app.get("/api/study")
     def describe():
@@ -121,5 +179,4 @@ def create_app(study: Study, source: Path) -> FastAPI:
     async def compare(request: Request):
         return await run_demo(request, history_test)
 
-    app.mount("/static", StaticFiles(directory=STATIC))
     return app

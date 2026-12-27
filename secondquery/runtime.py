@@ -12,6 +12,20 @@ class InUse(RuntimeError):
     """Operator resources already in use."""
 
 
+def check_locations(folder: Path, root: Path) -> None:
+    """Avoid writing private files in public assets or over source material."""
+    assets = Path(__file__).with_name("static").resolve()
+    source, target = folder.resolve(), root.resolve()
+    if (
+        source == target
+        or target.is_relative_to(assets)
+        or source.is_relative_to(assets)
+        or root.is_symlink()
+        or root.is_junction()
+    ):
+        raise InUse("Choose a separate private workspace and keep inputs outside web assets.")
+
+
 @contextmanager
 def operator_lease(root: Path):
     """An OS lock is released on process exit, including abnormal termination."""
@@ -49,6 +63,11 @@ def loopback(port: int):
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             sock.bind(("127.0.0.1", port))
+        except OSError as exc:
+            raise InUse("Local port unavailable. Select another port with --port.") from exc
+        # With SO_REUSEADDR, bind alone is not exclusive on POSIX.
+        try:
+            sock.listen()
         except OSError as exc:
             raise InUse("Local port unavailable. Select another port with --port.") from exc
         yield sock

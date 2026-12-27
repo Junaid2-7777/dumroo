@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import csv
 import functools
+import glob
 import hashlib
 import hmac
 import time
+from collections.abc import Iterator
 from pathlib import Path
+from typing import TextIO
 
 import duckdb
 
@@ -72,10 +75,34 @@ def _date(column: str) -> str:
     )
 
 
-def _inspect_csv(path: Path, role: str) -> tuple[list[str], int]:
+def _checked_lines(stream: TextIO, role: str) -> Iterator[str]:
+    """Check the one boundary csv.reader(strict=True) permits inside bare text.
+
+    A quote may open a field only at a record start or after a delimiter.
+    Keep track across physical lines because quoted fields can contain newlines.
+    csv.reader still checks closing quotes, record lengths and end of file.
+    """
+    quoted = False
+    for line in stream:
+        if "\0" in line:
+            raise IngestionError(f"{role}: invalid CSV character.")
+        if '"' in line:
+            index = line.find('"')
+            while index >= 0:
+                if quoted and line.startswith('""', index):
+                    index = line.find('"', index + 2)
+                    continue
+                if not quoted and index and line[index - 1] != ",":
+                    raise IngestionError(f"{role}: quote inside an unquoted CSV field.")
+                quoted = not quoted
+                index = line.find('"', index + 1)
+        yield line
+
+
+def _inspect_csv(path: Path, role: str) -> tuple[list[str], int, bool]:
     """Establish record boundaries independently of the database parser."""
     with path.open("r", encoding="utf-8-sig", newline="") as stream:
-        reader = csv.reader(stream, strict=True)
+        reader = csv.reader(_checked_lines(stream, role), strict=True)
         names = [s.strip().lower() for s in next(reader, [])]
         if (
             not set(_REQUIRED[role]) <= set(names)
@@ -89,27 +116,32 @@ def _inspect_csv(path: Path, role: str) -> tuple[list[str], int]:
         count = 0
         for row in reader:
             count += 1
-            if len(row) != len(names) or any("\0" in value for value in row):
+            if len(row) != len(names):
                 raise IngestionError(f"{role}: invalid CSV record.")
-    return names, count
+        mixed_newlines = isinstance(stream.newlines, tuple)
+    return names, count, mixed_newlines
 
 
 def _scan(con, path: Path, role: str) -> None:
     """Only internal column names appear in SQL. Keep logical CSV ordinals."""
-    names, count = _inspect_csv(path, role)
+    names, count, mixed_newlines = _inspect_csv(path, role)
     # Positional aliases keep unused fields in duplicate comparison without
     # creating a SQL identifier or an expression from untrusted header text.
     schema = ", ".join(f"'f{i}':'VARCHAR'" for i in range(len(names)))
     columns = ", ".join(f"f{i}" for i in range(len(names)))
+    # DuckDB's strict scanner rejects even valid mixtures of LF and CRLF.
+    # Permit these only after checking every record with the strict reader.
+    # Paths are literal, including folders such as [2] and f1=value.
+    strict = "false" if mixed_newlines else "true"
     con.execute(
         f"""
         CREATE TEMP TABLE sq_source AS
         SELECT row_number() OVER () AS source_row, hash({columns}) AS bucket, *
         FROM read_csv(?, header=true, auto_detect=false, columns={{{schema}}},
-                      delim=',', quote='"', escape='"', strict_mode=true,
-                      parallel=false, ignore_errors=false)
+                      delim=',', quote='"', escape='"', strict_mode={strict},
+                      parallel=false, ignore_errors=false, hive_partitioning=false)
         """,
-        [str(path.resolve())],
+        [glob.escape(str(path.resolve()))],
     )
     if con.execute("SELECT count(*) FROM sq_source").fetchone()[0] != count:
         raise IngestionError(f"{role}: parser disagreement.")
@@ -122,18 +154,26 @@ def _scan(con, path: Path, role: str) -> None:
             SELECT bucket FROM sq_source GROUP BY bucket HAVING count(*) > 1
         ) USING (bucket)
     """)
-    fields = []
+    fields, raw, cleaned_fields = [], [], []
     for col in _REQUIRED[role] + _OPTIONAL[role]:
         value = "NULL::VARCHAR"
         if col in names:
-            cleaned = f"regexp_replace(f{names.index(col)}, '{_OUTER_SPACE}', '', 'g')"
+            source = f"f{names.index(col)}"
+            cleaned = f"regexp_replace({source}, '{_OUTER_SPACE}', '', 'g')"
             value = f"nullif({cleaned}, '')"
+            raw.append(f"coalesce(strlen({source}), 0)")
+            cleaned_fields.append(f'coalesce(strlen("{col}"), 0)')
         fields.append(f'{value} AS "{col}"')
+    # Trimming only removes bytes. Comparing lengths reuses the cleaned fields
+    # and keeps raw text out of later phases of the pipeline.
     con.execute(f"""
         CREATE TEMP VIEW sq_records AS
-        SELECT source_row, coalesce(original_row,source_row) AS representative,
-               {", ".join(fields)}
-        FROM sq_source LEFT JOIN sq_duplicates USING (source_row)
+        SELECT * EXCLUDE (raw_length), raw_length > ({" + ".join(cleaned_fields)}) AS trimmed
+        FROM (
+            SELECT source_row, coalesce(original_row,source_row) AS representative,
+                   {", ".join(fields)}, {" + ".join(raw)} AS raw_length
+            FROM sq_source LEFT JOIN sq_duplicates USING (source_row)
+        )
     """)
 
 
@@ -180,6 +220,7 @@ def _classify(con, role: str, errors: dict[str, str], changes: dict[str, str]) -
     # unavailable check. A source row can trigger more than one rule.
     for key in errors:
         rules.setdefault(key, 0)
+    changes = {"outer_whitespace_trimmed": "trimmed", **changes}
     metrics = ", ".join(f"count(*) FILTER (WHERE {test})" for test in changes.values())
     hits = con.execute(f"SELECT {metrics} FROM sq_check").fetchone()
     rules.update(zip(changes, hits, strict=True))
@@ -215,6 +256,8 @@ def _patients(con, shift: bool) -> dict:
         {
             "blank_death": "deathdate IS NULL",
             "ignored_death": "deathdate IS NOT NULL AND (dod IS NULL OR dod<dob)",
+            "birth_time_to_day": "length(birthdate)>10 AND dob IS NOT NULL",
+            "death_time_to_day": "length(deathdate)>10 AND dod IS NOT NULL",
         },
     )
     con.execute(f"""
@@ -234,11 +277,11 @@ def _patients(con, shift: bool) -> dict:
     return result
 
 
-def _common_errors() -> dict[str, str]:
+def _common_errors(code_pattern: str) -> dict[str, str]:
     return {
         "missing_key": "patient IS NULL",
         "unknown_patient": "patient IS NOT NULL AND pid IS NULL",
-        "invalid_code": "code IS NULL OR NOT regexp_full_match(code,'[0-9]{1,18}')",
+        "invalid_code": f"code IS NULL OR NOT regexp_full_match(code,'{code_pattern}')",
     }
 
 
@@ -247,13 +290,16 @@ def _history_changes() -> dict[str, str]:
         "blank_encounter": "encounter IS NULL",
         "blank_stop": "stop IS NULL",
         "ignored_stop": "stop IS NOT NULL AND (stop_date IS NULL OR stop_date < start_date)",
+        "start_time_to_day": "length(start)>10 AND start_date IS NOT NULL",
+        "stop_time_to_day": "length(stop)>10 AND stop_date IS NOT NULL",
+        "start_after_recorded_death": "start_date > dod",
     }
 
 
 def _start_stop(con) -> None:
     con.execute(f"""
         CREATE TEMP VIEW sq_history AS
-        SELECT r.*, p.pid, p.dob, p.delta, {_date("start")} AS start_date,
+        SELECT r.*, p.pid, p.dob, p.dod, p.delta, {_date("start")} AS start_date,
                {_date("stop")} AS stop_date
         FROM sq_records r LEFT JOIN sq_people p ON r.patient = p.raw_key
     """)
@@ -266,10 +312,14 @@ def _conditions(con) -> dict:
         con,
         "conditions",
         {
-            **_common_errors(),
+            **_common_errors("[1-9][0-9]{5,17}"),
             "invalid_date": "start IS NOT NULL AND start_date IS NULL",
         },
-        {**_history_changes(), "undated_diagnosis": "start IS NULL"},
+        {
+            **_history_changes(),
+            "undated_diagnosis": "start IS NULL",
+            "diagnosis_before_birth": "start_date < dob",
+        },
     )
     con.execute("""
         CREATE TABLE conditions AS
@@ -307,7 +357,7 @@ def _medications(con) -> dict:
         con,
         "medications",
         {
-            **_common_errors(),
+            **_common_errors("[0-9]{1,18}"),
             "invalid_date": "start_date IS NULL",
             "before_birth": "start_date < dob",
             "drug_conflict": "mapping='drug_conflict'",
@@ -316,6 +366,7 @@ def _medications(con) -> dict:
         {
             **_history_changes(),
             "blank_payer": "payer IS NULL",
+            "unidentified_product": "len(ingredients)=0",
             "combination": "len(ingredients)>1",
             **{
                 name: f"mapping='{name}'"
@@ -344,6 +395,30 @@ def _medications(con) -> dict:
                sq_ref('payer',payer) AS payer_ref
         FROM sq_keep
     """)
+    # A completely unidentified product carries no ingredient to flag.
+    # Check whether it could displace an accepted first date for this same
+    # person. Compare shifted dates on both sides, even for unknown starts.
+    result["rules"]["unidentified_before_known_start"] = 0
+    if result["rules"]["unidentified_product"]:
+        con.execute("""
+            CREATE TEMP TABLE sq_at_risk AS
+            SELECT unknown.source_row, firsts.ingredient
+            FROM sq_check unknown
+            JOIN (
+                SELECT pid, ingredient, min(start_day) AS first_day
+                FROM medications GROUP BY pid, ingredient
+            ) firsts USING (pid)
+            WHERE len(unknown.ingredients)=0 AND
+                  (unknown.start_date IS NULL OR unknown.start_date+unknown.delta < first_day)
+        """)
+        result["rules"]["unidentified_before_known_start"] = con.execute(
+            "SELECT count(DISTINCT source_row) FROM sq_at_risk"
+        ).fetchone()[0]
+        con.execute("""
+            INSERT INTO uncertain_drugs
+            SELECT ingredient FROM sq_at_risk EXCEPT SELECT ingredient FROM uncertain_drugs
+        """)
+        con.execute("DROP TABLE sq_at_risk")
     con.execute("DROP TABLE sq_catalog")
     return result
 
@@ -360,11 +435,11 @@ def _observations(con) -> dict:
     con.execute(f"""
         CREATE TEMP TABLE sq_check AS
         WITH parsed AS (
-            SELECT r.source_row, r.representative, r.code, r.encounter, r.units,
+            SELECT r.source_row, r.representative, r.code, r.encounter, r.units, r.trimmed,
                    r.patient IS NULL AS missing_patient, length(r.date)>10 AS has_time,
                    r.value IS NULL AS missing_value,
                    CASE WHEN u.kind='text' THEN r.value END AS category,
-                   p.pid, p.delta, u.kind, u.canonical,
+                   p.pid, p.dob, p.dod, p.delta, u.kind, u.canonical,
                    {_date("r.date")} AS observed,
                    lower(r.type) AS value_type,
                    CASE WHEN regexp_full_match(r.value,'{_DECIMAL}')
@@ -399,9 +474,14 @@ def _observations(con) -> dict:
             "blank_encounter": "encounter IS NULL",
             "blank_unit": "units IS NULL",
             "categorical": "kind='text'",
-            "volume_conversion": "convert_volume",
+            "volume_conversion": "convert_volume AND converted IS NOT NULL",
             "unit_case": "adjust_case",
-            "time_to_day": "has_time",
+            "time_to_day": "has_time AND observed IS NOT NULL",
+            "observation_before_birth": "observed < dob",
+            "observation_after_recorded_death": "observed > dod",
+            "hba1c_percent_outside_0_to_100": (
+                "code='4548-4' AND units='%' AND converted NOT BETWEEN 0 AND 100"
+            ),
         },
     )
     con.execute("""
@@ -474,6 +554,15 @@ def ingest(con: duckdb.DuckDBPyConnection, folder: Path, secret: bytes, shift: b
                 retained = stats["facts"]
             if retained != stats["retained"]:
                 raise IngestionError(f"{role}: incomplete materialization.")
+            # These two counters refer to retained source rows, even for
+            # multi-ingredient prescriptions that create several facts.
+            stats["rules"]["patient_key_replaced"] = retained
+            dated = retained
+            if role == "conditions":
+                dated = con.execute(
+                    "SELECT count(*) FROM conditions WHERE start_day IS NOT NULL OR stop_day IS NOT NULL"
+                ).fetchone()[0]
+            stats["rules"]["date_shift_applied"] = dated if shift else 0
             con.execute("DROP VIEW sq_keep")
             for table in ("sq_decisions", "sq_check"):
                 con.execute(f"DROP TABLE {table}")

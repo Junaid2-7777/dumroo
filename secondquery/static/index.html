@@ -61,7 +61,7 @@
               <label for="diagnosis">Diagnosis <small>Any date</small></label>
               <select id="diagnosis"><option>Loading terms…</option></select>
               <label for="custom-diagnosis" class="custom" hidden>SNOMED code
-                <input id="custom-diagnosis" type="text" maxlength="18" inputmode="numeric" pattern="[1-9][0-9]{5,17}" placeholder="Enter a numeric code" disabled>
+                <input id="custom-diagnosis" type="text" inputmode="numeric" pattern="[1-9][0-9]{5,17}" placeholder="Enter a numeric code" disabled>
               </label>
             </div>
             <div class="pair">
@@ -95,7 +95,7 @@
               </div>
               <div class="fields">
                 <label for="threshold">Value</label>
-                <div class="with-unit"><input id="threshold" type="text" inputmode="decimal" placeholder="Value" maxlength="26" required aria-describedby="unit"><span id="unit"></span></div>
+                <div class="with-unit"><input id="threshold" type="text" inputmode="decimal" placeholder="Value" required aria-describedby="unit"><span id="unit"></span></div>
               </div>
             </div>
             <div class="pair">
@@ -105,8 +105,12 @@
                   <option value="after">After first medication day</option>
                   <option value="30">At least 30 days after start</option>
                   <option value="90">At least 90 days after start</option>
+                  <option value="custom">Custom first day…</option>
                   <option value="any">Any date</option>
                 </select>
+                <label for="min-days" class="custom" hidden>First day after start
+                  <input id="min-days" type="number" min="1" max="36500" required inputmode="numeric" placeholder="1 to 36,500" disabled>
+                </label>
               </div>
               <div class="fields">
                 <label for="max-days">Within</label>
@@ -114,6 +118,7 @@
               </div>
             </div>
           </fieldset>
+          <p class="preview" id="preview" hidden></p>
           <p class="error" id="form-error" role="alert" hidden></p>
           <div class="form-footer">
             <span><svg aria-hidden="true"><use href="#lock"/></svg>Counts only</span>
@@ -143,11 +148,11 @@
             </div>
           </section>
           <section class="panel quality" aria-labelledby="check-title">
-            <h2 id="check-title"><svg aria-hidden="true"><use href="#activity"/></svg>Study checks</h2>
+            <h2 id="check-title"><svg aria-hidden="true"><use href="#activity"/></svg>Study preset checks</h2>
             <ul id="checks">
               <li>Source rows reconciled <span id="balanced">Checking</span></li>
               <li>Consistent date shifts <span id="shifted">Checking</span></li>
-              <li>Independent cohort match <span id="reference">Checking</span></li>
+              <li>Independent preset match <span id="reference">Checking</span></li>
             </ul>
             <a href="#lab" class="lab-link"><svg aria-hidden="true"><use href="#shield"/></svg>Explore the privacy checks<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </section>
@@ -167,7 +172,7 @@
           <div class="lab-intro">
             <div class="eyebrow"><svg aria-hidden="true"><use href="#lab-icon"/></svg>Isolated test</div>
             <h2>Three questions. One release history.</h2>
-            <p>Two counts can each meet the minimum yet reveal a small group by subtraction. Hold all other criteria fixed and change HbA1c on a separate population derived from the synthetic study.</p>
+            <p>Subtracting two large counts can reveal a small group. On a separate synthetic population, keep diabetes and first metformin use at age 18+ fixed. Vary only the later HbA1c threshold.</p>
           </div>
           <ol id="sequence" class="sequence">
             <li><span class="step">01</span><div><h3>Initial count</h3><p>HbA1c above 5.7%.</p></div><strong></strong></li>
@@ -263,7 +268,7 @@
     <div class="picker-search">
       <label for="lab-search">Name, LOINC code or unit</label>
       <input id="lab-search" type="search" autocomplete="off" spellcheck="false" autofocus placeholder="Search the lab catalog" aria-controls="lab-matches" aria-describedby="picker-help">
-      <span class="visually-hidden" id="picker-help">Browse matches with the up and down arrows. Press Enter to select a test or Escape to close.</span>
+      <span class="visually-hidden" id="picker-help">Browse with the up and down arrows. Enter selects a single match or moves to the first of several. Press Enter on a test to select it, or Escape to close.</span>
       <p id="match-message" role="status"></p>
     </div>
     <ul id="lab-matches" aria-label="Matching lab tests"></ul>
@@ -282,9 +287,12 @@
         <li>Use the earliest start across metformin formulations, including combination drugs. A later refill cannot replace an earlier start.</li>
         <li>Compare age on the original calendar date. For the study question, HbA1c (LOINC 4548-4) must be in percent, strictly above 5.7 and on a later calendar day. A same-day test never qualifies.</li>
       </ul>
+      <h3>Editing the question</h3>
+      <p>An omitted filter requires no record of that type. Age applies only to the first medication start. Removing the medication clears age and follow-up timing. Removing the lab clears its value and timing. Both ends of a follow-up window are inclusive. Day 1 is the next calendar day.</p>
       <h3>Release policy</h3>
       <p>Withhold counts below <span class="minimum">10</span>. Every new answer must also preserve that minimum in each nonempty group formed by previous releases on this dataset. Restoring the study question does not clear the release history.</p>
-      <p>Denials can still reveal information. This safeguard has no formal differential privacy guarantee.</p>
+      <p>Uncertain medication evidence can also prevent a release. The same message covers all refusals. Denials can still reveal information. This safeguard has no formal differential privacy guarantee.</p>
+      <p>The SQ label identifies a question under the release policy. It does not certify the dataset or count. Custom diagnosis codes are omitted from copied results.</p>
       <h3>Study checks</h3>
       <p>Check that each input row is accounted for, that a patient’s dates shift together, and that an independent calculation agrees on study membership. These checks refer to the original study, even when you change the filters.</p>
       <p class="credit">MITRE Coherent Data Set, Dumroo synthetic subset · CC BY 4.0. Records are normalized and pseudonymized for this exercise.</p>

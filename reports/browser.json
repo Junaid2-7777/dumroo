@@ -1,13 +1,19 @@
 {
-  "started": "2026-12-27T21:31:30.402565+05:30",
-  "scope": "Local study preset, lab and history test, Playwright Chromium emulation",
+  "started": "2026-12-27T22:39:27.895756+05:30",
+  "scope": "Real local preset and fixed demos. Editor, malformed and retry checks use intercepted responses in Playwright Chromium emulation.",
   "channel": "chrome",
   "events": [
     {
       "viewport": "desktop",
-      "test": "default automatic study release matches API",
+      "test": "valid API decision",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "default automatic study decision matches API",
       "passed": true,
-      "navigation_to_result_ms": 445.0
+      "decision": "released",
+      "navigation_to_result_ms": 469.51
     },
     {
       "viewport": "desktop",
@@ -16,7 +22,7 @@
     },
     {
       "viewport": "desktop",
-      "test": "study checks",
+      "test": "preset checks and configured date mode",
       "passed": true
     },
     {
@@ -41,7 +47,7 @@
     },
     {
       "viewport": "desktop",
-      "test": "selecting the current test keeps the released result",
+      "test": "selecting the current test keeps the original decision",
       "passed": true
     },
     {
@@ -73,7 +79,7 @@
       "viewport": "desktop",
       "test": "withholding and fault checks",
       "passed": true,
-      "three_lab_interactions_ms": 377.07
+      "three_lab_interactions_ms": 358.57
     },
     {
       "viewport": "desktop",
@@ -109,7 +115,7 @@
       "viewport": "desktop",
       "test": "history diagram shows only categories, pairwise and combined decisions agree with API",
       "passed": true,
-      "three_history_interactions_ms": 338.69
+      "three_history_interactions_ms": 305.3
     },
     {
       "viewport": "desktop",
@@ -133,15 +139,101 @@
     },
     {
       "viewport": "desktop",
-      "test": "only default question and isolated tests, no browser errors",
+      "test": "multiple matches focus first",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "new lab clears value and copy",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "#threshold rejects invalid input before request",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "#custom-diagnosis rejects invalid input before request",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "#min-days rejects invalid input before request",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "#max-days rejects invalid input before request",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "custom interval draft and preset scope",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "mocked follow-up receives exact interval, no stale result",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "disabled age and timing, preview limited to diagnosis",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "no inactive filters sent, malformed release hidden",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "retry preserves criteria",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "restore clears custom fields and replays the original decision",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "narrow draft preserves full diagnosis, LOINC and decimal",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "short screen can read first result",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "incomplete lab fails closed",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "invalid demo minimum fails closed",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "only preset and fixed demos reached server, no browser errors",
       "passed": true,
       "browser_errors": []
     },
     {
       "viewport": "mobile",
-      "test": "default automatic study release matches API",
+      "test": "valid API decision",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "default automatic study decision matches API",
       "passed": true,
-      "navigation_to_result_ms": 154.9
+      "decision": "released",
+      "navigation_to_result_ms": 153.77
     },
     {
       "viewport": "mobile",
@@ -150,7 +242,7 @@
     },
     {
       "viewport": "mobile",
-      "test": "study checks",
+      "test": "preset checks and configured date mode",
       "passed": true
     },
     {
@@ -175,7 +267,7 @@
     },
     {
       "viewport": "mobile",
-      "test": "selecting the current test keeps the released result",
+      "test": "selecting the current test keeps the original decision",
       "passed": true
     },
     {
@@ -207,7 +299,7 @@
       "viewport": "mobile",
       "test": "withholding and fault checks",
       "passed": true,
-      "three_lab_interactions_ms": 351.42
+      "three_lab_interactions_ms": 348.84
     },
     {
       "viewport": "mobile",
@@ -243,7 +335,7 @@
       "viewport": "mobile",
       "test": "history diagram shows only categories, pairwise and combined decisions agree with API",
       "passed": true,
-      "three_history_interactions_ms": 310.33
+      "three_history_interactions_ms": 299.39
     },
     {
       "viewport": "mobile",
@@ -267,12 +359,92 @@
     },
     {
       "viewport": "mobile",
-      "test": "only default question and isolated tests, no browser errors",
+      "test": "multiple matches focus first",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "new lab clears value and copy",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "#threshold rejects invalid input before request",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "#custom-diagnosis rejects invalid input before request",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "#min-days rejects invalid input before request",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "#max-days rejects invalid input before request",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "custom interval draft and preset scope",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "mocked follow-up receives exact interval, no stale result",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "disabled age and timing, preview limited to diagnosis",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "no inactive filters sent, malformed release hidden",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "retry preserves criteria",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "restore clears custom fields and replays the original decision",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "narrow draft preserves full diagnosis, LOINC and decimal",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "short screen can read first result",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "incomplete lab fails closed",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "invalid demo minimum fails closed",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "only preset and fixed demos reached server, no browser errors",
       "passed": true,
       "browser_errors": []
     }
   ],
   "passed": true,
   "version": "159.0.8154.113",
-  "finished": "2026-12-27T21:31:40.410384+05:30"
+  "finished": "2026-12-27T22:39:35.667610+05:30"
 }

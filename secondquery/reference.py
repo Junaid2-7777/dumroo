@@ -97,12 +97,38 @@ def _metformin(code: str, description: str) -> bool:
         return code == "860975"
     if not _DRUG.search(label):
         return False
+    # Check words separately from the product recognizer. A denial, allergy
+    # or discontinuation notice is not sufficient evidence of an exposure.
+    if set(re.findall(r"\w+", label)).intersection(
+        {
+            "no",
+            "not",
+            "non",
+            "never",
+            "without",
+            "free",
+            "or",
+            "unknown",
+            "avoid",
+            "allergic",
+            "allergy",
+            "hold",
+            "held",
+            "stop",
+            "stopped",
+            "discontinue",
+            "discontinued",
+            "discontinues",
+            "contraindicated",
+        }
+    ):
+        return False
     if code == "860975" and _PARTNER.search(label):
         return False
     # A concentration can name the volume explicitly, e.g. 500mg/5 mL.
     # Test each ingredient separately. Ignore ratios in numeric pack labels.
     start = 0
-    for separator in re.finditer(r"\band\b|(?<!\d)[+/]|[+/](?!\d)", label):
+    for separator in re.finditer(r"\b(?:and|plus|with)\b|[&;|]|(?<!\d)[+/,]|[+/,](?!\d)", label):
         if separator.group() == "/" and _dose_slash(label, separator.start()):
             continue
         part = label[start : separator.start()]

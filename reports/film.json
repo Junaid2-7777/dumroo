@@ -1027,6 +1027,257 @@
         "mono_24khz_sha256": "baf05b846373ed42db1bc884af985e3027446a0e4df39331ff185226db793dc2",
         "duration_s": 81.0
       }
+    },
+    {
+      "stage": "passed",
+      "offsite": 0,
+      "errors": 0,
+      "started": "2026-12-27T17:09:37.138810+00:00",
+      "study": {
+        "status": "released",
+        "count": 66,
+        "definition": "Diabetes at any time \u00b7 First metformin start at age 18+ \u00b7 HbA1c > 5.7 % on a later day",
+        "receipt": "SQ-78F09868"
+      },
+      "lab": {
+        "steps": [
+          {
+            "status": "released",
+            "count": 20,
+            "definition": "Diabetes at any time \u00b7 First metformin start at age 18+ \u00b7 HbA1c > 5.7 % on a later day",
+            "receipt": "SQ-78F09868"
+          },
+          {
+            "status": "withheld"
+          },
+          {
+            "status": "released",
+            "count": 10,
+            "definition": "Diabetes at any time \u00b7 First metformin start at age 18+ \u00b7 HbA1c > 7 % on a later day",
+            "receipt": "SQ-84C84C9D"
+          }
+        ],
+        "faults": [
+          {
+            "label": "Wrong lab unit",
+            "passed": true,
+            "detail": "A result in mg/dL was rejected because HbA1c requires percent."
+          },
+          {
+            "label": "Impossible date",
+            "passed": true,
+            "detail": "31 April was rejected before comparing calendar days."
+          },
+          {
+            "label": "Unknown patient",
+            "passed": true,
+            "detail": "An observation without a matching patient was rejected."
+          },
+          {
+            "label": "Identifying request",
+            "passed": true,
+            "detail": "The query language refused a patient identifier."
+          }
+        ],
+        "verified": true
+      },
+      "history_test": {
+        "verified": true,
+        "steps": [
+          {
+            "status": "released",
+            "count": 40,
+            "definition": "Diabetes at any time",
+            "receipt": "SQ-78BF7F30"
+          },
+          {
+            "status": "released",
+            "count": 40,
+            "definition": "First metformin start",
+            "receipt": "SQ-52DBD7BE"
+          },
+          {
+            "status": "withheld"
+          }
+        ],
+        "pairwise": [
+          true,
+          true
+        ],
+        "minimum": 10
+      },
+      "frames": [
+        "history.png",
+        "lab0.png",
+        "lab1.png",
+        "lab2.png",
+        "lab3.png",
+        "policy.png",
+        "study.png"
+      ],
+      "scenes": [
+        [
+          0,
+          "intro",
+          []
+        ],
+        [
+          5.6,
+          "study",
+          [
+            "#receipt"
+          ]
+        ],
+        [
+          10.35,
+          "pipeline",
+          []
+        ],
+        [
+          21,
+          "study",
+          [
+            "#drug",
+            ".with-unit:has(#min-age)"
+          ]
+        ],
+        [
+          26.9,
+          "study",
+          [
+            "#diagnosis"
+          ]
+        ],
+        [
+          29.5,
+          "study",
+          [
+            "#timing"
+          ]
+        ],
+        [
+          33,
+          "study",
+          [
+            ".with-unit:has(#threshold)"
+          ]
+        ],
+        [
+          35.55,
+          "study",
+          [
+            "#receipt"
+          ]
+        ],
+        [
+          38.1,
+          "study",
+          [
+            "#checks"
+          ]
+        ],
+        [
+          42.4,
+          "study",
+          [
+            ".lab-link"
+          ]
+        ],
+        [
+          43.8,
+          "lab0",
+          []
+        ],
+        [
+          47.6,
+          "lab0",
+          [
+            "#advance"
+          ]
+        ],
+        [
+          48.9,
+          "lab1",
+          [
+            "#sequence li:nth-child(1)"
+          ]
+        ],
+        [
+          52.9,
+          "lab2",
+          [
+            "#sequence li:nth-child(2)"
+          ]
+        ],
+        [
+          55,
+          "lab2",
+          [
+            "#sequence"
+          ]
+        ],
+        [
+          60.7,
+          "lab3",
+          [
+            "#sequence li:nth-child(3)"
+          ]
+        ],
+        [
+          64.7,
+          "lab3",
+          []
+        ],
+        [
+          65.9,
+          "faults",
+          []
+        ],
+        [
+          72.7,
+          "history",
+          [
+            "#history-comparison"
+          ]
+        ],
+        [
+          76.1,
+          "outro",
+          []
+        ]
+      ],
+      "output": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "duration": "81.000000",
+            "nb_frames": "1620"
+          },
+          {
+            "codec_name": "aac",
+            "duration": "81.000000",
+            "nb_frames": "7595"
+          }
+        ],
+        "format": {
+          "duration": "81.000000",
+          "size": "3874528"
+        }
+      },
+      "decoded": true,
+      "narrated": true,
+      "sha256": "a6981e1e28ef038b36db6c45fdad7ba0647cb4c3b77ef11cb86c09ea1f182736",
+      "timestamp": "2026-12-27T17:10:08.719903+00:00",
+      "audio_review": {
+        "verified_utc": "2026-12-27T17:15:50.822294+00:00",
+        "matches_previous_auditioned_track_pcm": true,
+        "mono_24khz_sha256": "baf05b846373ed42db1bc884af985e3027446a0e4df39331ff185226db793dc2",
+        "duration_s": 81
+      }
     }
   ]
 }

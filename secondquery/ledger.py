@@ -11,6 +11,7 @@ import hashlib
 import hmac
 import json
 import sqlite3
+import threading
 from collections.abc import Callable, Iterable
 from contextlib import closing
 from pathlib import Path
@@ -77,6 +78,11 @@ def _people(cells: Cells) -> Iterable[str]:
         yield from cell
 
 
+def _membership(cells: Cells) -> dict[str, int]:
+    """Live witness for this handle. A new cell may split an old one, never merge two."""
+    return {person: number for number, cell in enumerate(cells) for person in cell}
+
+
 class Ledger:
     """One durable partition per disjoint study, shared by all users of this workspace."""
 
@@ -93,12 +99,15 @@ class Ledger:
         self.secret = secret
         self.snapshot = snapshot
         self.people = frozenset(people)
+        self._decision_lock = threading.Lock()
         with closing(self._open()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             current, legacy = self._verify(db, allow_legacy=True)
-            if current is None:
+            enrolling = current is None
+            if enrolling:
                 # Never start another release history for an overlapping population.
-                self._save(db, [sorted(self.people)] if self.people else [], create=True)
+                current = [sorted(self.people)] if self.people else []
+                self._save(db, current, create=True)
                 try:
                     db.executemany(
                         "INSERT INTO people VALUES (?,?)",
@@ -108,12 +117,13 @@ class Ledger:
                     raise IntegrityError("Overlapping snapshot requires review") from exc
             if legacy:
                 db.execute("PRAGMA user_version=1")
-            if legacy or current is None:
+            if legacy or enrolling:
                 _seal(db, secret)
             if publish is not None:
                 # A failed file replacement must not reserve this population.
                 # No reader is returned until the SQLite commit also succeeds.
                 publish()
+        self._witness = _membership(current)
 
     def _open(self) -> sqlite3.Connection:
         # mode=rw fails on lost history. No accidental empty reinitialization.
@@ -178,9 +188,8 @@ class Ledger:
         if db.execute(statement, args).rowcount != 1:
             raise IntegrityError("Release history unavailable")
 
-    def release(self, selected: set[str], definition: str) -> dict:
-        if not selected.issubset(self.people):
-            raise IntegrityError("Unknown study membership")
+    def _commit_decision(self, selected: set[str]) -> bool:
+        """Called under the handle lock, which extends through updating the witness."""
         with closing(self._open()) as db, db:
             # Hold the writer lock from the first read through the durable commit.
             # This also orders different processes sharing the same privacy file.
@@ -188,14 +197,35 @@ class Ledger:
             previous, _ = self._verify(db)
             if previous is None:
                 raise IntegrityError("Missing study history")
+            # Other writers may have committed further refinements. Verify actual
+            # membership, since an incompatible copy may have the same cell count.
+            if any(len({self._witness[p] for p in cell}) != 1 for cell in previous):
+                raise IntegrityError("History contradicts a previously observed release")
             updated = refine(previous, selected)
-            if updated is None:
-                return {"status": "withheld"}
-            if updated != previous:
+            if updated is not None and updated != previous:
                 self._save(db, updated)
                 _seal(db, self.secret)
+        # A denied request may have observed a new refinement by a different
+        # writer. Remember that committed history too, but never a failed commit.
+        self._witness = _membership(previous if updated is None else updated)
+        return updated is not None
+
+    def release(
+        self, selected: set[str], definition: str, *, custom_code: str | None = None
+    ) -> dict:
+        if not selected.issubset(self.people):
+            raise IntegrityError("Unknown study membership")
+        with self._decision_lock:
+            if not self._commit_decision(selected):
+                return {"status": "withheld"}
         # Return only after commit. This reference names a definition, never a person.
-        digest = hashlib.sha256(f"{POLICY}/{definition}".encode()).hexdigest()
+        if custom_code is None:
+            digest = hashlib.sha256(f"{POLICY}/{definition}".encode()).hexdigest()
+        else:
+            # Different custom terms share a neutral label. Separate their receipts
+            # locally without publishing a dictionary-checkable hash of the code.
+            label = f"secondquery/receipt/v1/{POLICY}/{custom_code}/{definition}".encode()
+            digest = hmac.digest(self.secret, label, "sha256").hex()
         return {
             "status": "released",
             "count": len(selected),
