@@ -1,0 +1,30 @@
+{
+  "time": "2026-12-27T21:34:21.451255+05:30",
+  "checks": [
+    {
+      "width": 1440,
+      "summary_controls": 4,
+      "initial_width": 1440,
+      "expanded_width": 1440,
+      "all_open": true,
+      "external_requests": 0
+    },
+    {
+      "width": 390,
+      "summary_controls": 4,
+      "initial_width": 390,
+      "expanded_width": 390,
+      "all_open": true,
+      "external_requests": 0
+    },
+    {
+      "width": 320,
+      "summary_controls": 4,
+      "initial_width": 320,
+      "expanded_width": 320,
+      "all_open": true,
+      "external_requests": 0
+    }
+  ],
+  "passed": true
+}

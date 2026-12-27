@@ -1224,6 +1224,464 @@
       "elapsed_s": 74.472035,
       "process_peak_rss_bytes": 1683185664,
       "ended_utc": "2026-12-27T15:16:42.131+00:00"
+    },
+    {
+      "started_utc": "2026-12-27T16:02:51.286+00:00",
+      "stage": "complete",
+      "status": "passed",
+      "command": "python -m tools.benchmark --data <input> --output <report>",
+      "protocol": {
+        "api": "FastAPI TestClient, serial POST /api/count, nearest rank",
+        "warmups": 5,
+        "timed_calls": 50,
+        "orders": {
+          "thresholds_first": [
+            "official",
+            "above_6",
+            "above_7",
+            "above_8",
+            "within_90_days"
+          ],
+          "time_first": [
+            "official",
+            "within_90_days",
+            "above_6",
+            "above_7",
+            "above_8"
+          ]
+        },
+        "key": "fresh random key, retained across three imports"
+      },
+      "environment": {
+        "python": "3.14.7",
+        "virtualenv": true,
+        "packages": {
+          "duckdb": "1.5.6",
+          "numpy": "2.5.4",
+          "pandas": "3.0.6",
+          "psutil": "7.2.2",
+          "fastapi": "0.143.0",
+          "pydantic": "2.14.1",
+          "starlette": "1.11.2",
+          "httpx": "0.28.1",
+          "anyio": "4.16.0"
+        },
+        "os": [
+          "Windows",
+          "11",
+          "10.0.26300",
+          "AMD64"
+        ],
+        "cpu": "AMD Ryzen 9 5900HX with Radeon Graphics",
+        "cores": 8,
+        "logical_processors": 16,
+        "ram_bytes": 16477028352,
+        "policy": "partition-v1",
+        "minimum": 10,
+        "sha256": {
+          "benchmark.py": "aea1518b15400b8743ee76b83f43919fc1c5cfbbe4a382aff69cc6dcdc7a745f",
+          "requirements-dev.txt": "7e50321e73fbce82420ac910f6aa29ccd42263ad6ecc30e9a5bb4b0bc99ae404",
+          "requirements.txt": "0dbd465a3a735d193050fe66a3626be6eaf77412ae0ae7d6239fe2fb8fce0c7e",
+          "__init__.py": "800259a3e40c943419b1b3e615063d9d1a05070fb2fcb62433ec0c8cdbdb71b9",
+          "__main__.py": "30d657882e89d9de398e63db161ae54562d9967d0e38c48c2c88c8063d4b8b40",
+          "api.py": "56990c3e17a2608cdde27037396d0fd5189b329f9d132d1b4281881382beec9f",
+          "audit.py": "9849aacab13bfcf08742e25ca79dd756029f11a74e3d82b137951e1836da9bc5",
+          "catalog.py": "ee2bd79072bbc002670a362fcb0bb661649a56f0c8aaccb52477fb11642f842f",
+          "fixtures.py": "db8f47a74aba2b33ae755934c11125c104b3efd2c15c6e3eaaa619035e37f0c4",
+          "history_test.py": "e43d449c487d75ab5728c84bbc248ec2d5944004deb318a8aa16587e20811dd0",
+          "ingest.py": "7e4c3326ea9a64f0f800642ebe14a9b18947a33d1f624d315abbbe5e10cd62a8",
+          "ledger.py": "e9d2d2463e5a51b83521ef098b403cd5bffc52ca91e79391cc1ea95657e5085c",
+          "normalize.py": "f9ac4255454f306260b570e9b4d3ef87f98855addd8d2502902e89fb9d4585f5",
+          "query.py": "fbe550ae7d49f30933ee0cb469f7a76815468ee4cb371e67cee67254d0a74876",
+          "reference.py": "6f1d478b735ab23f245f33bbc0e24ca787603bdec55ceba185f2e8e510a2ca13",
+          "runtime.py": "7465c50cfe55e4df98980609ec85f95f65ed8e6cebe0e9aed297a1cf69504c04",
+          "study.py": "b28cfe2d5fc94389aec5f5f33e7383a81c562b921ff3901d4d96a1498d872d05"
+        },
+        "paid_services": 0
+      },
+      "input_bytes": 340933852,
+      "imports": [
+        {
+          "scenario": "fresh",
+          "shifted": true,
+          "resources": {
+            "interval_ms": 50,
+            "samples": 492,
+            "sampled_rss_bytes": 1627004928,
+            "sampled_disk_bytes": 56242616,
+            "final_disk_bytes": 55560688
+          },
+          "prepare_s": 28.363964,
+          "phases_s": {
+            "preflight": 0.228296,
+            "ingest": 24.437017,
+            "reference": 3.40569,
+            "finalize": 0.27539,
+            "total": 28.346392
+          },
+          "by_file_s": {
+            "patients": 0.424409,
+            "conditions": 0.390812,
+            "medications": 6.30575,
+            "observations": 17.053156
+          },
+          "reference": {
+            "same_members": true,
+            "same_index_dates": true
+          },
+          "source_sha256": "ae79661d8d7b0d764326437975d5dfbae2eed33c93c1e58db40c14739bd2199d",
+          "store_bytes": 54276096,
+          "threads": 4,
+          "first_count_ms": 40.8522,
+          "rows": {
+            "patients": {
+              "input": 3539,
+              "retained": 3539,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 3539
+            },
+            "conditions": {
+              "input": 35874,
+              "retained": 35874,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 35874
+            },
+            "medications": {
+              "input": 371210,
+              "retained": 371210,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 423290
+            },
+            "observations": {
+              "input": 1480409,
+              "retained": 1464490,
+              "removed": 1249,
+              "rejected": 14670,
+              "facts": 1464490
+            }
+          },
+          "api": {
+            "official": {
+              "warmup_ms": [
+                40.3224,
+                39.6376,
+                32.9318,
+                33.3083,
+                32.8894
+              ],
+              "timed_ms": [
+                31.9333,
+                35.6531,
+                31.4911,
+                32.7244,
+                36.3048,
+                32.9445,
+                36.8274,
+                32.694,
+                29.7174,
+                30.7625,
+                31.124,
+                31.1451,
+                30.8754,
+                32.1686,
+                29.5247,
+                32.8388,
+                35.728,
+                37.4627,
+                37.359,
+                33.5644,
+                37.5618,
+                36.4736,
+                35.3144,
+                38.2054,
+                34.511,
+                34.5217,
+                35.0095,
+                33.3353,
+                37.4606,
+                35.0743,
+                32.7733,
+                32.2759,
+                29.7388,
+                31.7119,
+                33.2438,
+                34.2517,
+                30.5543,
+                32.7991,
+                34.1887,
+                35.0839,
+                34.7755,
+                34.9455,
+                33.5323,
+                32.7496,
+                34.3812,
+                32.3817,
+                32.2493,
+                30.2512,
+                30.8866,
+                34.0465
+              ],
+              "p50_ms": 33.2438,
+              "p95_ms": 37.4627,
+              "valid_responses": 55
+            },
+            "diagnosis": {
+              "warmup_ms": [
+                15.239,
+                12.1088,
+                10.5544,
+                10.312,
+                9.7912
+              ],
+              "timed_ms": [
+                10.9152,
+                10.0075,
+                10.7301,
+                10.0213,
+                9.8893,
+                9.9449,
+                11.2686,
+                10.7373,
+                10.348,
+                9.877,
+                10.1148,
+                10.2031,
+                10.5745,
+                10.7486,
+                10.3055,
+                9.6138,
+                12.4008,
+                10.7724,
+                10.6691,
+                10.1353,
+                9.9377,
+                9.7092,
+                10.3707,
+                9.9129,
+                10.3587,
+                10.4873,
+                10.4663,
+                10.3374,
+                9.917,
+                9.8363,
+                10.265,
+                10.9084,
+                10.8042,
+                11.4345,
+                10.4323,
+                10.2256,
+                10.3109,
+                11.0496,
+                14.5005,
+                10.3444,
+                10.6155,
+                10.3205,
+                13.993,
+                13.6453,
+                14.4281,
+                12.9074,
+                14.3056,
+                11.4088,
+                14.3612,
+                14.1649
+              ],
+              "p50_ms": 10.4323,
+              "p95_ms": 14.3612,
+              "valid_responses": 55
+            }
+          }
+        },
+        {
+          "scenario": "renamed",
+          "shifted": true,
+          "resources": {
+            "interval_ms": 50,
+            "samples": 360,
+            "sampled_rss_bytes": 1659260928,
+            "sampled_disk_bytes": 111519605,
+            "final_disk_bytes": 53987827
+          },
+          "prepare_s": 22.650407,
+          "phases_s": {
+            "preflight": 0.216136,
+            "ingest": 18.692086,
+            "reference": 3.404938,
+            "finalize": 0.311697,
+            "total": 22.624857
+          },
+          "by_file_s": {
+            "patients": 0.124314,
+            "conditions": 0.301827,
+            "medications": 5.665033,
+            "observations": 12.393236
+          },
+          "reference": {
+            "same_members": true,
+            "same_index_dates": true
+          },
+          "source_sha256": "ae79661d8d7b0d764326437975d5dfbae2eed33c93c1e58db40c14739bd2199d",
+          "store_bytes": 52703232,
+          "threads": 4,
+          "first_count_ms": 35.2099,
+          "rows": {
+            "patients": {
+              "input": 3539,
+              "retained": 3539,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 3539
+            },
+            "conditions": {
+              "input": 35874,
+              "retained": 35874,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 35874
+            },
+            "medications": {
+              "input": 371210,
+              "retained": 371210,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 423290
+            },
+            "observations": {
+              "input": 1480409,
+              "retained": 1464490,
+              "removed": 1249,
+              "rejected": 14670,
+              "facts": 1464490
+            }
+          },
+          "same_as_fresh": {
+            "receipt": true,
+            "membership": true,
+            "history_file": true,
+            "source": true,
+            "row_audit": true
+          }
+        },
+        {
+          "scenario": "unshifted",
+          "shifted": false,
+          "resources": {
+            "interval_ms": 50,
+            "samples": 366,
+            "sampled_rss_bytes": 1678712832,
+            "sampled_disk_bytes": 111517933,
+            "final_disk_bytes": 53987829
+          },
+          "prepare_s": 23.105173,
+          "phases_s": {
+            "preflight": 0.224653,
+            "ingest": 19.252011,
+            "reference": 3.329466,
+            "finalize": 0.278994,
+            "total": 23.085124
+          },
+          "by_file_s": {
+            "patients": 0.135681,
+            "conditions": 0.433361,
+            "medications": 5.826707,
+            "observations": 12.599885
+          },
+          "reference": {
+            "same_members": true,
+            "same_index_dates": true
+          },
+          "source_sha256": "ae79661d8d7b0d764326437975d5dfbae2eed33c93c1e58db40c14739bd2199d",
+          "store_bytes": 52703232,
+          "threads": 4,
+          "first_count_ms": 37.6519,
+          "rows": {
+            "patients": {
+              "input": 3539,
+              "retained": 3539,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 3539
+            },
+            "conditions": {
+              "input": 35874,
+              "retained": 35874,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 35874
+            },
+            "medications": {
+              "input": 371210,
+              "retained": 371210,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 423290
+            },
+            "observations": {
+              "input": 1480409,
+              "retained": 1464490,
+              "removed": 1249,
+              "rejected": 14670,
+              "facts": 1464490
+            }
+          },
+          "same_as_fresh": {
+            "receipt": true,
+            "membership": true,
+            "history_file": true,
+            "source": true,
+            "row_audit": true
+          }
+        }
+      ],
+      "official": {
+        "status": "released",
+        "count": 66,
+        "definition": "Diabetes at any time \u00b7 First metformin start at age 18+ \u00b7 HbA1c > 5.7 % on a later day",
+        "receipt": "SQ-78F09868"
+      },
+      "renamed_method": {
+        "patients": "hardlink",
+        "conditions": "hardlink",
+        "medications": "hardlink",
+        "observations": "hardlink"
+      },
+      "utility": {
+        "thresholds_first": {
+          "order": [
+            "official",
+            "above_6",
+            "above_7",
+            "above_8",
+            "within_90_days"
+          ],
+          "questions": 5,
+          "threshold_only": 5,
+          "history_aware": 4,
+          "extra_withheld": 1,
+          "retained_fraction": 0.8
+        },
+        "time_first": {
+          "order": [
+            "official",
+            "within_90_days",
+            "above_6",
+            "above_7",
+            "above_8"
+          ],
+          "questions": 5,
+          "threshold_only": 5,
+          "history_aware": 3,
+          "extra_withheld": 2,
+          "retained_fraction": 0.6
+        }
+      },
+      "unchanged_code": true,
+      "scratch_removed": true,
+      "elapsed_s": 77.937894,
+      "process_peak_rss_bytes": 1680748544,
+      "ended_utc": "2026-12-27T16:04:09.226+00:00"
     }
   ]
 }

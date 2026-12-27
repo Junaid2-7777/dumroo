@@ -6,6 +6,7 @@ event/originals/
 *.csv
 *.csv.*
 *.zip
+!deliverables/Second-Query-source.zip
 *.parquet
 *.duckdb*
 *.sqlite*

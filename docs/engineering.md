@@ -17,7 +17,11 @@ The timed change rehearsal started from a version that had only an upper limit. 
 | 5 | Check and commit the release against the partition of all previous answers. | [ledger.py](../secondquery/ledger.py) |
 | 6 | Return the decision over loopback. The isolated lab constructs fresh test records from the four file templates. | [api.py](../secondquery/api.py) · [fixtures.py](../secondquery/fixtures.py) |
 
-DuckDB holds the clinical tables and private row dispositions. A small SQLite file stores the study history because it needs a durable writer transaction across clients. Only the browser and count contract are intended for researchers. Clinical queries use a fixed set of SQL operators and bound parameters. The researcher cannot select a database or upload a file. Every click uses the same history unless it is the separate, fixed demonstration.
+DuckDB holds the clinical tables and private row dispositions. A small SQLite file stores the study history because it needs a durable writer transaction across clients. Only the browser and count contract are intended for researchers. Clinical queries use a fixed set of SQL operators and bound parameters. The researcher cannot select a database or upload a file. The study keeps one history across browsers and restarts. Both demonstrations have their own temporary workspaces.
+
+The [launcher](../secondquery/__main__.py) reserves the loopback port and obtains an exclusive operator lease before refreshing a workspace. It invalidates existing reports during the refresh and shows progress on an interactive terminal. The [operator report](../secondquery/audit.py) renders the audit as a local file. A second launcher cannot replace an active study. Stop the server before importing again.
+
+For the [History test](../secondquery/history_test.py), two criteria divide 80 derived records into four equal groups. The third criterion divides the groups unevenly. Each comparison with just one earlier answer clears the floor. Checking both earlier answers together reveals the small pieces. The test exercises the same importer, query functions and release ledger as the study.
 
 ## Where automation helped and where it failed
 
@@ -31,7 +35,7 @@ OpenAI Codex assisted with research, design, implementation, vocabulary review, 
 | Rely on the global Python installation. | A clean environment lacked NumPy. A second run repeatedly attempted to import pandas for scalar database functions. | Pin both, validate an isolated runtime, record the failed attempts and remeasure. |
 | Check each previous query separately. | A third question can divide joint groups too finely even though each pair looks acceptable. | Maintain the complete partition, including nonmatches. |
 
-The alternatives concerning total-only comparisons, age and pairwise checks were rejected in design. The dependency and CSV issues occurred during implementation. The plans and tests distinguish design counterexamples from observed failures.
+The alternatives concerning total-only comparisons, age and pairwise checks were rejected in design. The history experiment later confirmed the pairwise failure in the running system. The dependency and CSV issues occurred during implementation. The plans and tests distinguish design counterexamples from observed failures.
 
 ## Deliberate limits
 

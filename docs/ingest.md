@@ -2,6 +2,8 @@
 
 Use this guide to explain an import to a judge. The source files, database, operator report, row ordinals and any exact quality counts stay private. The researcher sees only the response from the count gate. Pseudonymization leaves the operator with sensitive data.
 
+**Operator walkthrough.** After the command completes, open `.secondquery/audit.html` in a local browser. If you specified `--state`, look in that directory instead. Read the reconciliation table for retained, removed and rejected rows. Under each source, inspect rejection reasons and affected rows per rule. Expand the details to see rules with no matches. Reconcile the three outcomes with the source total. A single retained row may trigger multiple normalization rules, so their counts need not sum to the total. The machine-readable companion is `audit.json`. Neither file is served by the API.
+
 ## File contract
 
 [The importer](../secondquery/ingest.py) takes a fresh DuckDB connection, a folder and the local study secret. It expects the four UTF-8 CSVs in that folder. A byte-order mark, reordered columns, additional columns, quoted commas and embedded newlines in data fields are supported. Headers occupy one physical line. Header matching ignores case and outer whitespace.

@@ -261,6 +261,24 @@
       "time": "2026-12-27T20:38:15.007947+05:30",
       "event": "Removed temporary draft renders, retained private integrated screenshots",
       "passed": true
+    },
+    {
+      "time": "2026-12-27T21:33:47.230634+05:30",
+      "event": "Main branch proposal, joint history test and audio credit",
+      "pages": 1,
+      "bytes": 36942,
+      "fonts_embedded": true,
+      "terms": [
+        "History test",
+        "66",
+        "5.7%",
+        "Sound narrated",
+        "31 April",
+        "AI log"
+      ],
+      "links": 3,
+      "sha256": "9aa3f9c0429cb45170d1a6f643eb7953d5d917c44c21b2e5bfcc328b7d77acb7",
+      "passed": true
     }
   ],
   "passed": true

@@ -1,0 +1,25 @@
+{
+  "verified": true,
+  "steps": [
+    {
+      "status": "released",
+      "count": 40,
+      "definition": "Diabetes at any time",
+      "receipt": "SQ-78BF7F30"
+    },
+    {
+      "status": "released",
+      "count": 40,
+      "definition": "First metformin start",
+      "receipt": "SQ-52DBD7BE"
+    },
+    {
+      "status": "withheld"
+    }
+  ],
+  "pairwise": [
+    true,
+    true
+  ],
+  "minimum": 10
+}

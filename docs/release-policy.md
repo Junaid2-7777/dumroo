@@ -27,7 +27,7 @@ Changing the browser, order of fields, source folder name or date mode cannot cl
 
 ## Ask a question
 
-The workbench and local API share the same release function. Use `GET /api/study` for the fixed vocabulary, study definition, configured minimum and verification flags. There is no endpoint for rows, files, source statistics, user-defined SQL or history. For each request use `POST /api/count`, `Content-Type: application/json` and one object. For example, ask about results on days 30 through 90 inclusive.
+The workbench and local API share the same release function. Use `GET /api/study` for the fixed vocabulary, study definition, configured minimum and verification flags. There is no endpoint for rows, files, source statistics, user-defined SQL or the study’s release history. For each request use `POST /api/count`, `Content-Type: application/json` and one object. For example, ask about results on days 30 through 90 inclusive.
 
 ```json
 {
@@ -50,6 +50,7 @@ The workbench and local API share the same release function. Use `GET /api/study
 - A release includes `status`, `count`, the interpreted `definition` and a short `receipt` label. That label identifies the wording and policy version, not the dataset or the answer. It is neither an authentication token nor evidence of identity.
 - A withheld result returns only `{"status":"withheld"}` with HTTP 200. It can also indicate unresolved evidence for a drug. Malformed requests return `invalid` with HTTP 400. Processing failures return `unavailable` with HTTP 503. The API does not echo errors or give retry hints.
 - `POST /api/demo` accepts only `{}`. It builds, tests and discards the controlled example. It does not change the study ledger or let the caller supply records.
+- `POST /api/history-test` also accepts only `{}`. It runs a separate three-question example on derived records. The response contains the two pairwise decisions as booleans and the actual release decisions. The withheld count is omitted. [Example response](../reports/history-test.json).
 
 ## Scope
 

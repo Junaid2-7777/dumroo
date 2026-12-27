@@ -14,7 +14,7 @@ Use 64-bit Python 3.12–3.14 in a new virtual environment. The measured environ
 python -m venv .venv
 ```
 
-Activate with `.venv\Scripts\Activate.ps1` on PowerShell or `source .venv/bin/activate` on macOS and Linux. Install once with `python -m pip install -r requirements.txt`. From the project root run the entire pipeline with one command.
+Activate with `.\.venv\Scripts\Activate.ps1` on PowerShell or `source .venv/bin/activate` on macOS and Linux. Install once with `python -m pip install -r requirements.txt`. From the project root run the entire pipeline with one command.
 
 ```sh
 python -m secondquery --data "path/to/coherent-clinical-data-csv"
@@ -22,16 +22,18 @@ python -m secondquery --data "path/to/coherent-clinical-data-csv"
 
 Point `--data` at the folder containing `patients.csv`, `conditions.csv`, `medications.csv` and `observations.csv`. After the study checks finish, open [127.0.0.1:8765](http://127.0.0.1:8765). No network service, model, account, API key or database setup is required for execution. The local operator controls the files. Researchers use the browser. Use synthetic records only.
 
-- For a terminal-only run, append `--no-serve --demo`. The command prints the study receipt and executes the isolated bad-input tests.
+- For a terminal-only run, append `--no-serve --demo`. It prints one JSON receipt with the study result, the four bad-input decisions and both isolated privacy experiments.
 - To compare against unshifted dates, stop the server and rerun with `--no-shift`. The study uses the same release history.
 - To try new patients, stop the server, change `--data` and rerun. Every run reads the files again. New, disjoint patient keys can share the workspace. A changed dataset overlapping a prior population requires operator review. This prevents silent resets between related snapshots.
-- The operator's `.secondquery/` holds the key, history, private audit and clinical store. Never distribute this directory, serve it, or discard it to retry a denied query. Use one operator and one workspace per study. Choose `--port` if the local port is occupied.
+- After import, open `.secondquery/audit.html` locally as the operator. Check the four file summaries for per-rule counts and rejection totals. Expand the lists to see rules with no matches. The same figures are in `audit.json`. These files stay beside the key, history and clinical store in the private workspace. Never distribute this directory, serve it, or discard it to retry a denied query. Use one operator and one workspace per study. Choose `--port` if the local port is occupied.
 
 ## What counts
 
 The study requires diagnosis **44054006** on any date. Find the earliest metformin-containing prescription first, then check whether the patient was at least 18 on that date. A refill after the eighteenth birthday cannot rescue an earlier start. At least one HbA1c observation **4548-4** in percent must exceed **5.7** on a later calendar day as written. Exactly 5.7 and later hours of the start day both fail. A later normal result leaves an earlier qualifying result valid.
 
 The local store reconciled **1,891,032 rows**. It kept all 3,539 patient records, 35,874 diagnoses and 371,210 medication rows. Of 1,480,409 observations, it kept 1,464,490, removed 1,249 exact repeats and quarantined 14,670 incompatible units. Each rejected row has a private reason. See the [mapping and audit policy](docs/ingest.md).
+
+To explore another question, use **Find** beside **Lab test**. Search 114 numeric tests by name or LOINC code. Check the unit before changing the threshold. To ask about days 30 through 90, select **At least 30 days after start** and enter **90** in **Within**. Restoring the preset retains the history.
 
 ## Try to isolate someone
 
@@ -40,6 +42,10 @@ Select **Privacy lab** and choose **Begin test**, **Check follow-up**, then **Ch
 ![The isolated lab shows a permitted answer, a withheld answer, a useful alternative and four rejected inputs](deliverables/Privacy-Lab.png)
 
 A floor of 10 alone allows subtraction between nearly identical groups. Second Query tests every intersection and complement created by prior releases. In this demonstration it returns **20**, withholds the close follow-up, then returns **10**. A useful answer can still be refused, and a refusal can give clues. [Read the rule, limitations and API](docs/release-policy.md).
+
+Open **History test** to see why checking each previous answer separately can fail. In a separate 80-person example, both earlier questions return 40. A third question passes each comparison in isolation. With both answers on record, the engine withholds it. The [recorded test](reports/history-test.json) includes both comparisons and the three decisions.
+
+![History test comparing two pairwise checks against the complete release history](deliverables/History-Test.png)
 
 ## Verify or extend it
 

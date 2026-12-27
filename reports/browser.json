@@ -1,13 +1,13 @@
 {
-  "started": "2026-12-27T20:42:45.568496+05:30",
-  "scope": "Local study preset and isolated lab, Playwright Chromium emulation",
+  "started": "2026-12-27T21:31:30.402565+05:30",
+  "scope": "Local study preset, lab and history test, Playwright Chromium emulation",
   "channel": "chrome",
   "events": [
     {
       "viewport": "desktop",
       "test": "default automatic study release matches API",
       "passed": true,
-      "navigation_to_result_ms": 312.14
+      "navigation_to_result_ms": 445.0
     },
     {
       "viewport": "desktop",
@@ -36,6 +36,16 @@
     },
     {
       "viewport": "desktop",
+      "test": "keyboard catalog search",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "selecting the current test keeps the released result",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
       "test": "protocol close button",
       "passed": true
     },
@@ -63,7 +73,7 @@
       "viewport": "desktop",
       "test": "withholding and fault checks",
       "passed": true,
-      "three_lab_interactions_ms": 369.69
+      "three_lab_interactions_ms": 377.07
     },
     {
       "viewport": "desktop",
@@ -77,12 +87,53 @@
     },
     {
       "viewport": "desktop",
+      "test": "active history navigation",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "history question 1",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "history question 2",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "history question 3",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "history diagram shows only categories, pairwise and combined decisions agree with API",
+      "passed": true,
+      "three_history_interactions_ms": 338.69
+    },
+    {
+      "viewport": "desktop",
+      "test": "history width",
+      "passed": true,
+      "pixels": [
+        1440,
+        900
+      ],
+      "screenshot": "history-desktop.png"
+    },
+    {
+      "viewport": "desktop",
+      "test": "lab progress preserved",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
       "test": "unchanged receipt after lab",
       "passed": true
     },
     {
       "viewport": "desktop",
-      "test": "only default question and isolated lab, no browser errors",
+      "test": "only default question and isolated tests, no browser errors",
       "passed": true,
       "browser_errors": []
     },
@@ -90,7 +141,7 @@
       "viewport": "mobile",
       "test": "default automatic study release matches API",
       "passed": true,
-      "navigation_to_result_ms": 149.73
+      "navigation_to_result_ms": 154.9
     },
     {
       "viewport": "mobile",
@@ -119,6 +170,16 @@
     },
     {
       "viewport": "mobile",
+      "test": "keyboard catalog search",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "selecting the current test keeps the released result",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
       "test": "protocol close button",
       "passed": true
     },
@@ -146,7 +207,7 @@
       "viewport": "mobile",
       "test": "withholding and fault checks",
       "passed": true,
-      "three_lab_interactions_ms": 382.71
+      "three_lab_interactions_ms": 351.42
     },
     {
       "viewport": "mobile",
@@ -160,17 +221,58 @@
     },
     {
       "viewport": "mobile",
+      "test": "active history navigation",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "history question 1",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "history question 2",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "history question 3",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "history diagram shows only categories, pairwise and combined decisions agree with API",
+      "passed": true,
+      "three_history_interactions_ms": 310.33
+    },
+    {
+      "viewport": "mobile",
+      "test": "history width",
+      "passed": true,
+      "pixels": [
+        390,
+        844
+      ],
+      "screenshot": "history-mobile.png"
+    },
+    {
+      "viewport": "mobile",
+      "test": "lab progress preserved",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
       "test": "unchanged receipt after lab",
       "passed": true
     },
     {
       "viewport": "mobile",
-      "test": "only default question and isolated lab, no browser errors",
+      "test": "only default question and isolated tests, no browser errors",
       "passed": true,
       "browser_errors": []
     }
   ],
   "passed": true,
   "version": "159.0.8154.113",
-  "finished": "2026-12-27T20:42:48.764527+05:30"
+  "finished": "2026-12-27T21:31:40.410384+05:30"
 }
