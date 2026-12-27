@@ -5,14 +5,79 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
+from contextlib import closing, nullcontext
 from pathlib import Path
 
 import uvicorn
 
 from .api import create_app
+from .audit import operator_report
+from .history_test import history_test
+from .ingest import IngestionError
 from .ledger import IntegrityError
 from .query import OFFICIAL
-from .study import demonstration, prepare, save_json
+from .runtime import InUse, loopback, operator_lease
+from .study import ROLES, demonstration, prepare, save_json, save_text
+
+
+def _progress(message: str) -> None:
+    print(f"  {message}…", file=sys.stderr, flush=True)
+
+
+def run(args) -> int:
+    root = args.state
+    interactive = not args.no_serve and sys.stderr.isatty()
+    with loopback(args.port) if not args.no_serve else nullcontext() as sock, operator_lease(root):
+        # A failed refresh must not leave prior operator reports looking current.
+        # Invalidate only known reports in an existing workspace under its lease.
+        if (root / "identity.key").is_file() or (root / "history.sqlite").is_file():
+            for name in ("receipt.json", "audit.json"):
+                save_json(root / name, {"status": "unavailable"})
+            if (root / "audit.html").exists():
+                save_text(
+                    root / "audit.html",
+                    "<!doctype html><title>Study unavailable</title>"
+                    "<p>The last import did not complete. No current report is available.</p>",
+                )
+        for role in ROLES:
+            path = args.data / f"{role}.csv"
+            if not path.is_file() or path.is_symlink():
+                raise IngestionError(f"{role}: expected a regular source file.")
+        with closing(
+            prepare(
+                args.data,
+                root,
+                shift=not args.no_shift,
+                progress=_progress if interactive else None,
+            )
+        ) as study:
+            save_text(root / "audit.html", operator_report(study.report))
+            result = {"study": study.count(OFFICIAL), "checks": study.checks}
+            if args.demo:
+                result["lab"] = demonstration(args.data)
+                result["history_test"] = history_test(args.data)
+            save_json(root / "receipt.json", result)
+            print(json.dumps(result, ensure_ascii=True), flush=True)
+            if args.demo and not (result["lab"]["verified"] and result["history_test"]["verified"]):
+                return 2
+            if sock is not None:
+                server = uvicorn.Server(
+                    uvicorn.Config(
+                        create_app(study, args.data),
+                        host="127.0.0.1",
+                        port=args.port,
+                        access_log=False,
+                        log_level="critical",
+                        proxy_headers=False,
+                    )
+                )
+                print(f"Open Second Query at http://127.0.0.1:{args.port}", flush=True)
+                print("The workspace contains audit.html for local operator review.", flush=True)
+                server.run(sockets=[sock])
+                if not server.started:
+                    return 2
+    return 0
 
 
 def main() -> int:
@@ -26,59 +91,37 @@ def main() -> int:
         default=Path(".secondquery"),
         help="Private local working directory shared by all study users",
     )
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--port", type=int, default=8765, help="Loopback port (default 8765)")
     parser.add_argument("--no-serve", action="store_true", help="Report the study result and exit")
-    parser.add_argument("--demo", action="store_true", help="Also run the isolated privacy lab")
+    parser.add_argument(
+        "--demo", action="store_true", help="Also run both isolated privacy examples"
+    )
     parser.add_argument("--no-shift", action="store_true", help="Reference comparison mode")
     args = parser.parse_args()
     if os.name == "posix":
         os.umask(0o077)
-    study = None
     try:
-        # A failed refresh must not leave a prior answer looking current.
-        # Replace only reports inside an existing study workspace.
-        if (args.state / "identity.key").is_file() or (args.state / "history.sqlite").is_file():
-            for name in ("receipt.json", "audit.json"):
-                save_json(args.state / name, {"status": "unavailable"})
-        study = prepare(args.data, args.state, shift=not args.no_shift)
-        result = {
-            "study": study.count(OFFICIAL),
-            "checks": study.checks,
-        }
-        if args.demo:
-            result["lab"] = demonstration(args.data)
-        save_json(args.state / "receipt.json", result)
-        print(json.dumps(result, ensure_ascii=True), flush=True)
-        if args.demo and not result["lab"]["verified"]:
-            return 2
-        if not args.no_serve:
-            print(f"Second Query is ready at http://127.0.0.1:{args.port}", flush=True)
-            uvicorn.run(
-                create_app(study, args.data),
-                host="127.0.0.1",
-                port=args.port,
-                access_log=False,
-                log_level="critical",
-                proxy_headers=False,
-            )
-        return 0
-    except (OSError, ValueError, IntegrityError) as error:
-        message = {
-            "status": "unavailable",
-            "check": (
-                "Study integrity or release history"
-                if isinstance(error, IntegrityError)
-                else "Input layout, local state or filesystem"
-            ),
-        }
-        print(json.dumps(message))
-        return 2
+        return run(args)
+    except InUse as error:
+        message = str(error)
+    except IngestionError as error:
+        # Identify only the fixed file role. No exception or source text is echoed.
+        role = str(error).partition(":")[0]
+        message = (
+            f"Check {role}.csv for missing columns, malformed records or invalid dates."
+            if role in ROLES
+            else "Check the four input files and available memory."
+        )
+    except IntegrityError:
+        message = (
+            "Check study integrity and preserve the original workspace key and release history."
+        )
+    except (OSError, ValueError):
+        message = "Check input layout, local state and file permissions."
     except Exception:
-        print(json.dumps({"status": "unavailable", "check": "Study processing"}))
-        return 2
-    finally:
-        if study is not None:
-            study.close()
+        message = "Study processing failed. No new result is available."
+    print(json.dumps({"status": "unavailable", "check": message}))
+    return 2
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import threading
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .history_test import history_test
 from .query import Question
 from .study import Study, demonstration
 
@@ -96,22 +97,29 @@ def create_app(study: Study, source: Path) -> FastAPI:
     async def count(request: Request):
         try:
             question = Question.model_validate(await read_request(request))
-        except (ValueError, RecursionError):
+        except (ValueError, RecursionError, InvalidOperation):
             return invalid()
         return await run_in_threadpool(study.count, question)
 
-    def isolated_demo():
+    def isolated_demo(run):
         with lab_lock:
-            return demonstration(source)
+            return run(source)
 
-    @app.post("/api/demo")
-    async def demo(request: Request):
+    async def run_demo(request, run):
         try:
             if await read_request(request):
                 return invalid()
-        except (ValueError, RecursionError):
+        except (ValueError, RecursionError, InvalidOperation):
             return invalid()
-        return await run_in_threadpool(isolated_demo)
+        return await run_in_threadpool(isolated_demo, run)
+
+    @app.post("/api/demo")
+    async def demo(request: Request):
+        return await run_demo(request, demonstration)
+
+    @app.post("/api/history-test")
+    async def compare(request: Request):
+        return await run_demo(request, history_test)
 
     app.mount("/static", StaticFiles(directory=STATIC))
     return app

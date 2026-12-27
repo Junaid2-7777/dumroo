@@ -18,7 +18,7 @@ import pytest
 
 from secondquery.fixtures import add_faults, derive
 from secondquery.ingest import IngestionError, ingest, pseudonym, shift_days
-from secondquery.normalize import INGREDIENTS, TEXT_CODES, UNITS, medication
+from secondquery.normalize import INGREDIENTS, TEXT_CODES, TEXT_UNITS, UNITS, medication
 
 ROLES = ("patients", "conditions", "medications", "observations")
 
@@ -252,6 +252,34 @@ def test_N01_N03_N06_decimal_unit_and_type_policy(folder, con, secret):
     ]
 
 
+def test_N01_reviewed_text_markers_are_not_numeric_units(folder, con, secret):
+    sample = dict(_read(folder, "observations")[0], TYPE="text", VALUE="7")
+    rows = [
+        dict(sample, CODE=code, UNITS=unit)
+        for code, unit in [
+            ("72166-2", ""),
+            ("20454-5", "{nominal}"),
+            ("85318-4", "ratio"),
+            ("69453-9", "null"),
+            ("20454-5", "\t"),
+            ("72166-2", "mg/dL"),
+            ("20454-5", "ratio"),
+            ("85318-4", "%"),
+            ("69453-9", "{nominal}"),
+        ]
+    ]
+    _write(folder, "observations", rows)
+    report = ingest(con, folder, secret)
+    info = report["files"]["observations"]
+    assert info["rules"]["wrong_unit"] == info["rejected"] == 4
+    assert info["rules"]["blank_unit"] == 2
+    assert con.execute("""
+        SELECT count(*) FROM observations
+        WHERE unit='category' AND value_num IS NULL AND category_ref IS NOT NULL
+    """).fetchone() == (5,)
+    _check_audit(con, report)
+
+
 def test_N02_all_shifted_days_and_pre_shift_age(folder, con, secret):
     pt = _read(folder, "patients")[0]
     pt.update(BIRTHDATE="2000-02-29", DEATHDATE="2021-04-02")
@@ -340,6 +368,7 @@ def test_N02_overflow_cannot_publish(folder, con, secret):
 
 def test_mapping_invariants():
     assert set(UNITS).isdisjoint(TEXT_CODES)
+    assert TEXT_UNITS.keys() <= TEXT_CODES
     for code, ingredients in INGREDIENTS.items():
         assert ingredients and len(set(ingredients)) == len(ingredients)
         assert medication(code, " / ".join(ingredients)) == (ingredients, "reviewed_product")

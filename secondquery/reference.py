@@ -74,6 +74,21 @@ _PARTNER = re.compile(
 )
 
 
+def _dose_slash(label: str, position: int) -> bool:
+    """Check the unit on each side of a slash independently of dosage amount."""
+    before = re.search(r"([a-z]+)$", label[max(0, position - 7) : position].rstrip())
+    after = re.match(
+        r"(?:([0-9]+(?:\.[0-9]+)?) *)?([a-z][a-z0-9]*)\b", label[position + 1 :].lstrip()
+    )
+    if not before or not after:
+        return False
+    if before[1] not in {"mg", "unt", "mcg", "g", "meq", "ml", "unit", "units"}:
+        return False
+    if after[1]:
+        return after[2] == "ml"
+    return after[2] in {"ml", "hr", "day", "g", "gm", "actuat", "h", "liter", "m2"}
+
+
 def _metformin(code: str, description: str) -> bool:
     if code in _OTHER_PRODUCTS or not re.fullmatch(r"[0-9]{1,18}", code):
         return False
@@ -84,14 +99,17 @@ def _metformin(code: str, description: str) -> bool:
         return False
     if code == "860975" and _PARTNER.search(label):
         return False
-    # A dose slash can be part of a unit. Also preserve numeric pack ratios.
-    label = re.sub(
-        r"\b(?:mg|unt|mcg|g|meq|ml|units?) */ *(?:ml|hr|day|g|gm|actuat|h|liter|m2)\b", " ", label
-    )
-    for part in re.split(r"\band\b|(?<!\d)[+/]|[+/](?!\d)", label):
+    # A concentration can name the volume explicitly, e.g. 500mg/5 mL.
+    # Test each ingredient separately. Ignore ratios in numeric pack labels.
+    start = 0
+    for separator in re.finditer(r"\band\b|(?<!\d)[+/]|[+/](?!\d)", label):
+        if separator.group() == "/" and _dose_slash(label, separator.start()):
+            continue
+        part = label[start : separator.start()]
         if not (_DRUG.search(part) or _PARTNER.search(part)):
             return False
-    return True
+        start = separator.end()
+    return bool(_DRUG.search(label[start:]) or _PARTNER.search(label[start:]))
 
 
 def _columns(fields: list[str]) -> list[str]:
@@ -104,7 +122,9 @@ def _columns(fields: list[str]) -> list[str]:
 def _day(raw: str) -> date | None:
     raw = raw.strip()
     match = _ISO.fullmatch(raw)
-    if not match or (match[1] and match[1] > "14:00"):
+    # Python 3.14 may advance 24:00 to the following date. Such a timestamp
+    # fails this study's strict clock contract and must never alter the day.
+    if not match or raw[11:13] > "23" or (match[1] and match[1] > "14:00"):
         return None
     try:
         # Retain the date in its printed offset. Never convert to another zone.

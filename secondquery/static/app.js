@@ -32,16 +32,23 @@ function drawSeal() {
   }
 }
 
-function selectView() {
-  const active = location.hash === "#lab" ? "lab" : "study";
-  for (const key of ["study", "lab"]) {
+const views = ["study", "lab", "history"];
+function selectView(event) {
+  const name = location.hash.slice(1);
+  const active = views.includes(name) ? name : "study";
+  for (const key of views) {
     const tab = document.querySelector('nav a[href="#' + key + '"]');
     $(key).hidden = key !== active;
     if (key === active) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   }
   document.title = $(active + "-title").textContent + " · Second Query";
+  if (event) {
+    document.querySelector("dialog[open]")?.close();
+    $(active + "-title").focus({ preventScroll: true });
+  }
   window.scrollTo(0, 0);
+  if (active === "study" && !loading && !study) loadStudy();
 }
 
 async function request(path, body) {
@@ -57,9 +64,9 @@ async function request(path, body) {
   return response.json();
 }
 
-function released(result) {
-  return result.status === "released" && study && Number.isSafeInteger(result.count)
-    && result.count >= study.minimum && typeof result.definition === "string"
+function released(result, minimum = study?.minimum) {
+  return result?.status === "released" && Number.isSafeInteger(result.count)
+    && result.count >= minimum && typeof result.definition === "string"
     && typeof result.receipt === "string";
 }
 
@@ -74,11 +81,94 @@ function fillCatalog(catalog) {
     option("Any medication", ""),
     ...catalog.drugs.map((d) => option(d.charAt(0).toUpperCase() + d.slice(1), d))
   );
-  $("lab-test").replaceChildren(
-    option("Any lab test", ""),
-    ...catalog.labs.map((lab) => option(lab.label.includes(lab.code) ? lab.label : lab.label + "  ·  " + lab.code, lab.code))
+  const named = document.createElement("optgroup");
+  named.label = "By name";
+  const coded = document.createElement("optgroup");
+  coded.label = "By LOINC code";
+  const sorted = [...catalog.labs].sort((a, b) =>
+    a.label.localeCompare(b.label, "en", { numeric: true })
   );
+  for (const lab of sorted) {
+    if (lab.label === "LOINC " + lab.code) coded.append(option(lab.code + " · " + lab.unit, lab.code));
+    else named.append(option(lab.label + " · " + lab.code, lab.code));
+  }
+  $("lab-test").replaceChildren(option("Any lab test", ""));
+  for (const group of [named, coded]) {
+    if (group.childElementCount) $("lab-test").append(group);
+  }
 }
+
+// Browsing the published catalog is entirely local. No patient data or
+// release requests are involved when searching or selecting a test.
+const picker = $("lab-picker");
+const search = $("lab-search");
+const matches = $("lab-matches");
+
+function searchLabs() {
+  const words = search.value.toLowerCase().trim().split(/\s+/);
+  const results = study.catalog.labs.filter((lab) => {
+    const entry = [lab.label, "LOINC", lab.code, lab.unit].join(" ").toLowerCase();
+    return words.every((word) => entry.includes(word));
+  });
+  const rows = document.createDocumentFragment();
+  for (const lab of results) {
+    const row = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.tabIndex = rows.childElementCount ? -1 : 0;
+    button.dataset.code = lab.code;
+    const title = document.createElement("span");
+    title.textContent = lab.label;
+    const info = document.createElement("small");
+    info.textContent = (lab.label.includes(lab.code) ? "" : "LOINC " + lab.code + " · ") + lab.unit;
+    title.append(info);
+    button.append(title);
+    if (lab.code === $("lab-test").value) {
+      button.setAttribute("aria-current", "true");
+      button.append(icon("check"));
+    }
+    row.append(button);
+    rows.append(row);
+  }
+  matches.replaceChildren(rows);
+  matches.scrollTop = 0;
+  $("match-message").textContent = results.length
+    ? results.length + (results.length === 1 ? " test" : " tests") + " in the catalog"
+    : "No matching tests. Try a shorter name or a LOINC code.";
+}
+
+$("find-lab").addEventListener("click", () => {
+  search.value = "";
+  searchLabs();
+  picker.showModal();
+});
+search.addEventListener("input", searchLabs);
+picker.addEventListener("keydown", (event) => {
+  const item = event.target.closest("li");
+  if (event.key === "Escape") {
+    event.preventDefault();
+    picker.close();
+  } else if (event.key === "ArrowDown") {
+    event.preventDefault();
+    (item ? item.nextElementSibling : matches.firstElementChild)?.firstElementChild.focus();
+  } else if (event.key === "ArrowUp" && item) {
+    event.preventDefault();
+    (item.previousElementSibling?.firstElementChild ?? search).focus();
+  } else if (event.key === "Enter" && event.target === search && matches.childElementCount === 1) {
+    event.preventDefault();
+    matches.querySelector("button").click();
+  }
+});
+matches.addEventListener("click", (event) => {
+  const chosen = event.target.closest("button");
+  if (!chosen) return;
+  picker.close();
+  if ($("lab-test").value !== chosen.dataset.code) {
+    $("lab-test").value = chosen.dataset.code;
+    $("lab-test").dispatchEvent(new Event("input", { bubbles: true }));
+    $("threshold").focus();
+  }
+});
 
 function showChecks(checks) {
   for (const key of ["balanced", "shifted", "reference"]) {
@@ -106,6 +196,10 @@ function syncInputs() {
 
   const drug = Boolean($("drug").value);
   const lab = visibleLab();
+  const selectedLab = $("lab-test").selectedOptions[0].textContent;
+  $("lab-test").title = selectedLab;
+  $("lab-detail").textContent = selectedLab;
+  $("lab-detail").hidden = !lab || selectedLab.length <= 16;
   $("unit").textContent = lab ? lab.unit : "";
   $("unit").classList.toggle("long-unit", Boolean(lab && lab.unit.length > 7));
   $("operator").disabled = $("threshold").disabled = !lab;
@@ -118,6 +212,10 @@ function syncInputs() {
   }
   $("run").disabled = loading || !($("diagnosis").value || drug || lab);
   $("form-error").hidden = true;
+  for (const field of $("criteria").querySelectorAll('[aria-invalid]')) {
+    field.removeAttribute("aria-invalid");
+    field.removeAttribute("aria-errormessage");
+  }
   if (!loading && $("run").disabled) formError("Select a diagnosis, medication or lab test.");
 }
 
@@ -162,16 +260,27 @@ function buildQuestion() {
 function formError(message, field) {
   $("form-error").textContent = message;
   $("form-error").hidden = false;
-  if (field) $(field).focus();
+  if (field) {
+    $(field).setAttribute("aria-invalid", "true");
+    $(field).setAttribute("aria-errormessage", "form-error");
+    $(field).focus();
+  }
 }
 
 function validate(q) {
+  if (!$("min-age").validity.valid) {
+    return formError("Enter a whole age from 0 to 130, or leave age blank.", "min-age");
+  }
+  if (!$("max-days").validity.valid) {
+    return formError("Enter 1 to 36,500 whole days, or leave the window open.", "max-days");
+  }
   if (q.max_days && q.min_days && q.max_days < q.min_days) {
     return formError("The last day must be on or after the first day.", "max-days");
   }
   if ("diagnosis" in q && !/^[1-9][0-9]{5,17}$/.test(q.diagnosis)) {
     return formError("Use a 6–18 digit SNOMED code without leading zeros.", "custom-diagnosis");
   }
+  if (q.lab && !q.threshold) return formError("Enter a value for the selected lab test.", "threshold");
   if (q.lab && !/^-?[0-9]{1,14}(?:\.[0-9]{1,10})?$/.test(q.threshold)) {
     return formError("Enter a number with up to 14 whole digits and 10 decimal places.", "threshold");
   }
@@ -300,7 +409,7 @@ function renderFaults() {
 }
 
 async function advanceLab() {
-  if (advance.disabled) return;
+  if (advance.getAttribute("aria-busy") === "true") return;
   const label = advance.querySelector("span");
   if (!test || stage === stages.length) {
     stage = 0;
@@ -312,16 +421,16 @@ async function advanceLab() {
     $("verified").textContent = "";
     $("fault-body").textContent = "";
     $("step-message").textContent = "Running the test in isolation…";
-    advance.disabled = true;
+    advance.setAttribute("aria-busy", "true");
     label.textContent = "Checking…";
     try {
-      if (!study) await loadStudy();
-      if (!study) throw new Error("Study unavailable");
+      const minimum = study?.minimum ?? (await request("/api/study")).minimum;
       const data = await request("/api/demo", {});
-      if (data.steps?.length !== stages.length || !Array.isArray(data.faults)) {
+      if (!Number.isSafeInteger(minimum) || minimum <= 0 ||
+          data.steps?.length !== stages.length || !Array.isArray(data.faults)) {
         throw new Error("Incomplete demonstration");
       }
-      test = data;
+      test = { ...data, minimum };
       renderFaults();
     } catch {
       $("step-message").textContent = "The test could not run. Check the local server and retry.";
@@ -329,12 +438,12 @@ async function advanceLab() {
       test = undefined;
       return;
     } finally {
-      advance.disabled = false;
+      advance.removeAttribute("aria-busy");
     }
   }
   const item = stages[stage];
   const answer = test.steps[stage];
-  const status = released(answer) ? "released" : answer.status === "withheld" ? "withheld" : "unavailable";
+  const status = released(answer, test.minimum) ? "released" : answer?.status === "withheld" ? "withheld" : "unavailable";
   const result = status === "released" ? formatCount.format(answer.count) + " patients"
     : status === "withheld" ? "Withheld" : "Unavailable";
   item.dataset.state = status;
@@ -342,6 +451,74 @@ async function advanceLab() {
   $("step-message").textContent = result + ". " + (test.verified ? messages[stage] : "Review the test outcome.");
   stage++;
   label.textContent = buttons[stage];
+}
+
+// The diagram is a qualitative legend for A and B. It never receives
+// memberships, cell sizes or a count for the withheld question.
+const historyPanel = $("history-workspace");
+const historyButton = $("history-advance");
+const questions = [...$("history-questions").children];
+const comparisons = document.querySelectorAll("#history-comparison dd");
+let historyResult;
+
+function verifiedHistory(data) {
+  return data?.verified === true && Number.isSafeInteger(data.minimum) && data.minimum > 0
+    && data.steps?.length === 3 && released(data.steps[0], data.minimum)
+    && released(data.steps[1], data.minimum) && data.steps[2]?.status === "withheld"
+    && data.pairwise?.length === 2 && data.pairwise[0] === true && data.pairwise[1] === true;
+}
+
+async function advanceHistory() {
+  if (historyButton.hasAttribute("aria-busy")) return;
+  const label = historyButton.querySelector("span");
+  const message = $("history-message");
+  if (!historyResult) {
+    historyPanel.dataset.step = "0";
+    questions.forEach((row) => {
+      delete row.dataset.state;
+      row.querySelector("strong").textContent = "";
+    });
+    comparisons.forEach((result) => { result.textContent = "Pending"; });
+    historyButton.setAttribute("aria-busy", "true");
+    message.textContent = "Checking the questions on a separate population…";
+    label.textContent = "Checking…";
+    try {
+      const data = await request("/api/history-test", {});
+      if (!verifiedHistory(data)) throw new Error("Unverified test");
+      historyResult = data.steps;
+    } catch {
+      label.textContent = "Retry test";
+      message.textContent = "Could not verify this test. Check the local server and retry.";
+      return;
+    } finally {
+      historyButton.removeAttribute("aria-busy");
+    }
+  }
+  const index = Number(historyPanel.dataset.step);
+  const row = questions[index];
+  const answer = historyResult[index];
+  const output = answer.status === "released" ? formatCount.format(answer.count) + " patients" : "Withheld";
+  row.querySelector("strong").textContent = output;
+  row.dataset.state = answer.status;
+  historyPanel.dataset.step = String(index + 1);
+  if (index === 0) {
+    message.textContent = "A released for " + output + ". Next, add the second question.";
+    label.textContent = "Add medication";
+  } else if (index === 1) {
+    message.textContent = "B released for " + output + ". Four groups now matter.";
+    label.textContent = "Check lab result";
+  } else {
+    comparisons.forEach((result, i) => {
+      const permitted = i < 2;
+      result.replaceChildren(icon(permitted ? "check" : "lock"), permitted ? "Permitted" : "Withheld");
+    });
+    message.textContent = "C passes both pairwise checks. The full history withholds it.";
+    label.textContent = "Run again";
+    historyResult = undefined;
+    if (window.matchMedia("(max-width: 880px)").matches && !$("history").hidden) {
+      historyButton.scrollIntoView({ block: "start" });
+    }
+  }
 }
 
 $("criteria").addEventListener("input", (event) => {
@@ -357,14 +534,16 @@ $("reset").addEventListener("click", () => { restore(); run(); });
 $("copy").addEventListener("click", copyRelease);
 $("retry").addEventListener("click", () => study ? run() : loadStudy());
 advance.addEventListener("click", advanceLab);
+historyButton.addEventListener("click", advanceHistory);
 document.querySelectorAll("[data-info]").forEach((button) => {
   button.addEventListener("click", () => { $("protocol").showModal(); });
 });
-$("protocol").addEventListener("click", (event) => {
-  if (event.target === $("protocol")) $("protocol").close();
+document.querySelectorAll("dialog").forEach((dialog) => {
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
 });
 
 drawSeal();
 window.addEventListener("hashchange", selectView);
 selectView();
-loadStudy();

@@ -11,7 +11,7 @@ import hashlib
 import hmac
 import json
 import sqlite3
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from contextlib import closing
 from pathlib import Path
 
@@ -45,17 +45,31 @@ def _signature(secret: bytes, snapshot: str, record: bytes) -> bytes:
     return hmac.digest(secret, f"{POLICY}/{snapshot}/".encode() + record, "sha256")
 
 
+def _binding(db: sqlite3.Connection, secret: bytes) -> bytes:
+    """Authenticate the complete list, including deletions and stale row replacements."""
+    entries = db.execute("SELECT snapshot, hex(mac) FROM history ORDER BY snapshot").fetchall()
+    payload = json.dumps(entries, separators=(",", ":")).encode()
+    return hmac.digest(secret, b"secondquery/registry/v1\0" + payload, "sha256")
+
+
+def _seal(db: sqlite3.Connection, secret: bytes) -> None:
+    if db.execute("UPDATE config SET binding=?", (_binding(db, secret),)).rowcount != 1:
+        raise IntegrityError("Missing or ambiguous registry binding")
+
+
 def initialize(path: Path, secret: bytes) -> None:
     """Called once in a new, private workspace. Missing state is never re-created here."""
     with closing(sqlite3.connect(path)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE config (binding BLOB NOT NULL)")
-        db.execute("INSERT INTO config VALUES (?)", (_signature(secret, "binding", b""),))
         db.execute("""CREATE TABLE history (
             snapshot TEXT PRIMARY KEY, cells BLOB NOT NULL, mac BLOB NOT NULL
         )""")
         db.execute("""CREATE TABLE people (
             pid TEXT PRIMARY KEY, snapshot TEXT NOT NULL REFERENCES history
         )""")
+        db.execute("INSERT INTO config VALUES (?)", (_binding(db, secret),))
+        db.execute("PRAGMA user_version=1")
 
 
 def _people(cells: Cells) -> Iterable[str]:
@@ -66,41 +80,40 @@ def _people(cells: Cells) -> Iterable[str]:
 class Ledger:
     """One durable partition per disjoint study, shared by all users of this workspace."""
 
-    def __init__(self, path: Path, secret: bytes, snapshot: str, people: set[str]):
+    def __init__(
+        self,
+        path: Path,
+        secret: bytes,
+        snapshot: str,
+        people: set[str],
+        *,
+        publish: Callable[[], None] | None = None,
+    ):
         self.path = path
         self.secret = secret
         self.snapshot = snapshot
         self.people = frozenset(people)
         with closing(self._open()) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            bound = db.execute("SELECT binding FROM config").fetchone()
-            if not bound or not hmac.compare_digest(bound[0], _signature(secret, "binding", b"")):
-                raise IntegrityError("Wrong study key")
-            # Before trusting the overlap index, reconcile it against every signed
-            # population. Losing a single index entry must not create a fresh history.
-            indexed = set(db.execute("SELECT pid, snapshot FROM people"))
-            for prior, record, signature in db.execute("SELECT snapshot, cells, mac FROM history"):
-                if not hmac.compare_digest(signature, _signature(secret, prior, record)):
-                    raise IntegrityError("Unverified release state")
-                for person in _people(json.loads(record)):
-                    if (person, prior) not in indexed:
-                        raise IntegrityError("Missing person in study index")
-                    indexed.remove((person, prior))
-            if indexed:
-                raise IntegrityError("Unexpected study index entry")
-            known = db.execute("SELECT 1 FROM history WHERE snapshot=?", (snapshot,)).fetchone()
-            if known:
-                self._load(db)
-                return
-            # A new release history for overlapping subjects could leak changes.
-            # Treat such a refresh as an operator review, never as a fresh start.
-            self._save(db, [sorted(people)] if people else [], create=True)
-            try:
-                db.executemany(
-                    "INSERT INTO people VALUES (?,?)", ((person, snapshot) for person in people)
-                )
-            except sqlite3.IntegrityError as exc:
-                raise IntegrityError("Overlapping snapshot requires review") from exc
+            current, legacy = self._verify(db, allow_legacy=True)
+            if current is None:
+                # Never start another release history for an overlapping population.
+                self._save(db, [sorted(self.people)] if self.people else [], create=True)
+                try:
+                    db.executemany(
+                        "INSERT INTO people VALUES (?,?)",
+                        ((person, snapshot) for person in self.people),
+                    )
+                except sqlite3.IntegrityError as exc:
+                    raise IntegrityError("Overlapping snapshot requires review") from exc
+            if legacy:
+                db.execute("PRAGMA user_version=1")
+            if legacy or current is None:
+                _seal(db, secret)
+            if publish is not None:
+                # A failed file replacement must not reserve this population.
+                # No reader is returned until the SQLite commit also succeeds.
+                publish()
 
     def _open(self) -> sqlite3.Connection:
         # mode=rw fails on lost history. No accidental empty reinitialization.
@@ -109,18 +122,50 @@ class Ledger:
         db.execute("PRAGMA foreign_keys=ON")
         return db
 
-    def _load(self, db: sqlite3.Connection) -> Cells:
-        row = db.execute(
-            "SELECT cells, mac FROM history WHERE snapshot=?", (self.snapshot,)
-        ).fetchone()
-        if not row or not hmac.compare_digest(
-            row[1], _signature(self.secret, self.snapshot, row[0])
+    def _verify(
+        self, db: sqlite3.Connection, *, allow_legacy: bool = False
+    ) -> tuple[Cells | None, bool]:
+        """Verify inside the writer transaction, including already-open workbenches."""
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        if version == 1:
+            expected = _binding(db, self.secret)
+        elif version == 0 and allow_legacy:
+            # Only initial enrollment can upgrade an original-format workspace.
+            # Never retry a failed current binding with the weaker legacy check.
+            expected = _signature(self.secret, "binding", b"")
+        else:
+            raise IntegrityError("Unrecognized release history format")
+        bindings = db.execute("SELECT binding FROM config").fetchmany(2)
+        if (
+            len(bindings) != 1
+            or not isinstance(bindings[0][0], bytes)
+            or not hmac.compare_digest(bindings[0][0], expected)
         ):
-            raise IntegrityError("Unverified release state")
-        cells = json.loads(row[0])
-        if sum(map(len, cells)) != len(self.people) or set(_people(cells)) != self.people:
-            raise IntegrityError("Inconsistent study population")
-        return cells
+            raise IntegrityError("Unverified study registry")
+
+        # Reconcile every index entry with exactly one member of a signed partition.
+        indexed = set(db.execute("SELECT pid, snapshot FROM people"))
+        current = None
+        for prior, record, signature in db.execute("SELECT snapshot, cells, mac FROM history"):
+            if (
+                not isinstance(prior, str)
+                or not isinstance(record, bytes)
+                or not isinstance(signature, bytes)
+                or not hmac.compare_digest(signature, _signature(self.secret, prior, record))
+            ):
+                raise IntegrityError("Unverified release state")
+            cells = json.loads(record)
+            for person in _people(cells):
+                if (person, prior) not in indexed:
+                    raise IntegrityError("Missing person in study index")
+                indexed.remove((person, prior))
+            if prior == self.snapshot:
+                if set(_people(cells)) != self.people:
+                    raise IntegrityError("Inconsistent study population")
+                current = cells
+        if indexed:
+            raise IntegrityError("Unexpected study index entry")
+        return current, version == 0
 
     def _save(self, db: sqlite3.Connection, cells: Cells, *, create: bool = False) -> None:
         record = json.dumps(cells, separators=(",", ":")).encode()
@@ -140,12 +185,15 @@ class Ledger:
             # Hold the writer lock from the first read through the durable commit.
             # This also orders different processes sharing the same privacy file.
             db.execute("BEGIN IMMEDIATE")
-            previous = self._load(db)
+            previous, _ = self._verify(db)
+            if previous is None:
+                raise IntegrityError("Missing study history")
             updated = refine(previous, selected)
             if updated is None:
                 return {"status": "withheld"}
             if updated != previous:
                 self._save(db, updated)
+                _seal(db, self.secret)
         # Return only after commit. This reference names a definition, never a person.
         digest = hashlib.sha256(f"{POLICY}/{definition}".encode()).hexdigest()
         return {

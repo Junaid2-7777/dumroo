@@ -1,4 +1,4 @@
-"""Smoke-test a running local workspace. Only the default study and isolated lab run.
+"""Smoke-test a running local workspace. Only the default study and isolated tests run.
 
 From the repository root, run "python -m tools.browser_test --port 8765".
 Use --channel chrome or --channel msedge for an installed browser instead of
@@ -46,7 +46,9 @@ def check_page(browser: Browser, base: str, name: str, results: list[dict]) -> N
         if req.method == "GET":
             allowed &= url.path in {"/", "/api/study"} or url.path.startswith("/static/")
         elif req.method == "POST":
-            allowed &= (url.path == "/api/demo" and req.post_data_json == {}) or (
+            allowed &= (
+                url.path in {"/api/demo", "/api/history-test"} and req.post_data_json == {}
+            ) or (
                 url.path == "/api/count"
                 and req.post_data_json == OFFICIAL.model_dump(exclude_none=True)
             )
@@ -105,6 +107,19 @@ def check_page(browser: Browser, base: str, name: str, results: list[dict]) -> N
         ),
     )
     capture("study")
+    page.click("#find-lab")
+    page.fill("#lab-search", "4548-4")
+    page.keyboard.press("ArrowDown")
+    check(
+        "keyboard catalog search",
+        page.locator("#lab-matches button").count() == 1
+        and page.locator('#lab-matches [data-code="4548-4"]:focus').count() == 1,
+    )
+    page.keyboard.press("Enter")
+    check(
+        "selecting the current test keeps the released result",
+        page.is_hidden("#lab-picker") and page.inner_text("#receipt-id") == answer["receipt"],
+    )
     page.locator("button[data-info]").first.click()
     page.wait_for_selector("#protocol[open]")
     page.get_by_role("button", name="Close").click()
@@ -131,12 +146,57 @@ def check_page(browser: Browser, base: str, name: str, results: list[dict]) -> N
         three_lab_interactions_ms=elapsed,
     )
     capture("lab")
+    page.click('#lab a[href="#history"]')
+    page.wait_for_selector("#history-title")
+    check(
+        "active history navigation",
+        page.locator('nav a[href="#history"][aria-current="page"]').count() == 1,
+    )
+    start = perf_counter()
+    with page.expect_response(base + "/api/history-test") as comparison:
+        page.click("#history-advance")
+    data = comparison.value.json()
+    for step in range(1, 4):
+        if step > 1:
+            page.keyboard.press("Enter")
+        page.wait_for_selector(f'#history-workspace[data-step="{step}"]')
+        expected = data["steps"][step - 1]
+        row = page.locator(f"#history-questions li:nth-child({step})")
+        check(
+            f"history question {step}",
+            row.get_attribute("data-state") == expected["status"]
+            and page.locator("#history-questions li[data-state]").count() == step
+            and row.locator("strong").inner_text()
+            == (f"{expected['count']:,} patients" if step < 3 else "Withheld"),
+        )
+    elapsed = round((perf_counter() - start) * 1000, 2)
+    check(
+        "history diagram shows only categories, pairwise and combined decisions agree with API",
+        data["verified"] is True
+        and data["pairwise"] == [True, True]
+        and data["steps"][2] == {"status": "withheld"}
+        and page.locator("#matrix-table tbody td").all_inner_texts()
+        == ["Both", "A only", "B only", "Neither"]
+        and page.locator("#history-comparison dd").all_inner_texts()
+        == ["Permitted", "Permitted", "Withheld"],
+        three_history_interactions_ms=elapsed,
+    )
+    # Leave the keyboard focus indication intact in the app and move to the
+    # section heading before capturing the complete result.
+    page.click("#history-title")
+    capture("history")
+    page.click('#history a[href="#lab"]')
+    check("lab progress preserved", page.locator("#sequence [data-state]").count() == 3)
     page.click('#lab a[href="#study"]')
     page.wait_for_selector('#receipt[data-state="released"]')
     check("unchanged receipt after lab", page.inner_text("#receipt-id") == answer["receipt"])
     check(
-        "only default question and isolated lab, no browser errors",
-        not errors and requests.count("/api/count") == requests.count("/api/demo") == 1,
+        "only default question and isolated tests, no browser errors",
+        not errors
+        and requests.count("/api/count")
+        == requests.count("/api/demo")
+        == requests.count("/api/history-test")
+        == 1,
         browser_errors=errors,
     )
     page.close()
@@ -150,7 +210,7 @@ def main() -> None:
     args = parser.parse_args()
     report = {
         "started": datetime.now().astimezone().isoformat(),
-        "scope": "Local study preset and isolated lab, Playwright Chromium emulation",
+        "scope": "Local study preset, lab and history test, Playwright Chromium emulation",
         "channel": args.channel or "chromium",
         "events": [],
         "passed": False,

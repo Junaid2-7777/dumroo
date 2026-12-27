@@ -11,7 +11,7 @@ from pathlib import Path
 
 import duckdb
 
-from .normalize import TEXT_CODES, UNITS, medication
+from .normalize import TEXT_CODES, TEXT_UNITS, UNITS, medication
 
 
 class IngestionError(ValueError):
@@ -45,6 +45,10 @@ _ISO = (
     r"(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?)?"
 )
 _DECIMAL = r"[+-]?([0-9]+(\.[0-9]{1,10})?|\.[0-9]{1,10})"
+# Match Python str.strip() on valid UTF-8. DuckDB's default trim misses tabs,
+# newlines, vertical tabs and several separators. Keep raw duplicate keys intact.
+_SPACE = r"[\s\pZ\x0B\x1C-\x1F\x{85}]"
+_OUTER_SPACE = rf"^{_SPACE}+|{_SPACE}+$"
 
 
 def pseudonym(secret: bytes, domain: str, raw: str) -> str:
@@ -120,7 +124,10 @@ def _scan(con, path: Path, role: str) -> None:
     """)
     fields = []
     for col in _REQUIRED[role] + _OPTIONAL[role]:
-        value = f"nullif(trim(f{names.index(col)}), '')" if col in names else "NULL::VARCHAR"
+        value = "NULL::VARCHAR"
+        if col in names:
+            cleaned = f"regexp_replace(f{names.index(col)}, '{_OUTER_SPACE}', '', 'g')"
+            value = f"nullif({cleaned}, '')"
         fields.append(f'{value} AS "{col}"')
     con.execute(f"""
         CREATE TEMP VIEW sq_records AS
@@ -347,7 +354,7 @@ def _observations(con) -> dict:
         "INSERT INTO sq_units VALUES (?,?,?)",
         [
             *((code, "numeric", unit) for code, unit in UNITS.items()),
-            *((code, "text", "category") for code in TEXT_CODES),
+            *((code, "text", TEXT_UNITS.get(code)) for code in TEXT_CODES),
         ],
     )
     con.execute(f"""
@@ -383,8 +390,9 @@ def _observations(con) -> dict:
             "missing_value": "missing_value",
             "invalid_number": "value_type='numeric' AND converted IS NULL",
             "wrong_unit": (
-                "kind='numeric' AND (units IS NULL OR "
-                "(units<>canonical AND NOT convert_volume AND NOT adjust_case))"
+                "(kind='numeric' AND (units IS NULL OR "
+                "(units<>canonical AND NOT convert_volume AND NOT adjust_case))) OR "
+                "(kind='text' AND units IS NOT NULL AND units IS DISTINCT FROM canonical)"
             ),
         },
         {
@@ -400,7 +408,8 @@ def _observations(con) -> dict:
         CREATE TABLE observations AS
         SELECT pid, code, observed+delta AS day,
                CASE WHEN kind='numeric' THEN converted END AS value_num,
-               canonical AS unit, source_row, sq_ref('encounter',encounter) AS encounter_ref,
+               CASE WHEN kind='text' THEN 'category' ELSE canonical END AS unit,
+               source_row, sq_ref('encounter',encounter) AS encounter_ref,
                CASE WHEN kind='text' THEN sq_ref('category',category) END AS category_ref
         FROM sq_keep
     """)

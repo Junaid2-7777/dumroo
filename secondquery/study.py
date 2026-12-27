@@ -8,6 +8,7 @@ import os
 import secrets
 import tempfile
 import threading
+from collections.abc import Callable
 from contextlib import suppress
 from dataclasses import dataclass, field
 from datetime import timedelta
@@ -38,7 +39,9 @@ def workspace(root: Path) -> bytes:
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     key = root / "identity.key"
     ledger = root / "history.sqlite"
-    if not key.exists() and not any(root.iterdir()):
+    if key.is_symlink() or ledger.is_symlink():
+        raise IntegrityError("Unsafe state link")
+    if not key.exists() and not any(p.name != "operator.lock" for p in root.iterdir()):
         with os.fdopen(os.open(key, os.O_EXCL | os.O_CREAT | os.O_WRONLY, 0o600), "wb") as f:
             f.write(secrets.token_bytes(32))
         initialize(ledger, key.read_bytes())
@@ -68,15 +71,24 @@ def compare_reference(con, folder, secret, shift):
     }
 
 
+def save_text(output: Path, content: str) -> None:
+    """Publish a complete report or leave the previous file intact."""
+    output.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    temp = tempfile.NamedTemporaryFile(
+        dir=output.parent, mode="w", encoding="utf-8", delete=False, newline="\n"
+    )
+    path = Path(temp.name)
+    try:
+        with temp:
+            temp.write(content)
+        os.replace(path, output)
+    finally:
+        path.unlink(missing_ok=True)
+
+
 def save_json(output: Path, obj: dict) -> None:
     """Atomic operator report without source records, paths, keys or embedded inputs."""
-    output.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        dir=output.parent, mode="w", encoding="utf-8", delete=False
-    ) as temp:
-        json.dump(obj, temp, indent=2, allow_nan=False)
-        temp.write("\n")
-    os.replace(temp.name, output)
+    save_text(output, json.dumps(obj, indent=2, allow_nan=False) + "\n")
 
 
 @dataclass
@@ -118,9 +130,13 @@ class Study:
         self.con.close()
 
 
-def prepare(folder: Path, root: Path, *, shift: bool = True) -> Study:
+def prepare(
+    folder: Path, root: Path, *, shift: bool = True, progress: Callable[[str], None] | None = None
+) -> Study:
     """Always parse the requested folder. Publish only a fully checked clinical store."""
     t0 = perf_counter()
+    if progress:
+        progress("Checking the four source files")
     fingerprint_before = fingerprint(folder)
     secret = workspace(root)
     history = root / "history.sqlite"
@@ -130,6 +146,8 @@ def prepare(folder: Path, root: Path, *, shift: bool = True) -> Study:
         staged = Path(work) / "candidate.duckdb"
         con = duckdb.connect(str(staged))
         try:
+            if progress:
+                progress("Validating, normalizing and reconciling records")
             con.execute("SET threads=4")
             con.execute("SET memory_limit='2GB'")
             con.execute("SET enable_progress_bar=false")
@@ -137,6 +155,8 @@ def prepare(folder: Path, root: Path, *, shift: bool = True) -> Study:
             t2 = perf_counter()
             if not report["balanced"]:
                 raise IntegrityError("Unbalanced records")
+            if progress:
+                progress("Recomputing first dates and cohort membership independently")
             comparison = compare_reference(con, folder, secret, shift)
             if not all(comparison.values()):
                 raise IntegrityError("Independent reference mismatch")
@@ -144,11 +164,18 @@ def prepare(folder: Path, root: Path, *, shift: bool = True) -> Study:
             t3 = perf_counter()
             if fingerprint(folder) != fingerprint_before:
                 raise IntegrityError("Source changed during import")
-            ledger = Ledger(history, secret, fingerprint_before, population)
             con.execute("CHECKPOINT")
         finally:
             con.close()
-        os.replace(staged, final)
+        if progress:
+            progress("Verifying release history and publishing the local store")
+        ledger = Ledger(
+            history,
+            secret,
+            fingerprint_before,
+            population,
+            publish=lambda: os.replace(staged, final),
+        )
     report["reference"] = comparison
     report["input_sha256"] = fingerprint_before
     report["shifted"] = shift

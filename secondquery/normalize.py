@@ -69,6 +69,18 @@ TEXT_CODES = frozenset(
     88021-1 88040-1
 """.split()
 )
+# Text observations never need a unit. Where the source supplies one, only
+# that exact marker is meaningful. "null" here is the original literal label.
+TEXT_UNITS = _expand(
+    {
+        "{nominal}": (
+            "20454-5 2514-8 25428-4 28245-9 32167-9 32465-7 46288-7 55277-8 "
+            "5767-9 5770-3 5778-6 5794-3 5799-2 5802-4 63513-6 71802-3 76690-7"
+        ),
+        "null": "69453-9",
+        "ratio": "85318-4",
+    }
+)
 
 
 # Each product contributes one fact per active ingredient. Strength, route,
@@ -238,7 +250,10 @@ _ALIASES.update({"vitamin b 12": ("vitamin b12",), "sitagliptin": ("sitagliptin"
 _TERM = re.compile(
     r"\b(" + "|".join(re.escape(x) for x in sorted(_ALIASES, key=len, reverse=True)) + r")\b"
 )
-_STRENGTH = re.compile(r"\b(mg|unt|mcg|g|meq|ml|units?)\s*/\s*(ml|hr|day|g|gm|actuat|h|liter|m2)\b")
+_STRENGTH = re.compile(
+    r"(?<![a-z])(?:mg|unt|mcg|g|meq|ml|units?)\s*/\s*"
+    r"(?:(?:[0-9]+(?:\.[0-9]+)?\s*)?ml|hr|day|g|gm|actuat|h|liter|m2)\b"
+)
 
 
 def medication(code: str, description: str) -> tuple[tuple[str, ...], str]:

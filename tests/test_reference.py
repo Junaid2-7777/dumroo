@@ -119,6 +119,62 @@ def test_demo_uses_only_layout_and_calendar_seed(sample, tmp_path):
     assert study.demonstration(sample)["verified"]
 
 
+def test_clock_rollover_stays_invalid_on_python_314(sample, tmp_path):
+    path = sample / "observations.csv"
+    rows = _read(path)
+    day = rows[0]["DATE"][:10]
+    for item, clock in zip(
+        rows[:5],
+        ("24:00:00", "24:00:00.000Z", "24:00:00+02:00", "23:59:59.99-14:00", "00:00:00+14:00"),
+        strict=True,
+    ):
+        item["DATE"] = f"{day}T{clock}"
+    _write(path, rows)
+    with closing(study.prepare(sample, tmp_path / "state")) as db:
+        assert all(db.report["reference"].values())
+        assert db.report["files"]["observations"]["rules"]["invalid_date"] == 3
+        assert db.count(OFFICIAL)["count"] == 17
+
+
+def test_quoted_padding_cleaned_after_duplicate_classification(sample, tmp_path):
+    before = oracle(sample)
+    for role in study.ROLES:
+        path = sample / f"{role}.csv"
+        rows = _read(path)
+        original = dict(rows[0])
+        for key, value in original.items():
+            if value:
+                rows[0][key] = "\t\u00a0" + value + "\n\u2007"
+        if role == "observations":
+            # A padding-only difference does not erase an event. Only the
+            # second identically padded row is a full-source duplicate.
+            rows.extend([dict(rows[0]), original])
+        _write(path, rows)
+    assert oracle(sample) == before
+    with closing(study.prepare(sample, tmp_path / "state")) as db:
+        info = db.report["files"]["observations"]
+        assert (info["input"], info["removed"], info["retained"]) == (42, 1, 41)
+        assert all(db.report["reference"].values())
+        assert db.count(OFFICIAL)["count"] == 20
+
+
+def test_liquid_strengths_retain_ingredients_and_first_day(sample, tmp_path):
+    before = oracle(sample)
+    path = sample / "medications.csv"
+    rows = _read(path)
+    rows[0]["DESCRIPTION"] = "METFORMIN HCl 500mg/5mL [Glucophage]"
+    rows[1].update(CODE="99999991", DESCRIPTION="Sitagliptin 50 MG / metformin 5 mg / 2.5 mL")
+    rows[2].update(CODE="99999992", DESCRIPTION="Glucophage 500mg/mL")
+    _write(path, rows)
+    assert oracle(sample) == before
+    with closing(study.prepare(sample, tmp_path / "state")) as db:
+        info = db.report["files"]["medications"]
+        assert info["rejected"] == 0
+        assert info["facts"] == len(rows) + 1
+        assert info["rules"]["generic_fallback"] == 2
+        assert db.count(OFFICIAL)["count"] == 20
+
+
 def test_offset_precision_and_zero_padding_boundaries(sample, tmp_path):
     path = sample / "observations.csv"
     rows = _read(path)

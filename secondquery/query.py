@@ -9,7 +9,8 @@ from typing import Literal, Self
 import duckdb
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from .normalize import INGREDIENTS, UNITS
+from .catalog import LABS
+from .normalize import INGREDIENTS
 
 # Static vocabulary is independent of prevalence. Never populate menus by
 # inspecting the current set of people, their measurements or their histories.
@@ -23,28 +24,9 @@ DIAGNOSES = {
     "162864005": "Obesity",
     "433144002": "Chronic kidney disease, stage 3",
 }
-LABS = {
-    "4548-4": ("HbA1c", "%"),
-    "2345-7": ("Glucose, serum or plasma", "mg/dL"),
-    "2339-0": ("Glucose, blood", "mg/dL"),
-    "2160-0": ("Creatinine", "mg/dL"),
-    "2571-8": ("Triglycerides", "mg/dL"),
-    "18262-6": ("LDL cholesterol", "mg/dL"),
-    "39156-5": ("Body mass index", "kg/m2"),
-    "718-7": ("Hemoglobin", "g/dL"),
-    "29463-7": ("Body weight", "kg"),
-    "8302-2": ("Body height", "cm"),
-    "8480-6": ("Systolic blood pressure", "mm[Hg]"),
-    "8462-4": ("Diastolic blood pressure", "mm[Hg]"),
-    "8867-4": ("Heart rate", "/min"),
-    "10834-0": ("Globulin", "g/L"),
-}
 DRUGS = sorted(
     {drug for ingredients in INGREDIENTS.values() for drug in ingredients} | {"sitagliptin"}
 )
-for _code, _unit in UNITS.items():
-    if re.fullmatch(r"[0-9]{1,7}-[0-9]", _code):
-        LABS.setdefault(_code, (f"LOINC {_code}", _unit))
 OPERATORS = {"gt": ">", "gte": ">=", "lt": "<", "lte": "<=", "eq": "="}
 
 
@@ -114,7 +96,10 @@ class Question(BaseModel):
                 phrase += f" at age {self.min_age}+"
             parts.append(phrase)
         if self.lab:
-            phrase = f"{LABS[self.lab][0]} {OPERATORS[self.op]} {self.threshold} {self.unit}"
+            label = LABS[self.lab][0]
+            if self.lab != "4548-4":
+                label = f"{label} ({self.lab})"
+            phrase = f"{label} {OPERATORS[self.op]} {self.threshold} {self.unit}"
             if self.after:
                 first = self.min_days or 1
                 if self.max_days:
