@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import random
 import re
 import tempfile
@@ -26,7 +27,7 @@ from secondquery.ledger import MINIMUM
 from secondquery.query import OFFICIAL, OPERATORS, Question
 from secondquery.study import prepare, save_json
 
-SOURCE = Path(".private/input/coherent-clinical-data-csv")
+SOURCE = Path(os.environ.get("SQ_DATA", ".private/input/coherent-clinical-data-csv"))
 SCRIPT = Path("hosted/practice.js")
 REPORT = Path(".private/practice-test.json")
 ORIGIN = "https://example.invalid/"
@@ -194,6 +195,7 @@ def compare(browser, script: str, study, questions: list[dict], run: dict):
 
 
 def main() -> int:
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
     log = json.loads(REPORT.read_text(encoding="utf-8")) if REPORT.exists() else {"attempts": []}
     attempt = {
         "started": datetime.now(UTC).isoformat(),

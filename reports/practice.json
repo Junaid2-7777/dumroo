@@ -1,0 +1,151 @@
+{
+  "attempts": [
+    {
+      "started": "2026-12-27T17:14:22.640433+00:00",
+      "command": "python -m tools.verify_practice",
+      "scope": "Local JS decisions versus validated Python Study.count on derived templates. Compare exact released counts and definitions, require distinct practice receipts and generic refusals. The published aggregate is outside this test.",
+      "seed": 28122026,
+      "runs": [
+        {
+          "name": "threshold_first",
+          "checked": 7,
+          "matched": {
+            "released": 4,
+            "withheld": 3,
+            "invalid": 0
+          },
+          "mismatched_steps": [],
+          "unexpected_requests": 0,
+          "passed": true
+        },
+        {
+          "name": "interval_first",
+          "checked": 6,
+          "matched": {
+            "released": 4,
+            "withheld": 2,
+            "invalid": 0
+          },
+          "mismatched_steps": [],
+          "unexpected_requests": 0,
+          "passed": true
+        },
+        {
+          "name": "selector_boundaries",
+          "checked": 23,
+          "matched": {
+            "released": 15,
+            "withheld": 8,
+            "invalid": 0
+          },
+          "mismatched_steps": [],
+          "unexpected_requests": 0,
+          "passed": true
+        },
+        {
+          "name": "calendar_boundaries",
+          "checked": 13,
+          "matched": {
+            "released": 10,
+            "withheld": 3,
+            "invalid": 0
+          },
+          "mismatched_steps": [],
+          "unexpected_requests": 0,
+          "passed": true
+        },
+        {
+          "name": "decimal_boundaries",
+          "checked": 51,
+          "matched": {
+            "released": 29,
+            "withheld": 22,
+            "invalid": 0
+          },
+          "mismatched_steps": [],
+          "unexpected_requests": 0,
+          "passed": true
+        },
+        {
+          "name": "invalid_controls",
+          "checked": 16,
+          "matched": {
+            "released": 2,
+            "withheld": 1,
+            "invalid": 13
+          },
+          "mismatched_steps": [],
+          "unexpected_requests": 0,
+          "passed": true
+        },
+        {
+          "name": "seeded_order_1",
+          "checked": 101,
+          "matched": {
+            "released": 44,
+            "withheld": 44,
+            "invalid": 13
+          },
+          "mismatched_steps": [],
+          "unexpected_requests": 0,
+          "passed": true
+        },
+        {
+          "name": "seeded_order_2",
+          "checked": 101,
+          "matched": {
+            "released": 44,
+            "withheld": 44,
+            "invalid": 13
+          },
+          "mismatched_steps": [],
+          "unexpected_requests": 0,
+          "passed": true
+        },
+        {
+          "name": "seeded_order_3",
+          "checked": 101,
+          "matched": {
+            "released": 46,
+            "withheld": 42,
+            "invalid": 13
+          },
+          "mismatched_steps": [],
+          "unexpected_requests": 0,
+          "passed": true
+        },
+        {
+          "name": "seeded_order_4",
+          "checked": 101,
+          "matched": {
+            "released": 44,
+            "withheld": 44,
+            "invalid": 13
+          },
+          "mismatched_steps": [],
+          "unexpected_requests": 0,
+          "passed": true
+        },
+        {
+          "name": "seeded_order_5",
+          "checked": 101,
+          "matched": {
+            "released": 46,
+            "withheld": 42,
+            "invalid": 13
+          },
+          "mismatched_steps": [],
+          "unexpected_requests": 0,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "script_sha256": "feb20d697a63aab7992ffd6bfcb882bb0644144a5c0720d05b5fba9620093b70",
+      "chrome": "159.0.8154.113",
+      "unchanged_script": true,
+      "checks": 621,
+      "elapsed_seconds": 8.293,
+      "completed": "2026-12-27T17:14:30.933525+00:00"
+    }
+  ]
+}

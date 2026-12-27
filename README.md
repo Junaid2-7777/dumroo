@@ -2,7 +2,9 @@
 
 **66 distinct patients qualified** in the Dumroo synthetic dataset. A second implementation read the four source files directly and matched every qualifying person and every first metformin date. The application computes the answer from the folder you give it.
 
-[Watch the 81-second demo](deliverables/Second-Query.mp4) · [Read the one-page proposal](deliverables/Second-Query.pdf) · [Measured results](docs/results.md) · [Benchmark JSON](reports/benchmark.json)
+[Open the live preview](https://second-query-dumroo.vercel.app/) · [Watch the 81-second demo](https://second-query-dumroo.vercel.app/Second-Query.mp4) · [One-page proposal](deliverables/Second-Query.pdf) · [15-minute judge walkthrough](docs/judge.md)
+
+The preview displays the verified result and [benchmark highlights](https://second-query-dumroo.vercel.app/#benchmarks). [Try the sandbox](https://second-query-dumroo.vercel.app/workbench.html#sandbox) to change criteria on 40 separate practice cases. It runs entirely in the browser. The study itself runs locally with the four CSVs, the full catalog and a persistent release history. [Measured results](docs/results.md) · [Benchmark JSON](reports/benchmark.json) · [Offline video](deliverables/Second-Query.mp4) · [Transcript](docs/transcript.md)
 
 ![Local workbench showing the study criteria and released count](deliverables/Study.png)
 
@@ -53,14 +55,43 @@ Open **History test** to see why checking each previous answer separately can fa
 python -m pip install -r requirements-dev.txt
 ```
 
-Set `SQ_DATA` to the extracted folder, `SQ_FULL_TEST` to `1` and `SQ_REPORT` to `.private/tests.json`. Use `$env:SQ_DATA="..."` in PowerShell or `export SQ_DATA="..."` in a POSIX shell. Then run the following from the root.
+Set these variables in PowerShell, replacing the example data path.
+
+```powershell
+$env:SQ_DATA = "path/to/coherent-clinical-data-csv"
+$env:SQ_FULL_TEST = "1"
+$env:SQ_REPORT = ".private/tests.json"
+```
+
+On macOS or Linux use the equivalent shell command.
+
+```sh
+export SQ_DATA="path/to/coherent-clinical-data-csv" SQ_FULL_TEST=1 SQ_REPORT=".private/tests.json"
+```
+
+Then run both checks from the project root.
 
 ```sh
 python -m pytest -q
-python -m tools.benchmark --data "path/to/coherent-clinical-data-csv" --output .private/benchmark.json
+python -m tools.benchmark --output .private/benchmark.json
 ```
 
 Missing data skips the tests that need the source. Check the skip count. The benchmark runs three complete imports and two query orders on test populations. With the server running and Chrome installed, `python -m tools.browser_test --channel chrome` checks desktop and mobile layouts. [Benchmark methodology](docs/benchmarks.md) · [Tests](reports/tests.json) · [Browser results](reports/browser.json) · [AI decisions and limitations](docs/engineering.md).
+
+## Inspect the optional Next.js preview
+
+The hosted presentation and the local workbench share the form controls. The browser exercise has its own fixed vocabulary, temporary partition and explicitly labeled counts. It reads no clinical files. Reloading clears only the practice history. The two privacy demonstrations on the website replay measured responses from the Python application.
+
+With the development dependencies, Chrome and the variables above, run `python -m tools.verify_practice`. It compares 621 decisions across 11 query histories with the Python implementation on the same derived cases. [Recorded comparison](reports/practice.json). The preview builder uses only the published measurement files and approved static assets. To reproduce it locally, install Node.js and npm, then run the following from the project root.
+
+```sh
+npm ci --prefix hosted
+python -m tools.build_preview hosted/public
+npm run build --prefix hosted
+npm start --prefix hosted -- --hostname 127.0.0.1
+```
+
+Open [127.0.0.1:3000](http://127.0.0.1:3000). To exercise the production build from another terminal, run `python -m tools.verify_preview http://127.0.0.1:3000 .private/preview.json` with Chrome available. The 3D scene is illustrative. The geometry has no relationship to any individual or study measurement.
 
 ## Credits
 

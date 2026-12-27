@@ -11,7 +11,6 @@ from pathlib import Path
 
 from secondquery.api import PUBLIC_ASSETS
 from secondquery.query import LABS
-from tools.package_release import BANNED
 
 
 def read(name):
@@ -46,7 +45,7 @@ def approved():
     assert tests["full"] and tests["collected"] == tests["passed"] and tests["skipped"] == 0
     chrome, edge = read("reports/browser.json"), read("reports/browser-edge.json")
     assert all(r["passed"] and all(e["passed"] for e in r["events"]) for r in (chrome, edge))
-    practice = read(".private/practice-test.json")["attempts"][-1]
+    practice = read("reports/practice.json")["attempts"][-1]
     assert practice["passed"] and practice["unchanged_script"]
     assert (
         practice["script_sha256"]
@@ -145,7 +144,9 @@ def build(output):
             json.dumps(approved(), indent=2, allow_nan=False), encoding="utf-8"
         )
     for name, data in files.items():
-        assert not BANNED.search(data) and b".private/" not in data
+        assert all(
+            token not in data for token in (b".private/", b"BEGIN PRIVATE KEY", b"event/originals/")
+        )
         path = output / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
