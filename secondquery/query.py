@@ -60,6 +60,7 @@ class Question(BaseModel):
     threshold: str | None = None
     unit: str | None = Field(default=None, max_length=40)
     after: bool = False
+    min_days: int | None = Field(default=None, ge=1, le=36500)
     max_days: int | None = Field(default=None, ge=1, le=36500)
 
     @field_validator("drug")
@@ -92,8 +93,10 @@ class Question(BaseModel):
             raise ValueError("Age requires a drug")
         if self.after and not (self.drug and self.lab):
             raise ValueError("Evidence after start requires a drug and a lab")
-        if self.max_days is not None and not self.after:
+        if (self.min_days is not None or self.max_days is not None) and not self.after:
             raise ValueError("Day window requires after")
+        if self.min_days and self.max_days and self.min_days > self.max_days:
+            raise ValueError("Invalid follow-up interval")
         lab_fields = (self.lab, self.unit, self.threshold, self.op)
         if any(x is not None for x in lab_fields):
             if not all(lab_fields) or self.lab not in LABS or LABS[self.lab][1] != self.unit:
@@ -113,11 +116,13 @@ class Question(BaseModel):
         if self.lab:
             phrase = f"{LABS[self.lab][0]} {OPERATORS[self.op]} {self.threshold} {self.unit}"
             if self.after:
-                phrase += (
-                    f" on days 1–{self.max_days} after start"
-                    if self.max_days
-                    else " on a later day"
-                )
+                first = self.min_days or 1
+                if self.max_days:
+                    phrase += f" on days {first}–{self.max_days} after start"
+                elif first > 1:
+                    phrase += f" at least {first} days after start"
+                else:
+                    phrase += " on a later day"
             parts.append(phrase)
         return " · ".join(parts)
 
@@ -162,7 +167,8 @@ def members(con: duckdb.DuckDBPyConnection, question: Question) -> set[str]:
             AND o.code=? AND o.unit=? AND o.value_num {OPERATORS[q.op]} CAST(? AS DECIMAL(24,10))"""
         args.extend((q.lab, q.unit, q.threshold))
         if q.after:
-            lab += " AND o.day > first_drug.anchor"
+            lab += " AND (o.day - first_drug.anchor) >= ?"
+            args.append(q.min_days or 1)
             if q.max_days is not None:
                 lab += " AND (o.day - first_drug.anchor) <= ?"
                 args.append(q.max_days)

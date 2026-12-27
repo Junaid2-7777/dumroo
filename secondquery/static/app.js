@@ -112,7 +112,7 @@ function syncInputs() {
   $("min-age").disabled = !drug;
   $("timing").disabled = !drug || !lab;
   if ($("timing").disabled) $("timing").value = "any";
-  $("max-days").disabled = $("timing").value !== "after";
+  $("max-days").disabled = $("timing").value === "any";
   for (const key of ["min-age", "threshold", "max-days"]) {
     if ($(key).disabled) $(key).value = "";
   }
@@ -150,8 +150,9 @@ function buildQuestion() {
     q.unit = lab.unit;
     q.op = $("operator").value;
     q.threshold = $("threshold").value.trim();
-    if (q.drug && $("timing").value === "after") {
+    if (q.drug && $("timing").value !== "any") {
       q.after = true;
+      if ($("timing").value !== "after") q.min_days = Number($("timing").value);
       if ($("max-days").value !== "") q.max_days = $("max-days").valueAsNumber;
     }
   }
@@ -165,6 +166,9 @@ function formError(message, field) {
 }
 
 function validate(q) {
+  if (q.max_days && q.min_days && q.max_days < q.min_days) {
+    return formError("The last day must be on or after the first day.", "max-days");
+  }
   if ("diagnosis" in q && !/^[1-9][0-9]{5,17}$/.test(q.diagnosis)) {
     return formError("Use a 6–18 digit SNOMED code without leading zeros.", "custom-diagnosis");
   }
