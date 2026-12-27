@@ -2,6 +2,8 @@
 
 **The supplied folder yielded 66 distinct patients.** To check the result or try another synthetic folder, run the local release. The browser practice exercise has its own constructed population and cannot verify an import.
 
+For a quick review before installation, run `python -m tools.verify_evidence` in the project root. It reads the recorded evidence and compares file hashes using only the Python standard library. To see the workflow while the data imports, open the [81-second video](https://second-query-dumroo.vercel.app/Second-Query.mp4) or [transcript](transcript.md).
+
 ## Minutes 0–3 · Reproduce the result
 
 After the [one-time setup](../README.md), run this command from the project root with the folder containing the four CSVs.

@@ -6,7 +6,15 @@ event/originals/
 *.csv
 *.csv.*
 *.zip
-!deliverables/Second-Query-source.zip
+*.7z
+*.tar
+*.tar.gz
+*.bundle
+*.bak
+*.docx
+*.pdf
+!deliverables/Second-Query.pdf
+coherent-clinical-data-csv/
 *.parquet
 *.duckdb*
 *.sqlite*
@@ -16,6 +24,13 @@ event/originals/
 *.pem
 *.key
 *.pfx
+*.p12
+*.der
+*.crt
+*.secrets
+.aws/
+.ssh/
+.npmrc
 *.jsonl
 tmp/
 __pycache__/
@@ -37,6 +52,7 @@ audit.json
 receipt.json
 *.sqlite3*
 *.mp4
+!deliverables/Second-Query.mp4
 *.webm
 *.woff2.tmp
 *.tmp
@@ -48,3 +64,9 @@ node_modules/
 hosted/public/
 hosted/evidence.json
 hosted/out/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

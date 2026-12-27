@@ -1,10 +1,29 @@
 # Second Query
 
-**66 distinct patients qualified** in the Dumroo synthetic dataset. A second implementation read the four source files directly and matched every qualifying person and every first metformin date. The application computes the answer from the folder you give it.
+**Dumroo Hackathon 2026 · Problem 3 · Mini Clinical Data Platform**
 
-[Open the live preview](https://second-query-dumroo.vercel.app/) · [Watch the 81-second demo](https://second-query-dumroo.vercel.app/Second-Query.mp4) · [One-page proposal](deliverables/Second-Query.pdf) · [15-minute judge walkthrough](docs/judge.md)
+[Live demo](https://second-query-dumroo.vercel.app/) · [81-second video](https://second-query-dumroo.vercel.app/Second-Query.mp4) · [One-page proposal](deliverables/Second-Query.pdf) · [Judge walkthrough](docs/judge.md) · [Measured results](docs/results.md)
 
-The preview displays the verified result and [benchmark highlights](https://second-query-dumroo.vercel.app/#benchmarks). [Try the sandbox](https://second-query-dumroo.vercel.app/workbench.html#sandbox) to change criteria on 40 separate practice cases. It runs entirely in the browser. The study itself runs locally with the four CSVs, the full catalog and a persistent release history. [Measured results](docs/results.md) · [Benchmark JSON](reports/benchmark.json) · [Offline video](deliverables/Second-Query.mp4) · [Transcript](docs/transcript.md)
+**66 distinct patients qualified** for the metformin and HbA1c study. DuckDB and an independent CSV calculation agreed on every qualifying person and every first metformin date. Both recalculate from the folder you supply.
+
+What can a second count reveal about the first? Two large counts can differ by just one person. Second Query checks each proposed answer against the groups created by **all** earlier releases. In the [three-question example](reports/history-test.json), two answers of 40 are safe under the rule. A third would isolate a small group, even though it passes both pairwise checks. The service withholds it.
+
+| To review | Start here |
+| --- | --- |
+| Change the question in a browser | [Try the sandbox](https://second-query-dumroo.vercel.app/workbench.html#sandbox) on 40 separate practice cases. The website replays the study and both privacy experiments. |
+| Check the implementation | [Query](secondquery/query.py) · [Independent CSV check](secondquery/reference.py) · [Release rule](docs/release-policy.md) · [Engineering and AI use](docs/engineering.md) |
+| Inspect the measurements | [1,891,032 input rows](docs/results.md) · [1,927,193 stored facts checked](reports/benchmark.json) · [147 tests](reports/tests.json) · [621 practice decisions](reports/practice.json) |
+| Review offline | [Download the video](deliverables/Second-Query.mp4) · [Read the transcript](docs/transcript.md) |
+
+### Check the evidence without the dataset
+
+From the project root, run this with Python 3.12–3.14. No packages or network access are required.
+
+```sh
+python -m tools.verify_evidence
+```
+
+The [checker](tools/verify_evidence.py) compares 17 measured source and dependency files with the benchmark hashes, checks the video, PDF and practice script, and reconciles recorded totals, timings and test outcomes. This checks consistency within the release. To reproduce the result on the CSVs, follow the steps below.
 
 ![Local workbench showing the study criteria and released count](deliverables/Study.png)
 
@@ -16,9 +35,10 @@ Use 64-bit Python 3.12–3.14 in a new virtual environment. The measured environ
 python -m venv .venv
 ```
 
-Activate with `.\.venv\Scripts\Activate.ps1` on PowerShell or `source .venv/bin/activate` on macOS and Linux. Install once with `python -m pip install -r requirements.txt`. From the project root run the entire pipeline with one command.
+Activate with `.\.venv\Scripts\Activate.ps1` on PowerShell or `source .venv/bin/activate` on macOS and Linux. Install the pinned runtime, then point the launcher at the extracted folder.
 
 ```sh
+python -m pip install -r requirements.txt
 python -m secondquery --data "path/to/coherent-clinical-data-csv"
 ```
 
