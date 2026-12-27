@@ -1117,7 +1117,7 @@ dialog[open] .movie {
     font-size: 16px;
   }
 }
-@media (max-width: 374px) {
+@media (max-width: 400px) {
   header {
     gap: 10px;
   }
@@ -1131,6 +1131,22 @@ dialog[open] .movie {
   .menu {
     font-size: 13px;
   }
+}
+@media (max-width: 359px) {
+  header {
+    gap: 6px;
+  }
+  .identity svg {
+    width: 22px;
+  }
+  .outline {
+    padding-inline: 7px;
+  }
+  .outline svg {
+    display: none;
+  }
+}
+@media (max-width: 374px) {
   .actions {
     gap: 16px;
   }

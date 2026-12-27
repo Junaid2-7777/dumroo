@@ -60,9 +60,22 @@ def verify(url, report):
             def fits(page=page):
                 return page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
+            def header_fits(page=page):
+                return page.locator("header").evaluate(
+                    """header => {
+                        const bounds = header.getBoundingClientRect()
+                        const controls = [...header.children].map(el => el.getBoundingClientRect())
+                            .filter(rect => rect.width > 0 && rect.top < bounds.top + bounds.height/2)
+                        return controls.every((rect, i) =>
+                            rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1 &&
+                            (i === 0 || rect.left > controls[i-1].right))
+                    }"""
+                )
+
             response = page.goto(url + "/", wait_until="networkidle")
             test("production page", response.status == 200 and "Second Query" in page.title())
             test("homepage layout", fits())
+            test("header controls within margins", header_fits())
             if not reduce:
                 page.locator(".microscope.ready").wait_for()
                 page.get_by_role("button", name="Pause animation").click()
@@ -89,8 +102,9 @@ def verify(url, report):
             )
             page.keyboard.press("Escape")
             test("dialog closed", page.locator("dialog[open]").count() == 0)
-            if width < 880:
+            if width <= 880:
                 page.locator("button.menu").click()
+                test("expanded header within margins", header_fits())
             page.locator('nav a[href="#benchmarks"]').click()
             page.wait_for_url("**/#benchmarks")
             test(
