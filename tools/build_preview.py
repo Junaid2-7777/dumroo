@@ -117,7 +117,7 @@ def build(output):
         for name in PUBLIC_ASSETS
         if name not in ("index.html", "app.js")
     }
-    for name in ("hosted.css", "practice.js", "ui.js", "index.html"):
+    for name in ("hosted.css", "passage.css", "passage.js", "practice.js", "ui.js", "index.html"):
         files[("" if name == "index.html" else "static/") + name] = (
             Path("hosted") / name
         ).read_bytes()
@@ -134,11 +134,12 @@ def build(output):
         assert hashlib.sha256(data).hexdigest() == record["sha256"]
         files[filename] = data
     files["workbench.html"] = files.pop("index.html")
-    for filename in ("scene.webp", "scene-mobile.webp"):
+    for filename in ("scene.webp", "scene-mobile.webp", "share.png"):
         files[filename] = (Path("hosted") / filename).read_bytes()
-    files["static/fonts/instrument-serif-LICENSE.txt"] = Path(
-        "hosted/node_modules/@fontsource/instrument-serif/LICENSE"
-    ).read_bytes()
+    serif = Path("hosted/node_modules/@fontsource/instrument-serif")
+    italic = "instrument-serif-latin-400-italic.woff2"
+    files["static/fonts/" + italic] = (serif / "files" / italic).read_bytes()
+    files["static/fonts/instrument-serif-LICENSE.txt"] = (serif / "LICENSE").read_bytes()
     if output.resolve() == Path("hosted/public").resolve():
         Path("hosted/evidence.json").write_text(
             json.dumps(approved(), indent=2, allow_nan=False), encoding="utf-8"

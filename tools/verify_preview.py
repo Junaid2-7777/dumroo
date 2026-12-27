@@ -122,6 +122,32 @@ def verify(url, report):
                     ]
                 ),
             )
+            for index, (name, source) in enumerate(evidence["rows"].items()):
+                button = page.locator(".sources button").nth(index)
+                button.click()
+                detail = page.inner_text("#source-detail").lower()
+                test(
+                    name + " detail",
+                    button.get_attribute("aria-pressed") == "true"
+                    and name + ".csv" in detail
+                    and f"{source['facts']:,} stored facts" in detail
+                    and fits(),
+                )
+            page.locator('.rail a[href="#privacy"]').click()
+            page.wait_for_url("**/#privacy")
+            for index, step in enumerate(evidence["lab"]["steps"]):
+                button = page.locator(".choices button").nth(index)
+                button.click()
+                test(
+                    "privacy decision " + str(index + 1),
+                    button.get_attribute("aria-pressed") == "true"
+                    and page.locator(".constellation .lit").count() == step.get("count", 0)
+                    and page.locator(".constellation span").count()
+                    == int(step["status"] == "withheld")
+                    and fits(),
+                )
+            page.locator(".rail .identity").click()
+            page.wait_for_url("**/#top")
             with page.expect_response("**/workbench.html") as preview:
                 page.locator("header .outline").click()
             page.locator('#receipt[data-state="released"]').wait_for()
@@ -158,6 +184,16 @@ def verify(url, report):
                 fits()
                 and page.inner_text("#official-count") == str(evidence["study"]["count"])
                 and page.locator(".benchmarks").is_visible(),
+            )
+            page.click('nav a[href="#sandbox"]')
+            page.locator('#sandbox:not([hidden]) #receipt[data-state="released"]').wait_for()
+            test("practice state survives tabs", page.input_value("#threshold") == "7")
+            page.click("header .identity")
+            page.wait_for_url("**/#top")
+            test(
+                "return without replaying introduction",
+                page.locator(".loading").evaluate("e => getComputedStyle(e).display === 'none'")
+                and fits(),
             )
             row["errors"] = list(errors)
             test("no unexpected requests or page errors", not errors)

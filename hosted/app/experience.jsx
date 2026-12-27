@@ -10,7 +10,7 @@ export function Demo({ compact = false }) {
   const dialog = useRef(null);
   const movie = useRef(null);
   function show(e) {
-    if (!dialog.current?.showModal || e.ctrlKey || e.metaKey) return;
+    if (!dialog.current?.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     dialog.current.showModal();
     movie.current.play().catch(() => {});
@@ -31,6 +31,7 @@ export function Demo({ compact = false }) {
       <dialog
         ref={dialog}
         aria-label="Second Query demonstration"
+        onCancel={() => movie.current?.pause()}
         onClose={() => movie.current?.pause()}
         onClick={(e) => {
           if (e.target === dialog.current) dialog.current.close();
@@ -66,7 +67,13 @@ export function Hero() {
   const stage = useRef(null);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const toggle = () => setMotion(!media.matches);
+    const toggle = () => {
+      setMotion(!media.matches);
+      if (media.matches) {
+        setScene(false);
+        setPaused(false);
+      }
+    };
     const enter = () => setScene(true);
     window.addEventListener("sq-scene", enter);
     media.addEventListener("change", toggle);
@@ -87,12 +94,20 @@ export function Hero() {
         stage.current?.style.setProperty("--drift", y.toFixed(3));
       });
     };
+    scroll();
     window.addEventListener("scroll", scroll, { passive: true });
+    const outside = (e) => {
+      if (!e.target.closest("header")) setOpen(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
     return () => {
       window.removeEventListener("sq-scene", enter);
       media.removeEventListener("change", toggle);
       window.removeEventListener("keydown", close);
       window.removeEventListener("scroll", scroll);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -157,7 +172,7 @@ export function Hero() {
             </span>
           </h1>
           <p className="intro">
-            Metformin and HbA1c across 1.89 million synthetic rows. What could a second count reveal?
+            Who met the metformin study criteria? And what could a second count reveal about them?
           </p>
           <div className="actions">
             <Demo />
@@ -171,14 +186,20 @@ export function Hero() {
             Dumroo Hackathon 2026 <i /> Problem 03
           </span>
           <div>
-            <span>HbA1c study</span>
+            <span>1.89 million synthetic rows</span>
             {motion && scene && (
               <button
                 aria-label={paused ? "Play animation" : "Pause animation"}
                 onClick={pause}
                 type="button"
               >
-                <svg viewBox="0 0 20 20" height="16" width="16" fill="currentColor" aria-hidden="true">
+                <svg
+                  viewBox="0 0 20 20"
+                  height="16"
+                  width="16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
                   <path d={paused ? "M5 3v14l12-7z" : "M5 4h3v12H5zm7 0h3v12h-3z"} />
                 </svg>
               </button>
@@ -206,7 +227,10 @@ export function Reading({ value }) {
 export function Motion() {
   useEffect(() => {
     const nodes = document.querySelectorAll("[data-in]");
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window))
+    if (
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    )
       return;
     const observer = new IntersectionObserver(
       (entries) =>

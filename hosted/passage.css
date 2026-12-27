@@ -1,0 +1,56 @@
+/* The two documents keep their own security policies and share a single camera move. */
+@media (prefers-reduced-motion: no-preference) {
+  header .identity {
+    view-transition-name: wordmark;
+  }
+  ::view-transition-group(wordmark) {
+    animation-duration: 480ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 3;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) {
+    animation: recede 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: resolve 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes recede {
+    to {
+      opacity: 0;
+      transform: scale(0.972);
+    }
+  }
+  @keyframes resolve {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(1.015);
+    }
+    74% {
+      opacity: 1;
+    }
+  }
+
+  /* Short exit on engines without cross-document view transitions. */
+  html[data-departing] body {
+    animation: depart 160ms ease-in both;
+  }
+  @keyframes depart {
+    to {
+      opacity: 0.22;
+    }
+  }
+}
+
+/* Keep the film-style introduction for direct visits only. */
+html[data-returning] .hero .loading,
+.hero:target .loading {
+  display: none;
+}
+:is(html[data-returning] .hero, .hero:target)
+  :is(h1 b, h1 em, header, .base, .kicker, .intro, .actions) {
+  animation: none;
+}

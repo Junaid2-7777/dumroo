@@ -1,3 +1,13 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
+// Chrome can decide whether to animate before the external stylesheet arrives.
+// Authorize only the exact inline opt-in, keeping other inline styles blocked.
+const optIn = readFileSync(new URL("./public/workbench.html", import.meta.url), "utf8").match(
+  /<style>([^<]+)<\/style>/,
+)[1];
+const optInHash = createHash("sha256").update(optIn).digest("base64");
+
 const protection = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "no-referrer" },
@@ -17,7 +27,9 @@ export default {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: policy + "connect-src 'none'; style-src 'self'; script-src 'self'",
+            value:
+              policy +
+              `connect-src 'none'; style-src 'self' 'sha256-${optInHash}'; script-src 'self'`,
           },
         ],
       },

@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f7f6">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <title>Metformin and HbA1c · Second Query</title>
   <meta name="description" content="Explore a verified study on synthetic clinical data, change a practice query and see how overlapping counts can expose small groups.">
   <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/static/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/styles.css">
   <link rel="stylesheet" href="/static/hosted.css">
+  <link rel="stylesheet" href="/static/passage.css">
+  <script defer src="/static/passage.js"></script>
   <script src="/static/evidence.js" defer></script>
   <script src="/static/practice.js" defer></script>
   <script src="/static/app.js" defer></script>
@@ -38,23 +42,35 @@
   </svg>
   <header class="top">
     <div class="wrap bar">
-      <a class="brand" href="#study"><img src="/static/mark.svg" alt="" width="38" height="38">Second Query</a>
+      <a class="identity" href="/#top" aria-label="Second Query home">
+        <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true">
+          <path d="M20 2a12 12 0 0 1 12 12v17h-7V14a5 5 0 1 0-10 0v4H8v-4A12 12 0 0 1 20 2Z" fill="currentColor" transform="rotate(45 20 20)"/>
+          <path d="M20 2a12 12 0 0 1 12 12v17h-7V14a5 5 0 1 0-10 0v4H8v-4A12 12 0 0 1 20 2Z" fill="currentColor" transform="rotate(225 20 20)"/>
+          <circle cx="20" cy="20" r="3.3" fill="#ff6472"/>
+        </svg>
+        <span>Second Query</span>
+      </a>
       <nav aria-label="Workspace">
-        <a href="#study"><svg aria-hidden="true"><use href="#study-icon"/></svg>Study</a>
-        <a href="#sandbox"><svg aria-hidden="true"><use href="#tune"/></svg>Sandbox</a>
-        <a href="#lab"><svg aria-hidden="true"><use href="#lab-icon"/></svg>Privacy lab</a>
-        <a href="#history"><svg aria-hidden="true"><use href="#matrix"/></svg>History test</a>
+        <a href="#study">Study</a>
+        <a href="#sandbox">Sandbox</a>
+        <a href="#lab">Privacy lab</a>
+        <a href="#history">History test</a>
       </nav>
-      <span class="source"><svg aria-hidden="true"><use href="#database"/></svg>Synthetic data</span>
+      <a class="back-home" href="/#top">Overview<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
     </div>
   </header>
   <main class="wrap">
-    <noscript>Enable JavaScript to view the recorded study and run the practice query. The video and proposal are also available below.</noscript>
-    <section id="study" aria-labelledby="study-title">
+    <div class="view-wait">
+      <div aria-hidden="true"></div>
+      <p>Opening Second Query</p>
+      <noscript>Enable JavaScript to use the workbench, or open the video and proposal here.</noscript>
+      <a href="/Second-Query.mp4">Watch demo</a> · <a href="/Second-Query.pdf">Read proposal</a>
+    </div>
+    <section id="study" aria-labelledby="study-title" hidden>
       <div class="heading study-heading">
         <div>
-          <a class="quiet back-home" href="/"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to overview</a>
-          <h1 id="study-title" tabindex="-1">Metformin and HbA1c</h1>
+          <div class="chapter">01 <span>Recorded study</span></div>
+          <h1 id="study-title" tabindex="-1">Metformin <em>and HbA1c</em></h1>
           <p>How many patients met all three criteria in the Dumroo synthetic dataset?</p>
         </div>
         <div class="study-actions">
@@ -65,13 +81,13 @@
       <div class="overview">
         <section class="measured" aria-labelledby="measured-title">
           <div class="receipt-top">
-            <h2 id="measured-title" class="eyebrow">Recorded study</h2>
+            <h2 id="measured-title" class="eyebrow">Study result</h2>
             <span class="badge" id="official-badge" hidden><svg aria-hidden="true"><use href="#check"/></svg>Released</span>
           </div>
           <div class="total-stage">
             <svg class="traces" aria-hidden="true" viewBox="0 0 320 230" fill="none">
               <defs><linearGradient id="ink-flow" x1="0" y1="1" x2="1" y2="0">
-                <stop stop-color="#2e9299"/><stop offset=".39" stop-color="#7de8cc"/><stop offset=".8" stop-color="#adfbe4"/><stop offset="1" stop-color="#6ac6e3"/>
+                <stop stop-color="#669ee9"/><stop offset=".38" stop-color="#bad8ff"/><stop offset=".72" stop-color="#ffbac8"/><stop offset="1" stop-color="#ff6272"/>
               </linearGradient></defs>
               <g id="strands" stroke="url(#ink-flow)" stroke-width=".82"></g>
             </svg>
@@ -133,7 +149,7 @@
         </section>
         <section class="panel practice-door" aria-labelledby="practice-heading">
           <div>
-            <h2 id="practice-heading">Try another question</h2>
+            <h2 id="practice-heading">Try another <em>question</em></h2>
             <p>Change the criteria on a separate set of 40 synthetic cases. The sandbox runs in this tab. The study result stays fixed.</p>
             <p id="privacy-win"></p>
           </div>
@@ -171,7 +187,8 @@
     <section id="sandbox" aria-labelledby="sandbox-title" hidden>
       <div class="heading">
         <div>
-          <h1 id="sandbox-title" tabindex="-1">Query sandbox</h1>
+          <div class="chapter">02 <span>Browser practice</span></div>
+          <h1 id="sandbox-title" tabindex="-1">Query <em>sandbox</em></h1>
           <p>Practice on 40 synthetic cases in this tab. The recorded study is separate.</p>
         </div>
         <a href="#study" class="secondary">Recorded study<svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -260,7 +277,7 @@
             </div>
             <svg class="weave" aria-hidden="true" viewBox="0 0 220 165" fill="none">
               <defs><linearGradient id="ribbon" x1="0" x2="1" y1="0" y2="0.75">
-                <stop stop-color="#69f1ca"/><stop offset=".56" stop-color="#79d2d5"/><stop offset="1" stop-color="#349a98"/>
+                <stop stop-color="#6ca4ee"/><stop offset=".47" stop-color="#cedfff"/><stop offset="1" stop-color="#ff8ea1"/>
               </linearGradient></defs>
               <g id="filaments" stroke="url(#ribbon)" stroke-width=".85"></g>
             </svg>
@@ -275,8 +292,12 @@
             </div>
           </section>
           <section class="panel quality sandbox-notes" aria-labelledby="check-title">
-            <h2 id="check-title"><svg aria-hidden="true"><use href="#activity"/></svg>About these practice cases</h2>
-            <p>Each case has a first prescription at age 17 or 35 and one HbA1c reading on day 30 or 120. The examples use the supplied file templates.</p>
+            <h2 id="check-title"><svg aria-hidden="true"><use href="#activity"/></svg>Practice cases</h2>
+            <p>Each case uses the supplied file templates, with one first prescription and one HbA1c reading.</p>
+            <dl class="case-values">
+              <div><dt>Age at first start</dt><dd>17 <em>or</em> 35</dd></div>
+              <div><dt>Day of lab test</dt><dd>30 <em>or</em> 120</dd></div>
+            </dl>
             <p>Keep at least 10 people in each group created by released answers. History lasts for this page session. Restoring the preset keeps it.</p>
             <p id="sandbox-parity"></p>
             <ul id="checks" hidden>
@@ -292,7 +313,8 @@
     <section id="lab" aria-labelledby="lab-title" hidden>
       <div class="heading">
         <div>
-          <h1 id="lab-title" tabindex="-1">Privacy lab</h1>
+          <div class="chapter">03 <span>Isolated replay</span></div>
+          <h1 id="lab-title" tabindex="-1">Privacy <em>lab</em></h1>
           <p>Replay a verified local run to see how one answer affects the next.</p>
         </div>
         <a class="secondary" href="#study">Back to study<svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -300,8 +322,8 @@
       <div class="workspace">
         <div class="panel experiment">
           <div class="lab-intro">
-            <div class="eyebrow"><svg aria-hidden="true"><use href="#lab-icon"/></svg>Isolated test replay</div>
-            <h2>Three questions. One release history.</h2>
+            <div class="eyebrow"><svg aria-hidden="true"><use href="#lab-icon"/></svg>40 synthetic cases</div>
+            <h2>Three questions. <em>One history.</em></h2>
             <p>Subtracting two large counts can reveal a small group. On a separate synthetic population, keep diabetes and first metformin use at age 18+ fixed. Vary only the later HbA1c threshold.</p>
           </div>
           <ol id="sequence" class="sequence">
@@ -321,7 +343,13 @@
               <span id="verified" class="mono"></span>
             </div>
             <div id="fault-body" aria-live="polite">
-              <p>Begin the test to inspect how the pipeline handles invalid inputs.</p>
+              <div class="pending-faults">
+                <p>Begin the test to see how the pipeline handled four invalid inputs.</p>
+                <ul>
+                  <li>Wrong lab unit</li><li>Impossible date</li>
+                  <li>Unknown patient</li><li>Identifying request</li>
+                </ul>
+              </div>
             </div>
           </section>
           <section class="note">
@@ -336,7 +364,8 @@
     <section id="history" aria-labelledby="history-title" hidden>
       <div class="heading">
         <div>
-          <h1 id="history-title" tabindex="-1">History test</h1>
+          <div class="chapter">04 <span>Isolated replay</span></div>
+          <h1 id="history-title" tabindex="-1">History <em>test</em></h1>
           <p>Replay a verified local run where two separate checks miss a small group.</p>
         </div>
         <a class="secondary" href="#lab">Back to lab<svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -344,8 +373,8 @@
       <div class="workspace" id="history-workspace" data-step="0">
         <div class="panel experiment">
           <div class="lab-intro">
-            <div class="eyebrow"><svg aria-hidden="true"><use href="#lab-icon"/></svg>Isolated test replay</div>
-            <h2>What a pairwise check can miss</h2>
+            <div class="eyebrow"><svg aria-hidden="true"><use href="#matrix"/></svg>80 synthetic cases</div>
+            <h2>What a pairwise check <em>can miss</em></h2>
             <p>Compare C with each earlier answer, then with both together. This test uses a separate synthetic population.</p>
           </div>
           <ol id="history-questions" class="sequence">

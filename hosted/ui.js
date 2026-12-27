@@ -20,7 +20,10 @@
     loop.setAttribute("cy", y);
     loop.setAttribute("rx", 89 + 9 * Math.cos(angle));
     loop.setAttribute("ry", 46 + 16 * Math.sin(angle));
-    loop.setAttribute("transform", "rotate(" + (-22 + 46 * Math.sin(angle)) + " " + x + " " + y + ")");
+    loop.setAttribute(
+      "transform",
+      "rotate(" + (-22 + 46 * Math.sin(angle)) + " " + x + " " + y + ")",
+    );
     get("strands").append(loop);
   }
 
@@ -54,9 +57,33 @@
     // A browser may require a second gesture. Native controls remain available.
     video.play().catch(() => {});
   });
-  movie.addEventListener("close", () => {
-    video.pause();
-  });
+  // Escape can precede the dialog's close event by several frames.
+  movie.addEventListener("cancel", () => video.pause());
+  movie.addEventListener("close", () => video.pause());
+
+  // A practice decision can finish in the same frame as a submit. Chrome
+  // may then keep focus on a briefly disabled control, leaving the result
+  // above the viewport on a phone. Only follow deliberate submissions.
+  const receipt = get("receipt");
+  let origin;
+  function expectDecision() {
+    origin = document.activeElement;
+  }
+  get("builder").addEventListener("submit", expectDecision, true);
+  get("reset").addEventListener("click", expectDecision, true);
+  new MutationObserver(() => {
+    if (receipt.dataset.state === "pending") return;
+    if (
+      origin &&
+      document.activeElement === origin &&
+      !get("sandbox").hidden &&
+      ["released", "withheld", "unavailable"].includes(receipt.dataset.state)
+    ) {
+      receipt.focus({ preventScroll: true });
+      receipt.scrollIntoView({ block: "nearest" });
+    }
+    origin = null;
+  }).observe(receipt, { attributes: true, attributeFilter: ["data-state"] });
 
   function showBenchmarks(wins, facts) {
     const metrics = [
@@ -196,7 +223,37 @@
 
   if (typeof evidence === "undefined" || !showStudy(evidence)) {
     set("official-measure", "Study unavailable");
-    set("official-check", "The verified result could not be loaded. See the recorded demonstration.");
+    set(
+      "official-check",
+      "The verified result could not be loaded. See the recorded demonstration.",
+    );
     document.querySelector(".import-summary").hidden = true;
+  }
+
+  // Reuse the same selector and history for clicks, keyboard and Back/Forward.
+  // The local app still handles fragments directly. Unsupported browsers keep
+  // that behavior here too, with the CSS panel entrances.
+  if (document.startViewTransition) {
+    const root = document.documentElement;
+    let current;
+    window.removeEventListener("hashchange", selectView);
+    window.addEventListener("hashchange", (event) => {
+      current?.skipTransition();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        selectView(event);
+        return;
+      }
+      root.dataset.tabs = "";
+      root.dataset.switching = "";
+      const transition = document.startViewTransition(() => selectView(event));
+      current = transition;
+      // A second click can supersede the snapshot before it becomes ready.
+      transition.ready.catch(() => {});
+      transition.finished.then(() => {
+        if (current !== transition) return;
+        current = null;
+        delete root.dataset.switching;
+      });
+    });
   }
 })();
