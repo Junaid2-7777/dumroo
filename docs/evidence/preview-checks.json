@@ -1,0 +1,5092 @@
+{
+  "scope": "Measured at the public presentation revision 01e6d12. Chrome and Edge are both Chromium browsers. Phone sizes are emulated. A fallback profile disabled native transitions. The delayed profile held a practice script for 1.1 seconds. Step timing and animation counts are test observations, not service targets.",
+  "counted": "Only production_preview and production_transitions contribute to the 566 production checks. Other entries are distinct development passes and repeated scenarios.",
+  "production_preview": {
+    "started": "2026-12-27T23:25:07.207393+00:00",
+    "url": "https://second-query-dumroo.vercel.app",
+    "runs": [
+      {
+        "width": 1440,
+        "height": 900,
+        "reduced_motion": false,
+        "checks": [
+          "production page",
+          "homepage layout",
+          "header controls within margins",
+          "WebGL and motion control",
+          "video duration",
+          "dialog closed",
+          "study result",
+          "benchmark evidence",
+          "patients detail",
+          "conditions detail",
+          "medications detail",
+          "observations detail",
+          "privacy decision 1",
+          "privacy decision 2",
+          "privacy decision 3",
+          "sandbox no connections",
+          "practice label",
+          "practice withheld",
+          "practice released",
+          "lab replay",
+          "history replay",
+          "recorded study",
+          "practice state survives tabs",
+          "return without replaying introduction",
+          "no unexpected requests or page errors"
+        ],
+        "errors": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "reduced_motion": false,
+        "checks": [
+          "production page",
+          "homepage layout",
+          "header controls within margins",
+          "WebGL and motion control",
+          "video duration",
+          "dialog closed",
+          "expanded header within margins",
+          "study result",
+          "benchmark evidence",
+          "patients detail",
+          "conditions detail",
+          "medications detail",
+          "observations detail",
+          "privacy decision 1",
+          "privacy decision 2",
+          "privacy decision 3",
+          "sandbox no connections",
+          "practice label",
+          "practice withheld",
+          "practice released",
+          "lab replay",
+          "history replay",
+          "recorded study",
+          "practice state survives tabs",
+          "return without replaying introduction",
+          "no unexpected requests or page errors"
+        ],
+        "errors": []
+      },
+      {
+        "width": 320,
+        "height": 710,
+        "reduced_motion": true,
+        "checks": [
+          "production page",
+          "homepage layout",
+          "header controls within margins",
+          "reduced motion still",
+          "video duration",
+          "dialog closed",
+          "expanded header within margins",
+          "study result",
+          "benchmark evidence",
+          "patients detail",
+          "conditions detail",
+          "medications detail",
+          "observations detail",
+          "privacy decision 1",
+          "privacy decision 2",
+          "privacy decision 3",
+          "sandbox no connections",
+          "practice label",
+          "practice withheld",
+          "practice released",
+          "lab replay",
+          "history replay",
+          "recorded study",
+          "practice state survives tabs",
+          "return without replaying introduction",
+          "no unexpected requests or page errors"
+        ],
+        "errors": []
+      },
+      {
+        "width": 900,
+        "height": 740,
+        "reduced_motion": true,
+        "checks": [
+          "production page",
+          "homepage layout",
+          "header controls within margins",
+          "reduced motion still",
+          "video duration",
+          "dialog closed",
+          "study result",
+          "benchmark evidence",
+          "patients detail",
+          "conditions detail",
+          "medications detail",
+          "observations detail",
+          "privacy decision 1",
+          "privacy decision 2",
+          "privacy decision 3",
+          "sandbox no connections",
+          "practice label",
+          "practice withheld",
+          "practice released",
+          "lab replay",
+          "history replay",
+          "recorded study",
+          "practice state survives tabs",
+          "return without replaying introduction",
+          "no unexpected requests or page errors"
+        ],
+        "errors": []
+      }
+    ],
+    "passed": true,
+    "browser": "159.0.8154.113",
+    "seconds": 39.42
+  },
+  "production_transitions": [
+    {
+      "channel": "chrome",
+      "version": "159.0.8154.113",
+      "started": "2026-12-27T23:25:36.439608+00:00",
+      "completed": "2026-12-27T23:26:14.155730+00:00",
+      "checks": 232,
+      "passed": true,
+      "profiles": [
+        {
+          "profile": "1440x900-normal",
+          "passed": true,
+          "elapsed_s": 21.445,
+          "checks": [
+            {
+              "name": "landing route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "landing layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "landing no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "open sandbox layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "open sandbox no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox separate document",
+              "passed": true
+            },
+            {
+              "name": "open sandbox native transition finished",
+              "passed": true
+            },
+            {
+              "name": "browser back to overview route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "browser back to overview layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "browser back to overview no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "browser back to overview separate document",
+              "passed": true
+            },
+            {
+              "name": "browser forward to sandbox route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "browser forward to sandbox layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "browser forward to sandbox no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "browser forward to sandbox separate document",
+              "passed": true
+            },
+            {
+              "name": "blocked question hides the count and receipt",
+              "passed": true
+            },
+            {
+              "name": "switch to lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to lab same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to lab heading focus",
+              "passed": true
+            },
+            {
+              "name": "switch to history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to history same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to history heading focus",
+              "passed": true
+            },
+            {
+              "name": "tab history back route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "tab history back layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "tab history back no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "tab history back same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "tab history forward route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "tab history forward layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "tab history forward no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "tab history forward same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes heading focus",
+              "passed": true
+            },
+            {
+              "name": "sandbox withholding survives tabs",
+              "passed": true
+            },
+            {
+              "name": "return home route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return home layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return home no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return home separate document",
+              "passed": true
+            },
+            {
+              "name": "return home native transition finished",
+              "passed": true
+            },
+            {
+              "name": "modified control new tab ready",
+              "passed": true
+            },
+            {
+              "name": "modified control original remains usable",
+              "passed": true
+            },
+            {
+              "name": "modified middle new tab ready",
+              "passed": true
+            },
+            {
+              "name": "modified middle original remains usable",
+              "passed": true
+            },
+            {
+              "name": "overview fragment route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "overview fragment layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "overview fragment no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "overview fragment same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "deep link study route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "deep link study layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "deep link study no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "deep link study separate document",
+              "passed": true
+            },
+            {
+              "name": "deep link study native transition finished",
+              "passed": true
+            },
+            {
+              "name": "return from study route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return from study layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return from study no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return from study separate document",
+              "passed": true
+            },
+            {
+              "name": "return from study native transition finished",
+              "passed": true
+            },
+            {
+              "name": "deep link lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "deep link lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "deep link lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "deep link lab separate document",
+              "passed": true
+            },
+            {
+              "name": "deep link lab native transition finished",
+              "passed": true
+            },
+            {
+              "name": "return from lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return from lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return from lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return from lab separate document",
+              "passed": true
+            },
+            {
+              "name": "return from lab native transition finished",
+              "passed": true
+            },
+            {
+              "name": "deep link history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "deep link history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "deep link history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "deep link history separate document",
+              "passed": true
+            },
+            {
+              "name": "deep link history native transition finished",
+              "passed": true
+            },
+            {
+              "name": "return from history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return from history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return from history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return from history separate document",
+              "passed": true
+            },
+            {
+              "name": "return from history native transition finished",
+              "passed": true
+            },
+            {
+              "name": "no external",
+              "passed": true
+            },
+            {
+              "name": "no write",
+              "passed": true
+            },
+            {
+              "name": "no api",
+              "passed": true
+            },
+            {
+              "name": "no private path",
+              "passed": true
+            },
+            {
+              "name": "no http error",
+              "passed": true
+            },
+            {
+              "name": "no uncaught",
+              "passed": true
+            },
+            {
+              "name": "no console error",
+              "passed": true
+            },
+            {
+              "name": "no request error",
+              "passed": true
+            },
+            {
+              "name": "no websocket",
+              "passed": true
+            },
+            {
+              "name": "no csp gap",
+              "passed": true
+            },
+            {
+              "name": "no referrer gap",
+              "passed": true
+            },
+            {
+              "name": "cross motion observed",
+              "passed": true
+            },
+            {
+              "name": "tab motion observed",
+              "passed": true
+            }
+          ],
+          "observations": [
+            {
+              "step": "landing",
+              "target": "overview",
+              "kind": "initial",
+              "action": "goto",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 2
+            },
+            {
+              "step": "open sandbox",
+              "target": "sandbox",
+              "kind": "cross",
+              "action": "keyboard",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 48,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3586,
+              "header_top": 0
+            },
+            {
+              "step": "browser back to overview",
+              "target": "overview",
+              "kind": "cross-history",
+              "action": "back",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 88,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "browser forward to sandbox",
+              "target": "sandbox",
+              "kind": "cross-history",
+              "action": "forward",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 86,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3586,
+              "header_top": 0
+            },
+            {
+              "step": "switch to lab",
+              "target": "lab",
+              "kind": "tab",
+              "action": "keyboard",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 87,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3698,
+              "header_top": 0
+            },
+            {
+              "step": "switch to history",
+              "target": "history",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 90,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3698,
+              "header_top": 0
+            },
+            {
+              "step": "tab history back",
+              "target": "lab",
+              "kind": "tab-history",
+              "action": "back",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 89,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3698,
+              "header_top": 0
+            },
+            {
+              "step": "tab history forward",
+              "target": "history",
+              "kind": "tab-history",
+              "action": "forward",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 89,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3698,
+              "header_top": 0
+            },
+            {
+              "step": "rapid tab changes",
+              "target": "sandbox",
+              "kind": "burst",
+              "action": "burst",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 89,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3725,
+              "header_top": 0
+            },
+            {
+              "step": "return home",
+              "target": "overview",
+              "kind": "cross",
+              "action": "keyboard",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 72,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0003,
+              "header_top": 0
+            },
+            {
+              "step": "overview fragment",
+              "target": "overview-study",
+              "kind": "anchor",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0.0003,
+              "header_top": -245
+            },
+            {
+              "step": "deep link study",
+              "target": "study",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 131,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.6882,
+              "header_top": 0
+            },
+            {
+              "step": "return from study",
+              "target": "overview",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 78,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0003,
+              "header_top": 0
+            },
+            {
+              "step": "deep link lab",
+              "target": "lab",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 139,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "return from lab",
+              "target": "overview",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 78,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0003,
+              "header_top": 0
+            },
+            {
+              "step": "deep link history",
+              "target": "history",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 132,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.2824,
+              "header_top": 0
+            },
+            {
+              "step": "return from history",
+              "target": "overview",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 80,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0003,
+              "header_top": 0
+            }
+          ]
+        },
+        {
+          "profile": "390x844-normal",
+          "passed": true,
+          "elapsed_s": 5.991,
+          "checks": [
+            {
+              "name": "landing route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "landing layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "landing no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "open sandbox layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "open sandbox no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox separate document",
+              "passed": true
+            },
+            {
+              "name": "open sandbox native transition finished",
+              "passed": true
+            },
+            {
+              "name": "blocked question hides the count and receipt",
+              "passed": true
+            },
+            {
+              "name": "switch to lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to lab same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to lab heading focus",
+              "passed": true
+            },
+            {
+              "name": "switch to history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to history same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to history heading focus",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes heading focus",
+              "passed": true
+            },
+            {
+              "name": "sandbox withholding survives tabs",
+              "passed": true
+            },
+            {
+              "name": "return home route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return home layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return home no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return home separate document",
+              "passed": true
+            },
+            {
+              "name": "return home native transition finished",
+              "passed": true
+            },
+            {
+              "name": "no external",
+              "passed": true
+            },
+            {
+              "name": "no write",
+              "passed": true
+            },
+            {
+              "name": "no api",
+              "passed": true
+            },
+            {
+              "name": "no private path",
+              "passed": true
+            },
+            {
+              "name": "no http error",
+              "passed": true
+            },
+            {
+              "name": "no uncaught",
+              "passed": true
+            },
+            {
+              "name": "no console error",
+              "passed": true
+            },
+            {
+              "name": "no request error",
+              "passed": true
+            },
+            {
+              "name": "no websocket",
+              "passed": true
+            },
+            {
+              "name": "no csp gap",
+              "passed": true
+            },
+            {
+              "name": "no referrer gap",
+              "passed": true
+            },
+            {
+              "name": "cross motion observed",
+              "passed": true
+            },
+            {
+              "name": "tab motion observed",
+              "passed": true
+            }
+          ],
+          "observations": [
+            {
+              "step": "landing",
+              "target": "overview",
+              "kind": "initial",
+              "action": "goto",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 2
+            },
+            {
+              "step": "open sandbox",
+              "target": "sandbox",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 138,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "switch to lab",
+              "target": "lab",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 87,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0178,
+              "header_top": 0
+            },
+            {
+              "step": "switch to history",
+              "target": "history",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 90,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0178,
+              "header_top": 0
+            },
+            {
+              "step": "rapid tab changes",
+              "target": "sandbox",
+              "kind": "burst",
+              "action": "burst",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 89,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0178,
+              "header_top": 0
+            },
+            {
+              "step": "return home",
+              "target": "overview",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 81,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            }
+          ]
+        },
+        {
+          "profile": "320x700-reduced",
+          "passed": true,
+          "elapsed_s": 2.937,
+          "checks": [
+            {
+              "name": "landing route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "landing layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "landing no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "landing reduced motion",
+              "passed": true
+            },
+            {
+              "name": "open sandbox route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "open sandbox layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "open sandbox no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox separate document",
+              "passed": true
+            },
+            {
+              "name": "open sandbox reduced motion",
+              "passed": true
+            },
+            {
+              "name": "blocked question hides the count and receipt",
+              "passed": true
+            },
+            {
+              "name": "switch to lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to lab same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to lab heading focus",
+              "passed": true
+            },
+            {
+              "name": "switch to lab reduced motion",
+              "passed": true
+            },
+            {
+              "name": "switch to history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to history same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to history heading focus",
+              "passed": true
+            },
+            {
+              "name": "switch to history reduced motion",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes heading focus",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes reduced motion",
+              "passed": true
+            },
+            {
+              "name": "sandbox withholding survives tabs",
+              "passed": true
+            },
+            {
+              "name": "return home route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return home layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return home no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return home separate document",
+              "passed": true
+            },
+            {
+              "name": "return home reduced motion",
+              "passed": true
+            },
+            {
+              "name": "slow practice script route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "slow practice script layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "slow practice script no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "slow practice script no incorrect tab visible",
+              "passed": true
+            },
+            {
+              "name": "slow practice script script delay applied",
+              "passed": true
+            },
+            {
+              "name": "slow practice script reduced motion",
+              "passed": true
+            },
+            {
+              "name": "no external",
+              "passed": true
+            },
+            {
+              "name": "no write",
+              "passed": true
+            },
+            {
+              "name": "no api",
+              "passed": true
+            },
+            {
+              "name": "no private path",
+              "passed": true
+            },
+            {
+              "name": "no http error",
+              "passed": true
+            },
+            {
+              "name": "no uncaught",
+              "passed": true
+            },
+            {
+              "name": "no console error",
+              "passed": true
+            },
+            {
+              "name": "no request error",
+              "passed": true
+            },
+            {
+              "name": "no websocket",
+              "passed": true
+            },
+            {
+              "name": "no csp gap",
+              "passed": true
+            },
+            {
+              "name": "no referrer gap",
+              "passed": true
+            }
+          ],
+          "observations": [
+            {
+              "step": "landing",
+              "target": "overview",
+              "kind": "initial",
+              "action": "goto",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "open sandbox",
+              "target": "sandbox",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "switch to lab",
+              "target": "lab",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "switch to history",
+              "target": "history",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "rapid tab changes",
+              "target": "sandbox",
+              "kind": "burst",
+              "action": "burst",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "return home",
+              "target": "overview",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "slow practice script",
+              "target": "sandbox",
+              "kind": "delayed",
+              "action": "delayed",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0.8557,
+              "header_top": 0
+            }
+          ]
+        },
+        {
+          "profile": "1180x800-fallback",
+          "passed": true,
+          "elapsed_s": 6.132,
+          "checks": [
+            {
+              "name": "landing route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "landing layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "landing no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "open sandbox layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "open sandbox no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox separate document",
+              "passed": true
+            },
+            {
+              "name": "open sandbox fallback animation",
+              "passed": true
+            },
+            {
+              "name": "blocked question hides the count and receipt",
+              "passed": true
+            },
+            {
+              "name": "switch to lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to lab same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to lab heading focus",
+              "passed": true
+            },
+            {
+              "name": "switch to history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to history same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to history heading focus",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes heading focus",
+              "passed": true
+            },
+            {
+              "name": "sandbox withholding survives tabs",
+              "passed": true
+            },
+            {
+              "name": "return home route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return home layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return home no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return home separate document",
+              "passed": true
+            },
+            {
+              "name": "return home fallback animation",
+              "passed": true
+            },
+            {
+              "name": "no external",
+              "passed": true
+            },
+            {
+              "name": "no write",
+              "passed": true
+            },
+            {
+              "name": "no api",
+              "passed": true
+            },
+            {
+              "name": "no private path",
+              "passed": true
+            },
+            {
+              "name": "no http error",
+              "passed": true
+            },
+            {
+              "name": "no uncaught",
+              "passed": true
+            },
+            {
+              "name": "no console error",
+              "passed": true
+            },
+            {
+              "name": "no request error",
+              "passed": true
+            },
+            {
+              "name": "no websocket",
+              "passed": true
+            },
+            {
+              "name": "no csp gap",
+              "passed": true
+            },
+            {
+              "name": "no referrer gap",
+              "passed": true
+            }
+          ],
+          "observations": [
+            {
+              "step": "landing",
+              "target": "overview",
+              "kind": "initial",
+              "action": "goto",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 2
+            },
+            {
+              "step": "open sandbox",
+              "target": "sandbox",
+              "kind": "cross",
+              "action": "keyboard",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": true,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 138,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3349,
+              "header_top": 0
+            },
+            {
+              "step": "switch to lab",
+              "target": "lab",
+              "kind": "tab",
+              "action": "keyboard",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 138,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3508,
+              "header_top": 0
+            },
+            {
+              "step": "switch to history",
+              "target": "history",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 129,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3508,
+              "header_top": 0
+            },
+            {
+              "step": "rapid tab changes",
+              "target": "sandbox",
+              "kind": "burst",
+              "action": "burst",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 137,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3584,
+              "header_top": 0
+            },
+            {
+              "step": "return home",
+              "target": "overview",
+              "kind": "cross",
+              "action": "keyboard",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": true,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0,
+              "header_top": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "channel": "msedge",
+      "version": "159.0.4402.78",
+      "started": "2026-12-27T23:26:09.593444+00:00",
+      "completed": "2026-12-27T23:26:49.326823+00:00",
+      "checks": 232,
+      "passed": true,
+      "profiles": [
+        {
+          "profile": "1440x900-normal",
+          "passed": true,
+          "elapsed_s": 22.318,
+          "checks": [
+            {
+              "name": "landing route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "landing layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "landing no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "open sandbox layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "open sandbox no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox separate document",
+              "passed": true
+            },
+            {
+              "name": "open sandbox native transition finished",
+              "passed": true
+            },
+            {
+              "name": "browser back to overview route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "browser back to overview layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "browser back to overview no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "browser back to overview separate document",
+              "passed": true
+            },
+            {
+              "name": "browser forward to sandbox route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "browser forward to sandbox layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "browser forward to sandbox no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "browser forward to sandbox separate document",
+              "passed": true
+            },
+            {
+              "name": "blocked question hides the count and receipt",
+              "passed": true
+            },
+            {
+              "name": "switch to lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to lab same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to lab heading focus",
+              "passed": true
+            },
+            {
+              "name": "switch to history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to history same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to history heading focus",
+              "passed": true
+            },
+            {
+              "name": "tab history back route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "tab history back layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "tab history back no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "tab history back same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "tab history forward route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "tab history forward layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "tab history forward no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "tab history forward same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes heading focus",
+              "passed": true
+            },
+            {
+              "name": "sandbox withholding survives tabs",
+              "passed": true
+            },
+            {
+              "name": "return home route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return home layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return home no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return home separate document",
+              "passed": true
+            },
+            {
+              "name": "return home native transition finished",
+              "passed": true
+            },
+            {
+              "name": "modified control new tab ready",
+              "passed": true
+            },
+            {
+              "name": "modified control original remains usable",
+              "passed": true
+            },
+            {
+              "name": "modified middle new tab ready",
+              "passed": true
+            },
+            {
+              "name": "modified middle original remains usable",
+              "passed": true
+            },
+            {
+              "name": "overview fragment route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "overview fragment layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "overview fragment no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "overview fragment same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "deep link study route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "deep link study layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "deep link study no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "deep link study separate document",
+              "passed": true
+            },
+            {
+              "name": "deep link study native transition finished",
+              "passed": true
+            },
+            {
+              "name": "return from study route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return from study layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return from study no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return from study separate document",
+              "passed": true
+            },
+            {
+              "name": "return from study native transition finished",
+              "passed": true
+            },
+            {
+              "name": "deep link lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "deep link lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "deep link lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "deep link lab separate document",
+              "passed": true
+            },
+            {
+              "name": "deep link lab native transition finished",
+              "passed": true
+            },
+            {
+              "name": "return from lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return from lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return from lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return from lab separate document",
+              "passed": true
+            },
+            {
+              "name": "return from lab native transition finished",
+              "passed": true
+            },
+            {
+              "name": "deep link history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "deep link history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "deep link history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "deep link history separate document",
+              "passed": true
+            },
+            {
+              "name": "deep link history native transition finished",
+              "passed": true
+            },
+            {
+              "name": "return from history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return from history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return from history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return from history separate document",
+              "passed": true
+            },
+            {
+              "name": "return from history native transition finished",
+              "passed": true
+            },
+            {
+              "name": "no external",
+              "passed": true
+            },
+            {
+              "name": "no write",
+              "passed": true
+            },
+            {
+              "name": "no api",
+              "passed": true
+            },
+            {
+              "name": "no private path",
+              "passed": true
+            },
+            {
+              "name": "no http error",
+              "passed": true
+            },
+            {
+              "name": "no uncaught",
+              "passed": true
+            },
+            {
+              "name": "no console error",
+              "passed": true
+            },
+            {
+              "name": "no request error",
+              "passed": true
+            },
+            {
+              "name": "no websocket",
+              "passed": true
+            },
+            {
+              "name": "no csp gap",
+              "passed": true
+            },
+            {
+              "name": "no referrer gap",
+              "passed": true
+            },
+            {
+              "name": "cross motion observed",
+              "passed": true
+            },
+            {
+              "name": "tab motion observed",
+              "passed": true
+            }
+          ],
+          "observations": [
+            {
+              "step": "landing",
+              "target": "overview",
+              "kind": "initial",
+              "action": "goto",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 2
+            },
+            {
+              "step": "open sandbox",
+              "target": "sandbox",
+              "kind": "cross",
+              "action": "keyboard",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 70,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3586,
+              "header_top": 0
+            },
+            {
+              "step": "browser back to overview",
+              "target": "overview",
+              "kind": "cross-history",
+              "action": "back",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 84,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "browser forward to sandbox",
+              "target": "sandbox",
+              "kind": "cross-history",
+              "action": "forward",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 88,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3586,
+              "header_top": 0
+            },
+            {
+              "step": "switch to lab",
+              "target": "lab",
+              "kind": "tab",
+              "action": "keyboard",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 87,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3698,
+              "header_top": 0
+            },
+            {
+              "step": "switch to history",
+              "target": "history",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 90,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3698,
+              "header_top": 0
+            },
+            {
+              "step": "tab history back",
+              "target": "lab",
+              "kind": "tab-history",
+              "action": "back",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 89,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3698,
+              "header_top": 0
+            },
+            {
+              "step": "tab history forward",
+              "target": "history",
+              "kind": "tab-history",
+              "action": "forward",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 90,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3698,
+              "header_top": 0
+            },
+            {
+              "step": "rapid tab changes",
+              "target": "sandbox",
+              "kind": "burst",
+              "action": "burst",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 1,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 89,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3725,
+              "header_top": 0
+            },
+            {
+              "step": "return home",
+              "target": "overview",
+              "kind": "cross",
+              "action": "keyboard",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 76,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0003,
+              "header_top": 0
+            },
+            {
+              "step": "overview fragment",
+              "target": "overview-study",
+              "kind": "anchor",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0.0003,
+              "header_top": -245
+            },
+            {
+              "step": "deep link study",
+              "target": "study",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 134,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.6882,
+              "header_top": 0
+            },
+            {
+              "step": "return from study",
+              "target": "overview",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 80,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0003,
+              "header_top": 0
+            },
+            {
+              "step": "deep link lab",
+              "target": "lab",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 139,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "return from lab",
+              "target": "overview",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 78,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0003,
+              "header_top": 0
+            },
+            {
+              "step": "deep link history",
+              "target": "history",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 135,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.2824,
+              "header_top": 0
+            },
+            {
+              "step": "return from history",
+              "target": "overview",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 78,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0003,
+              "header_top": 0
+            }
+          ]
+        },
+        {
+          "profile": "390x844-normal",
+          "passed": true,
+          "elapsed_s": 6.899,
+          "checks": [
+            {
+              "name": "landing route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "landing layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "landing no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "open sandbox layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "open sandbox no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox separate document",
+              "passed": true
+            },
+            {
+              "name": "open sandbox native transition finished",
+              "passed": true
+            },
+            {
+              "name": "blocked question hides the count and receipt",
+              "passed": true
+            },
+            {
+              "name": "switch to lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to lab same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to lab heading focus",
+              "passed": true
+            },
+            {
+              "name": "switch to history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to history same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to history heading focus",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes heading focus",
+              "passed": true
+            },
+            {
+              "name": "sandbox withholding survives tabs",
+              "passed": true
+            },
+            {
+              "name": "return home route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return home layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return home no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return home separate document",
+              "passed": true
+            },
+            {
+              "name": "return home native transition finished",
+              "passed": true
+            },
+            {
+              "name": "no external",
+              "passed": true
+            },
+            {
+              "name": "no write",
+              "passed": true
+            },
+            {
+              "name": "no api",
+              "passed": true
+            },
+            {
+              "name": "no private path",
+              "passed": true
+            },
+            {
+              "name": "no http error",
+              "passed": true
+            },
+            {
+              "name": "no uncaught",
+              "passed": true
+            },
+            {
+              "name": "no console error",
+              "passed": true
+            },
+            {
+              "name": "no request error",
+              "passed": true
+            },
+            {
+              "name": "no websocket",
+              "passed": true
+            },
+            {
+              "name": "no csp gap",
+              "passed": true
+            },
+            {
+              "name": "no referrer gap",
+              "passed": true
+            },
+            {
+              "name": "cross motion observed",
+              "passed": true
+            },
+            {
+              "name": "tab motion observed",
+              "passed": true
+            }
+          ],
+          "observations": [
+            {
+              "step": "landing",
+              "target": "overview",
+              "kind": "initial",
+              "action": "goto",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 2
+            },
+            {
+              "step": "open sandbox",
+              "target": "sandbox",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 138,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "switch to lab",
+              "target": "lab",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 87,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0178,
+              "header_top": 0
+            },
+            {
+              "step": "switch to history",
+              "target": "history",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 90,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0178,
+              "header_top": 0
+            },
+            {
+              "step": "rapid tab changes",
+              "target": "sandbox",
+              "kind": "burst",
+              "action": "burst",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 89,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0178,
+              "header_top": 0
+            },
+            {
+              "step": "return home",
+              "target": "overview",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 1,
+              "native_finished": 1,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 78,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            }
+          ]
+        },
+        {
+          "profile": "320x700-reduced",
+          "passed": true,
+          "elapsed_s": 2.971,
+          "checks": [
+            {
+              "name": "landing route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "landing layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "landing no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "landing reduced motion",
+              "passed": true
+            },
+            {
+              "name": "open sandbox route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "open sandbox layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "open sandbox no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox separate document",
+              "passed": true
+            },
+            {
+              "name": "open sandbox reduced motion",
+              "passed": true
+            },
+            {
+              "name": "blocked question hides the count and receipt",
+              "passed": true
+            },
+            {
+              "name": "switch to lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to lab same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to lab heading focus",
+              "passed": true
+            },
+            {
+              "name": "switch to lab reduced motion",
+              "passed": true
+            },
+            {
+              "name": "switch to history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to history same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to history heading focus",
+              "passed": true
+            },
+            {
+              "name": "switch to history reduced motion",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes heading focus",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes reduced motion",
+              "passed": true
+            },
+            {
+              "name": "sandbox withholding survives tabs",
+              "passed": true
+            },
+            {
+              "name": "return home route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return home layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return home no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return home separate document",
+              "passed": true
+            },
+            {
+              "name": "return home reduced motion",
+              "passed": true
+            },
+            {
+              "name": "slow practice script route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "slow practice script layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "slow practice script no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "slow practice script no incorrect tab visible",
+              "passed": true
+            },
+            {
+              "name": "slow practice script script delay applied",
+              "passed": true
+            },
+            {
+              "name": "slow practice script reduced motion",
+              "passed": true
+            },
+            {
+              "name": "no external",
+              "passed": true
+            },
+            {
+              "name": "no write",
+              "passed": true
+            },
+            {
+              "name": "no api",
+              "passed": true
+            },
+            {
+              "name": "no private path",
+              "passed": true
+            },
+            {
+              "name": "no http error",
+              "passed": true
+            },
+            {
+              "name": "no uncaught",
+              "passed": true
+            },
+            {
+              "name": "no console error",
+              "passed": true
+            },
+            {
+              "name": "no request error",
+              "passed": true
+            },
+            {
+              "name": "no websocket",
+              "passed": true
+            },
+            {
+              "name": "no csp gap",
+              "passed": true
+            },
+            {
+              "name": "no referrer gap",
+              "passed": true
+            }
+          ],
+          "observations": [
+            {
+              "step": "landing",
+              "target": "overview",
+              "kind": "initial",
+              "action": "goto",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "open sandbox",
+              "target": "sandbox",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "switch to lab",
+              "target": "lab",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "switch to history",
+              "target": "history",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "rapid tab changes",
+              "target": "sandbox",
+              "kind": "burst",
+              "action": "burst",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "return home",
+              "target": "overview",
+              "kind": "cross",
+              "action": "click",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0,
+              "header_top": 0
+            },
+            {
+              "step": "slow practice script",
+              "target": "sandbox",
+              "kind": "delayed",
+              "action": "delayed",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0.8557,
+              "header_top": 0
+            }
+          ]
+        },
+        {
+          "profile": "1180x800-fallback",
+          "passed": true,
+          "elapsed_s": 6.211,
+          "checks": [
+            {
+              "name": "landing route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "landing layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "landing no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "open sandbox layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "open sandbox no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "open sandbox separate document",
+              "passed": true
+            },
+            {
+              "name": "open sandbox fallback animation",
+              "passed": true
+            },
+            {
+              "name": "blocked question hides the count and receipt",
+              "passed": true
+            },
+            {
+              "name": "switch to lab route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to lab layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to lab no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to lab same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to lab heading focus",
+              "passed": true
+            },
+            {
+              "name": "switch to history route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "switch to history layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "switch to history no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "switch to history same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "switch to history heading focus",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes same document, no reload",
+              "passed": true
+            },
+            {
+              "name": "rapid tab changes heading focus",
+              "passed": true
+            },
+            {
+              "name": "sandbox withholding survives tabs",
+              "passed": true
+            },
+            {
+              "name": "return home route, heading and current tab",
+              "passed": true
+            },
+            {
+              "name": "return home layout and interaction restored",
+              "passed": true
+            },
+            {
+              "name": "return home no CSP violation",
+              "passed": true
+            },
+            {
+              "name": "return home separate document",
+              "passed": true
+            },
+            {
+              "name": "return home fallback animation",
+              "passed": true
+            },
+            {
+              "name": "no external",
+              "passed": true
+            },
+            {
+              "name": "no write",
+              "passed": true
+            },
+            {
+              "name": "no api",
+              "passed": true
+            },
+            {
+              "name": "no private path",
+              "passed": true
+            },
+            {
+              "name": "no http error",
+              "passed": true
+            },
+            {
+              "name": "no uncaught",
+              "passed": true
+            },
+            {
+              "name": "no console error",
+              "passed": true
+            },
+            {
+              "name": "no request error",
+              "passed": true
+            },
+            {
+              "name": "no websocket",
+              "passed": true
+            },
+            {
+              "name": "no csp gap",
+              "passed": true
+            },
+            {
+              "name": "no referrer gap",
+              "passed": true
+            }
+          ],
+          "observations": [
+            {
+              "step": "landing",
+              "target": "overview",
+              "kind": "initial",
+              "action": "goto",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": false,
+              "layout_shift_raw_sum": 0.0002,
+              "header_top": 2
+            },
+            {
+              "step": "open sandbox",
+              "target": "sandbox",
+              "kind": "cross",
+              "action": "keyboard",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": true,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 140,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3349,
+              "header_top": 0
+            },
+            {
+              "step": "switch to lab",
+              "target": "lab",
+              "kind": "tab",
+              "action": "keyboard",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 138,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3508,
+              "header_top": 0
+            },
+            {
+              "step": "switch to history",
+              "target": "history",
+              "kind": "tab",
+              "action": "click",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 129,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3508,
+              "header_top": 0
+            },
+            {
+              "step": "rapid tab changes",
+              "target": "sandbox",
+              "kind": "burst",
+              "action": "burst",
+              "new_document": false,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": false,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 137,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.3584,
+              "header_top": 0
+            },
+            {
+              "step": "return home",
+              "target": "overview",
+              "kind": "cross",
+              "action": "keyboard",
+              "new_document": true,
+              "navigation_type": "navigate",
+              "restore_count": 0,
+              "native_ready": 0,
+              "native_finished": 0,
+              "native_skipped": 0,
+              "fallback_exit": true,
+              "intro_replayed": false,
+              "wrong_initial_tab_frames": 0,
+              "sampled_motion_frames": 0,
+              "motion_observed": true,
+              "layout_shift_raw_sum": 0.0,
+              "header_top": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "widths_checked": [
+    {
+      "width": 320,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 335,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 360,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 375,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 390,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 414,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 480,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 540,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 541,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 650,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 665,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 768,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 880,
+      "fits": true,
+      "header": true,
+      "rail": true,
+      "open_menu": true
+    },
+    {
+      "width": 881,
+      "fits": true,
+      "header": true,
+      "rail": true
+    },
+    {
+      "width": 921,
+      "fits": true,
+      "header": true,
+      "rail": true
+    },
+    {
+      "width": 1024,
+      "fits": true,
+      "header": true,
+      "rail": true
+    },
+    {
+      "width": 1150,
+      "fits": true,
+      "header": true,
+      "rail": true
+    },
+    {
+      "width": 1280,
+      "fits": true,
+      "header": true,
+      "rail": true
+    },
+    {
+      "width": 1440,
+      "fits": true,
+      "header": true,
+      "rail": true
+    },
+    {
+      "width": 1920,
+      "fits": true,
+      "header": true,
+      "rail": true
+    }
+  ],
+  "noscript_media_links": {
+    "pdf": true,
+    "mp4": true
+  },
+  "workbench_layout": {
+    "columns": [
+      "section",
+      "width_px"
+    ],
+    "passed": [
+      [
+        "study",
+        1440
+      ],
+      [
+        "study",
+        320
+      ],
+      [
+        "study",
+        350
+      ],
+      [
+        "study",
+        371
+      ],
+      [
+        "study",
+        390
+      ],
+      [
+        "study",
+        461
+      ],
+      [
+        "study",
+        611
+      ],
+      [
+        "study",
+        621
+      ],
+      [
+        "study",
+        740
+      ],
+      [
+        "study",
+        761
+      ],
+      [
+        "study",
+        821
+      ],
+      [
+        "study",
+        880
+      ],
+      [
+        "study",
+        881
+      ],
+      [
+        "study",
+        900
+      ],
+      [
+        "study",
+        980
+      ],
+      [
+        "study",
+        991
+      ],
+      [
+        "study",
+        1001
+      ],
+      [
+        "study",
+        1150
+      ],
+      [
+        "study",
+        1280
+      ],
+      [
+        "study",
+        1536
+      ],
+      [
+        "study",
+        1920
+      ],
+      [
+        "sandbox",
+        1440
+      ],
+      [
+        "sandbox",
+        320
+      ],
+      [
+        "sandbox",
+        350
+      ],
+      [
+        "sandbox",
+        371
+      ],
+      [
+        "sandbox",
+        390
+      ],
+      [
+        "sandbox",
+        461
+      ],
+      [
+        "sandbox",
+        611
+      ],
+      [
+        "sandbox",
+        621
+      ],
+      [
+        "sandbox",
+        740
+      ],
+      [
+        "sandbox",
+        761
+      ],
+      [
+        "sandbox",
+        821
+      ],
+      [
+        "sandbox",
+        880
+      ],
+      [
+        "sandbox",
+        881
+      ],
+      [
+        "sandbox",
+        900
+      ],
+      [
+        "sandbox",
+        980
+      ],
+      [
+        "sandbox",
+        991
+      ],
+      [
+        "sandbox",
+        1001
+      ],
+      [
+        "sandbox",
+        1150
+      ],
+      [
+        "sandbox",
+        1280
+      ],
+      [
+        "sandbox",
+        1536
+      ],
+      [
+        "sandbox",
+        1920
+      ],
+      [
+        "lab",
+        1440
+      ],
+      [
+        "lab",
+        320
+      ],
+      [
+        "lab",
+        350
+      ],
+      [
+        "lab",
+        371
+      ],
+      [
+        "lab",
+        390
+      ],
+      [
+        "lab",
+        461
+      ],
+      [
+        "lab",
+        611
+      ],
+      [
+        "lab",
+        621
+      ],
+      [
+        "lab",
+        740
+      ],
+      [
+        "lab",
+        761
+      ],
+      [
+        "lab",
+        821
+      ],
+      [
+        "lab",
+        880
+      ],
+      [
+        "lab",
+        881
+      ],
+      [
+        "lab",
+        900
+      ],
+      [
+        "lab",
+        980
+      ],
+      [
+        "lab",
+        991
+      ],
+      [
+        "lab",
+        1001
+      ],
+      [
+        "lab",
+        1150
+      ],
+      [
+        "lab",
+        1280
+      ],
+      [
+        "lab",
+        1536
+      ],
+      [
+        "lab",
+        1920
+      ],
+      [
+        "history",
+        1440
+      ],
+      [
+        "history",
+        320
+      ],
+      [
+        "history",
+        350
+      ],
+      [
+        "history",
+        371
+      ],
+      [
+        "history",
+        390
+      ],
+      [
+        "history",
+        461
+      ],
+      [
+        "history",
+        611
+      ],
+      [
+        "history",
+        621
+      ],
+      [
+        "history",
+        740
+      ],
+      [
+        "history",
+        761
+      ],
+      [
+        "history",
+        821
+      ],
+      [
+        "history",
+        880
+      ],
+      [
+        "history",
+        881
+      ],
+      [
+        "history",
+        900
+      ],
+      [
+        "history",
+        980
+      ],
+      [
+        "history",
+        991
+      ],
+      [
+        "history",
+        1001
+      ],
+      [
+        "history",
+        1150
+      ],
+      [
+        "history",
+        1280
+      ],
+      [
+        "history",
+        1536
+      ],
+      [
+        "history",
+        1920
+      ]
+    ]
+  },
+  "workbench_interactions": {
+    "columns": [
+      "browser",
+      "section",
+      "width_px",
+      "motion"
+    ],
+    "passed": [
+      [
+        "chrome",
+        "lab",
+        1440,
+        "no-preference"
+      ],
+      [
+        "chrome",
+        "history",
+        1440,
+        "no-preference"
+      ],
+      [
+        "chrome",
+        "study",
+        1440,
+        "no-preference"
+      ],
+      [
+        "chrome",
+        "sandbox",
+        1440,
+        "no-preference"
+      ],
+      [
+        "chrome",
+        "lab",
+        390,
+        "no-preference"
+      ],
+      [
+        "chrome",
+        "history",
+        390,
+        "no-preference"
+      ],
+      [
+        "chrome",
+        "study",
+        390,
+        "no-preference"
+      ],
+      [
+        "chrome",
+        "sandbox",
+        390,
+        "no-preference"
+      ],
+      [
+        "chrome",
+        "lab",
+        320,
+        "reduce"
+      ],
+      [
+        "chrome",
+        "history",
+        320,
+        "reduce"
+      ],
+      [
+        "chrome",
+        "study",
+        320,
+        "reduce"
+      ],
+      [
+        "chrome",
+        "sandbox",
+        320,
+        "reduce"
+      ],
+      [
+        "msedge",
+        "lab",
+        1440,
+        "no-preference"
+      ],
+      [
+        "msedge",
+        "history",
+        1440,
+        "no-preference"
+      ],
+      [
+        "msedge",
+        "study",
+        1440,
+        "no-preference"
+      ],
+      [
+        "msedge",
+        "sandbox",
+        1440,
+        "no-preference"
+      ],
+      [
+        "msedge",
+        "lab",
+        390,
+        "no-preference"
+      ],
+      [
+        "msedge",
+        "history",
+        390,
+        "no-preference"
+      ],
+      [
+        "msedge",
+        "study",
+        390,
+        "no-preference"
+      ],
+      [
+        "msedge",
+        "sandbox",
+        390,
+        "no-preference"
+      ],
+      [
+        "msedge",
+        "lab",
+        320,
+        "reduce"
+      ],
+      [
+        "msedge",
+        "history",
+        320,
+        "reduce"
+      ],
+      [
+        "msedge",
+        "study",
+        320,
+        "reduce"
+      ],
+      [
+        "msedge",
+        "sandbox",
+        320,
+        "reduce"
+      ]
+    ]
+  },
+  "workbench_deep_links": [
+    {
+      "view": "study",
+      "width": 1440,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "study"
+      ]
+    },
+    {
+      "view": "sandbox",
+      "width": 1440,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "sandbox"
+      ]
+    },
+    {
+      "view": "lab",
+      "width": 1440,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "lab"
+      ]
+    },
+    {
+      "view": "history",
+      "width": 1440,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "history"
+      ]
+    },
+    {
+      "view": "study",
+      "width": 390,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "study"
+      ]
+    },
+    {
+      "view": "sandbox",
+      "width": 390,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "sandbox"
+      ]
+    },
+    {
+      "view": "lab",
+      "width": 390,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "lab"
+      ]
+    },
+    {
+      "view": "history",
+      "width": 390,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "history"
+      ]
+    },
+    {
+      "view": "study",
+      "width": 320,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "study"
+      ]
+    },
+    {
+      "view": "sandbox",
+      "width": 320,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "sandbox"
+      ]
+    },
+    {
+      "view": "lab",
+      "width": 320,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "lab"
+      ]
+    },
+    {
+      "view": "history",
+      "width": 320,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "history"
+      ]
+    },
+    {
+      "view": "study",
+      "width": 900,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "study"
+      ]
+    },
+    {
+      "view": "sandbox",
+      "width": 900,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "sandbox"
+      ]
+    },
+    {
+      "view": "lab",
+      "width": 900,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "lab"
+      ]
+    },
+    {
+      "view": "history",
+      "width": 900,
+      "channel": "chrome",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "history"
+      ]
+    },
+    {
+      "view": "study",
+      "width": 1440,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "study"
+      ]
+    },
+    {
+      "view": "sandbox",
+      "width": 1440,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "sandbox"
+      ]
+    },
+    {
+      "view": "lab",
+      "width": 1440,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "lab"
+      ]
+    },
+    {
+      "view": "history",
+      "width": 1440,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "history"
+      ]
+    },
+    {
+      "view": "study",
+      "width": 390,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "study"
+      ]
+    },
+    {
+      "view": "sandbox",
+      "width": 390,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "sandbox"
+      ]
+    },
+    {
+      "view": "lab",
+      "width": 390,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "lab"
+      ]
+    },
+    {
+      "view": "history",
+      "width": 390,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "history"
+      ]
+    },
+    {
+      "view": "study",
+      "width": 320,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "study"
+      ]
+    },
+    {
+      "view": "sandbox",
+      "width": 320,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "sandbox"
+      ]
+    },
+    {
+      "view": "lab",
+      "width": 320,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "lab"
+      ]
+    },
+    {
+      "view": "history",
+      "width": 320,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "history"
+      ]
+    },
+    {
+      "view": "study",
+      "width": 900,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "study"
+      ]
+    },
+    {
+      "view": "sandbox",
+      "width": 900,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "sandbox"
+      ]
+    },
+    {
+      "view": "lab",
+      "width": 900,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "lab"
+      ]
+    },
+    {
+      "view": "history",
+      "width": 900,
+      "channel": "msedge",
+      "header_y": 0,
+      "offset": 0,
+      "visible": [
+        "history"
+      ]
+    }
+  ],
+  "earlier_runs": [
+    {
+      "target": "local preview",
+      "started": "2026-12-27T17:26:06.910308+00:00",
+      "passed": true,
+      "browser": "159.0.8154.113",
+      "seconds": 14.06,
+      "runs": [
+        {
+          "width": 1440,
+          "height": 900,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 320,
+          "height": 710,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 900,
+          "height": 740,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "target": "local preview",
+      "started": "2026-12-27T17:35:07.245659+00:00",
+      "passed": true,
+      "browser": "159.0.8154.113",
+      "seconds": 13.12,
+      "runs": [
+        {
+          "width": 1440,
+          "height": 900,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "expanded header within margins",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 320,
+          "height": 710,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "expanded header within margins",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 900,
+          "height": 740,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "target": "production",
+      "started": "2026-12-27T17:27:52.115781+00:00",
+      "passed": true,
+      "browser": "159.0.8154.113",
+      "seconds": 18.47,
+      "runs": [
+        {
+          "width": 1440,
+          "height": 900,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 320,
+          "height": 710,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 900,
+          "height": 740,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "target": "production",
+      "started": "2026-12-27T17:36:23.825939+00:00",
+      "passed": true,
+      "browser": "159.0.8154.113",
+      "seconds": 21.77,
+      "runs": [
+        {
+          "width": 1440,
+          "height": 900,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "expanded header within margins",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 320,
+          "height": 710,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "expanded header within margins",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 900,
+          "height": 740,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "target": "local preview",
+      "started": "2026-12-27T23:16:40.336510+00:00",
+      "passed": true,
+      "browser": "159.0.8154.113",
+      "seconds": 20.22,
+      "runs": [
+        {
+          "width": 1440,
+          "height": 900,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "expanded header within margins",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 320,
+          "height": 710,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "expanded header within margins",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 900,
+          "height": 740,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "target": "local preview",
+      "started": "2026-12-27T23:22:48.584918+00:00",
+      "passed": true,
+      "browser": "159.0.8154.113",
+      "seconds": 32.81,
+      "runs": [
+        {
+          "width": 1440,
+          "height": 900,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "patients detail",
+            "conditions detail",
+            "medications detail",
+            "observations detail",
+            "privacy decision 1",
+            "privacy decision 2",
+            "privacy decision 3",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "practice state survives tabs",
+            "return without replaying introduction",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "reduced_motion": false,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "WebGL and motion control",
+            "video duration",
+            "dialog closed",
+            "expanded header within margins",
+            "study result",
+            "benchmark evidence",
+            "patients detail",
+            "conditions detail",
+            "medications detail",
+            "observations detail",
+            "privacy decision 1",
+            "privacy decision 2",
+            "privacy decision 3",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "practice state survives tabs",
+            "return without replaying introduction",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 320,
+          "height": 710,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "expanded header within margins",
+            "study result",
+            "benchmark evidence",
+            "patients detail",
+            "conditions detail",
+            "medications detail",
+            "observations detail",
+            "privacy decision 1",
+            "privacy decision 2",
+            "privacy decision 3",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "practice state survives tabs",
+            "return without replaying introduction",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        },
+        {
+          "width": 900,
+          "height": 740,
+          "reduced_motion": true,
+          "checks": [
+            "production page",
+            "homepage layout",
+            "header controls within margins",
+            "reduced motion still",
+            "video duration",
+            "dialog closed",
+            "study result",
+            "benchmark evidence",
+            "patients detail",
+            "conditions detail",
+            "medications detail",
+            "observations detail",
+            "privacy decision 1",
+            "privacy decision 2",
+            "privacy decision 3",
+            "sandbox no connections",
+            "practice label",
+            "practice withheld",
+            "practice released",
+            "lab replay",
+            "history replay",
+            "recorded study",
+            "practice state survives tabs",
+            "return without replaying introduction",
+            "no unexpected requests or page errors"
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

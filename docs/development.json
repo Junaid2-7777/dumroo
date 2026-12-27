@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "title": "Second Query development history",
+  "development_date": "2026-12-27",
+  "scope": "Technical decisions, failed experiments and fixes from the first design through the expanded local build. Milestones group related work that sometimes ran in parallel.",
+  "reading_notes": [
+    "All measurements in the milestones describe earlier builds. The release evidence listed at the end supersedes them.",
+    "A probe is a targeted experiment. A test can exercise many examples. Focused suites, repeat runs and integrated suites overlap and their totals cannot be added.",
+    "Paths refer to the public repository. Regression pointers identify coverage in the current source. Some exploratory probes were temporary and have no standalone replay.",
+    "Clinical results concern the supplied synthetic study. Controlled examples use derived versions of the same four file layouts."
+  ],
+  "milestones": [
+    {
+      "id": "design",
+      "title": "Specify the question before counting",
+      "problem": "A refill after the eighteenth birthday could hide an earlier start. Multiple prescriptions and tests could also multiply rows for one person.",
+      "decisions": [
+        "Find the earliest recorded metformin start across all matching products before testing age. Compute completed years on the original calendar.",
+        "Accept the exact diabetes diagnosis on any date. Require at least one HbA1c result strictly above 5.7 percent on a later calendar day. Count each qualifying person once.",
+        "Import four CSVs locally into DuckDB. Keep release history in SQLite so replacing the analytical store does not erase prior decisions.",
+        "Separate the operator's import diagnostics from the researcher's structured, parameterized count requests. Use separate keyed domains for linkage and date offsets. Apply the same nonzero shift of up to 182 days in either direction to each person's dates."
+      ],
+      "evidence": {
+        "planned_acceptance_scenarios": 35,
+        "interpretation": "These scenarios guided implementation and covered import, normalization, semantics and release behavior. They were a design checklist."
+      },
+      "source": ["secondquery/study.py", "secondquery/query.py", "secondquery/ledger.py", "docs/engineering.md"],
+      "regressions": [
+        "tests/test_semantics.py::test_C02_first_ever_before_age_filter_even_if_refill_appears_first",
+        "tests/test_semantics.py::test_C04_threshold_and_existential_lab",
+        "tests/test_semantics.py::test_C06_join_multiplicity",
+        "tests/test_ingest.py::test_N02_all_shifted_days_and_pre_shift_age"
+      ]
+    },
+    {
+      "id": "vocabulary",
+      "title": "Separate drug ingredients from dose notation",
+      "problem": "A slash can separate two ingredients or express a dose per unit volume. A simple split produced eight unresolved components in an early review of 60 candidate labels.",
+      "decisions": [
+        "Review product codes and supplied label variants. Recognize dose denominators, ratios, salt suffixes and supported brand names. Expand a combination into one fact per distinct ingredient.",
+        "Limit recognition of unfamiliar products to explicit patterns. Preserve uncertainty when an unresolved prescription could change the first exposure date.",
+        "Define accepted units and conversions by observation code. Keep categorical values separate from numeric comparisons and record reasons for rejected rows."
+      ],
+      "evidence": {
+        "reviewed_product_codes": 161,
+        "supplied_code_label_pairs_checked": 164,
+        "unrecognized_after_review": 0,
+        "limit": "Coverage applies to the supplied combinations. A new label can remain unresolved."
+      },
+      "source": ["secondquery/catalog.py", "secondquery/normalize.py", "docs/ingest.md"],
+      "regressions": [
+        "tests/test_ingest.py::test_mapping_invariants",
+        "tests/test_ingest.py::test_N04_N05_mapped_ingredients_and_uncertain_start",
+        "tests/test_ingest.py::test_N01_N03_N06_decimal_unit_and_type_policy"
+      ]
+    },
+    {
+      "id": "import",
+      "title": "Fit the observation table in memory and account for every record",
+      "problem": "The first full observation import exhausted the configured DuckDB memory budget. A separate malformed-file experiment exposed two cases where the database reader silently omitted a record, breaking the correspondence between input and audit positions.",
+      "decisions": [
+        "Replace a duplicate staging table with a view and project fewer columns. Keep raw staging in memory.",
+        "Preflight logical CSV records with a separate streaming reader and compare record counts. Stop publication on structural errors or mismatched counts. Keep quoted multiline fields intact.",
+        "Classify exact repeats before cleaning fields. Keep a link to the retained occurrence and preserve multiple rejection reasons for a single record.",
+        "Correct a test helper that wrote a second byte order mark. Add a guard against date overflow before publishing the store."
+      ],
+      "evidence": {
+        "initial_memory_setting_gb": 2,
+        "threads": 4,
+        "seconds_until_memory_failure": 11.751,
+        "early_import_and_diagnostic_scan_seconds": 15.304,
+        "later_import_and_scan_with_preflight_seconds": 25.28,
+        "timing_scope": "Single development imports with different checks. These timings exclude the later three-import benchmark protocol.",
+        "malformed_csv_probes": 7,
+        "blocked_before_preflight": 5,
+        "previously_missed": ["Blank record", "Unterminated quoted record"],
+        "blocked_after_preflight": 7,
+        "ingest_test_progression": [
+          {"passed": 15, "failed": 1, "stage": "Before correcting the byte order mark in the fixture"},
+          {"passed": 16, "failed": 0, "stage": "Corrected fixture"},
+          {"passed": 17, "failed": 0, "stage": "Added overflow coverage"}
+        ]
+      },
+      "source": ["secondquery/ingest.py", "secondquery/audit.py"],
+      "regressions": [
+        "tests/test_ingest.py::test_I03_no_partial_generation",
+        "tests/test_ingest.py::test_I04_I05_multiline_duplicate_and_two_errors",
+        "tests/test_ingest.py::test_N02_overflow_cannot_publish"
+      ]
+    },
+    {
+      "id": "independent-calculation",
+      "title": "Check membership and exposure dates independently",
+      "problem": "Two wrong membership decisions can cancel each other in a headline count. Checking only adults can also conceal an incorrect first drug date.",
+      "decisions": [
+        "Read the CSVs separately in Python. Compare the latest qualifying lab day with the earliest valid start. Compare exact membership and first starts including starts before adulthood, accounting for each date offset.",
+        "Build controlled examples from the supplied layouts and calendar seed. Exercise birthdays, leap days, order changes, duplicates, same-day measurements, strict thresholds and both shift directions.",
+        "Swap qualifying measurements to hold the total constant while changing membership. Require the differential check to catch a mismatch."
+      ],
+      "evidence": {
+        "early_standalone_reference_scan_seconds": 3.3137,
+        "approved_preset_count": 66,
+        "independent_membership_and_first_days_agreed": true,
+        "controlled_histories": 320,
+        "eligibility_patterns": 8,
+        "focused_semantics_tests_passed": 12,
+        "semantics_tests_with_full_source_passed": 13,
+        "limit": "Separate implementations can share an interpretation error. The controlled histories supply expected outcomes independently of the full-source comparison."
+      },
+      "source": ["secondquery/reference.py", "secondquery/fixtures.py", "secondquery/study.py"],
+      "regressions": [
+        "tests/test_semantics.py::test_C07_equal_totals_do_not_prove_equal_membership",
+        "tests/test_semantics.py::test_varied_event_histories_with_known_eligibility",
+        "tests/test_semantics.py::test_official_source_differential",
+        "tests/test_reference.py::test_unexplained_reference_disagreement_is_fatal"
+      ]
+    },
+    {
+      "id": "release-policy",
+      "title": "Evaluate a count against the complete release history",
+      "problem": "A large answer can reveal a small difference or complement when combined with an earlier answer. Comparing with one prior question at a time misses intersections.",
+      "decisions": [
+        "Group people by their previous released membership patterns. Try splitting each group into matches and nonmatches. Withhold if any nonempty resulting group falls below ten.",
+        "Serialize the check and commit before returning an answer. A refusal leaves the released partition unchanged. Apply the same gate to every supported predicate and session.",
+        "Keep history across restarts and folder renames. Allow disjoint replacement populations while rejecting changed overlapping populations that would establish an independent history."
+      ],
+      "evidence": {
+        "initial_privacy_tests_passed": 16,
+        "api_and_workflow_tests_passed": 10,
+        "independent_partition_check": {
+          "histories": 50,
+          "proposals_per_history": 20,
+          "decisions_compared": 1000,
+          "method": "Reconstruct full membership vectors from the previously released sets and compare each proposed decision with the incremental partition."
+        },
+        "end_to_end_floor_studies_passed": 9,
+        "floor_coverage": "Derived inputs through HTTP covered empty results, the minimum boundary, small complements and full coverage."
+      },
+      "source": ["secondquery/ledger.py", "secondquery/api.py", "docs/release-policy.md"],
+      "regressions": [
+        "tests/test_privacy.py::test_partition_matches_membership_vectors",
+        "tests/test_privacy.py::test_p04_refusal_does_not_change_history",
+        "tests/test_api.py::test_p09_all_predicates_same_gate",
+        "tests/test_workflow.py::test_i02_replacement_population"
+      ]
+    },
+    {
+      "id": "clean-install",
+      "title": "Remove accidental dependencies and reject unstable benchmark runs",
+      "problem": "Development packages masked a missing dependency. Clean runs failed during DuckDB scalar function registration. A subsequent import slowed sharply when pandas was absent.",
+      "decisions": [
+        "Reproduce registration on full and derived inputs. Pin NumPy in the runtime environment. Probe callback behavior and include pandas and its dependencies after repeated import attempts appeared in the trace.",
+        "Separate the runtime install from the development tools. Retain failed attempts in the benchmark record. Exclude an otherwise completed run because source files changed during measurement.",
+        "Rebuild three times using a fresh workspace, a different path and disabled shifts. For each timed predicate, warm up five times and measure fifty sequential in-process HTTP calls."
+      ],
+      "evidence": {
+        "callback_probe_calls": 101,
+        "observed_pandas_import_attempts_per_callback": 2,
+        "excluded_run_seconds": 72.199165,
+        "historical_runs": [
+          {"build": "First stable pinned environment", "full_run_seconds": 74.472035, "preset_p50_ms": 27.2982, "preset_p95_ms": 30.2009},
+          {"build": "Expanded local build", "full_run_seconds": 77.937894, "preset_p50_ms": 33.2438, "preset_p95_ms": 37.4627}
+        ],
+        "limit": "The builds changed and timings can vary with background load and filesystem caches. These observations do not isolate the cost of an individual fix."
+      },
+      "source": ["requirements.txt", "requirements-dev.txt", "tools/benchmark.py", "docs/benchmarks.md"],
+      "regressions": ["reports/benchmark.json"]
+    },
+    {
+      "id": "researcher-interface",
+      "title": "Keep the displayed answer tied to the active question",
+      "problem": "An edited question could leave an earlier result or copy action in view. Duplicate HTML identifiers, long units and low placeholder contrast complicated interaction.",
+      "decisions": [
+        "Invalidate the displayed answer and copy action on edits. Omit disabled criteria, reset a threshold when its lab changes and consolidate medication selection into one control.",
+        "Rename colliding SVG identifiers, wrap long units and darken placeholder text. Check partial lab forms, retries and malformed responses.",
+        "Use installed Chrome when the bundled engine was unavailable. Replace a script-based test wait blocked by the content security policy with a selector wait."
+      ],
+      "evidence": {
+        "initial_browser_checks_passed": 28,
+        "sampled_placeholder_contrast_before": 4.35,
+        "sampled_placeholder_contrast_after": 4.81,
+        "limit": "Contrast ratios describe one sampled color pair. The browser checks used desktop and emulated mobile layouts."
+      },
+      "source": ["secondquery/static/index.html", "secondquery/static/app.js", "secondquery/static/styles.css"],
+      "regressions": ["tools/browser_test.py"]
+    },
+    {
+      "id": "interval-rehearsal",
+      "title": "Add a first eligible day to an existing upper bound",
+      "problem": "The original time window could limit how late a measurement occurred but could not exclude early follow-up.",
+      "decisions": [
+        "Carry the lower bound through input validation, the query predicate, the displayed definition and the browser. Reject reversed or invalid bounds.",
+        "Exercise days 29, 30, 90 and 91 for an inclusive day 30 through day 90 interval. Verify both endpoints qualify and both adjacent days fail.",
+        "Send the narrowed follow-up through the existing history check. Confirm that the controlled example withholds the answer."
+      ],
+      "evidence": {
+        "focused_tests_passed": 18,
+        "focused_test_seconds": 1.9053,
+        "approximate_edit_and_focused_run_seconds": 44.09,
+        "separate_browser_checks_passed": 21,
+        "first_integrated_suite": {"passed": 71, "failed": 0, "skipped": 0, "test_seconds": 37.7004},
+        "limit": "The edit timing describes one prepared exercise. Browser verification ran separately. The 28 earlier browser checks and 21 interval checks came from different runs."
+      },
+      "source": ["secondquery/query.py", "secondquery/static/app.js"],
+      "regressions": ["tests/test_interval.py::test_interval_boundary_and_release_history", "reports/rehearsal.json", "reports/interval-ui.json"]
+    },
+    {
+      "id": "clinical-boundaries",
+      "title": "Align calendar, text and quantity parsing at the edges",
+      "problem": "The database and Python disagreed on some padded dates, invalid clocks and offsets. Some liquid strengths obscured a recognized ingredient. A broad text marker rule could accept an inappropriate unit.",
+      "decisions": [
+        "Use explicit edge whitespace handling after duplicate classification. Preserve internal spaces. Validate time and offset syntax before taking the day as written. Reject clock rollover and offsets beyond 14 hours.",
+        "Restrict categorical markers by code and exercise blank and nonblank units. Extend strength parsing to liquid quantities and unit denominators.",
+        "Remove a duplicate no-partner case from the product experiment, replace it with another named partner and rerun the distinct cases against both implementations."
+      ],
+      "evidence": {
+        "whitespace_examples": {"total": 29, "matched_before": 17, "matched_after": 29},
+        "initial_calendar_cases": {"total": 21, "disagreements_before": 4, "disagreements_after": 0},
+        "expanded_calendar_comparisons": {"total": 1620, "disagreements": 0},
+        "categorical_code_unit_pairs": {"total": 38, "disagreements_after": 0},
+        "quantity_examples": {"total": 9, "missed_before": 3, "missed_after": 0},
+        "distinct_metformin_recognition_comparisons": {"total": 2500, "disagreements": 0},
+        "limit": "Agreement is specific to the exercised patterns. The product total counts each input once across the two implementations."
+      },
+      "source": ["secondquery/normalize.py", "secondquery/ingest.py", "secondquery/reference.py"],
+      "regressions": [
+        "tests/test_reference.py::test_clock_rollover_stays_invalid_on_python_314",
+        "tests/test_reference.py::test_quoted_padding_cleaned_after_duplicate_classification",
+        "tests/test_reference.py::test_liquid_strengths_retain_ingredients_and_first_day",
+        "tests/test_reference.py::test_offset_precision_and_zero_padding_boundaries",
+        "tests/test_ingest.py::test_N01_reviewed_text_markers_are_not_numeric_units"
+      ]
+    },
+    {
+      "id": "history-integrity",
+      "title": "Detect missing or inconsistent release state",
+      "problem": "The expanded test suite exposed gaps when a partition and its index entries disappeared together, an older authentic partition was restored, or a running process encountered a changed workspace.",
+      "decisions": [
+        "Bind the ordered registry and partition signatures together. Revalidate the workspace version, index and partition state before relying on prior releases.",
+        "Upgrade existing history transactionally and reject damaged state. Exercise failed commits, retries, competing writers and concurrent enrollment from separate processes."
+      ],
+      "evidence": {
+        "expanded_suite_before_fix": {"passed": 21, "failed": 11},
+        "expanded_suite_after_fix": {"passed": 32, "failed": 0},
+        "after_cross_process_and_retry_coverage": {"passed": 35, "failed": 0},
+        "concurrency_repeat": {"cases": 4, "python_hash_seeds": 5, "failures": 0},
+        "combined_privacy_api_workflow_tests_passed": 45,
+        "limit": "After restart, restoring the entire earlier authentic workspace can defeat local rollback detection. An external trust anchor would be required. The policy offers no differential privacy guarantee and cannot control outside knowledge."
+      },
+      "source": ["secondquery/ledger.py", "docs/release-policy.md"],
+      "regressions": [
+        "tests/test_privacy.py::test_p07_legacy_upgrade_keeps_decisions_and_is_transactional",
+        "tests/test_privacy.py::test_p07_failed_seal_rolls_back_prior_writes_and_allows_retry",
+        "tests/test_privacy.py::test_p06_concurrent_processes_share_the_committed_history",
+        "tests/test_privacy.py::test_p07_complete_rollback_requires_an_external_trust_anchor"
+      ]
+    },
+    {
+      "id": "third-question",
+      "title": "Turn the pairwise counterexample into an executable demonstration",
+      "problem": "A diagram alone could not establish that the implemented ledger made the predicted decisions across separate and combined histories.",
+      "decisions": [
+        "Construct an 80-person example with two intersecting criteria. Evaluate the third question after each earlier question separately and then after both.",
+        "Use isolated histories for the comparisons. Keep demonstration state separate from the active study and omit the withheld total from the response and diagram."
+      ],
+      "evidence": {
+        "earlier_released_counts": [40, 40],
+        "third_question_after_first_only": "released",
+        "third_question_after_second_only": "released",
+        "third_question_after_both": "withheld",
+        "focused_tests_passed": 2
+      },
+      "source": ["secondquery/history_test.py", "secondquery/fixtures.py"],
+      "regressions": [
+        "tests/test_history_demo.py::test_compare_to_real_separate_histories",
+        "tests/test_history_demo.py::test_demo_does_not_touch_real_ledger",
+        "reports/history-test.json"
+      ]
+    },
+    {
+      "id": "operator-workflow",
+      "title": "Keep operator diagnostics consistent with the prepared study",
+      "problem": "A failed import, occupied port or second launcher could leave a misleading report or disturb the running study.",
+      "decisions": [
+        "Acquire a workspace lease and check the listening port before expensive work. Stage publication, invalidate stale reports on failure and clean up temporary output.",
+        "Roll back a failed study registration. Protect the active operator's receipt when another process finds the workspace busy.",
+        "Keep diagnostics local and provide four expandable audit sections. Check narrow and wide layouts without fetching external resources."
+      ],
+      "evidence": {
+        "operator_and_workflow_tests_passed": 11,
+        "audit_viewport_widths_px": [320, 390, 1440],
+        "sections_opened_per_viewport": 4,
+        "external_requests_observed": 0
+      },
+      "source": ["secondquery/__main__.py", "secondquery/runtime.py", "secondquery/study.py", "secondquery/audit.py"],
+      "regressions": [
+        "tests/test_operator.py::test_workspace_busy_does_not_destroy_an_active_receipt",
+        "tests/test_operator.py::test_failed_publication_does_not_reserve_a_study",
+        "tests/test_operator.py::test_no_temp_report_left_on_io_error",
+        "reports/audit-ui.json"
+      ]
+    },
+    {
+      "id": "expanded-build",
+      "title": "Recheck the catalog, narrow layouts and integrated application",
+      "problem": "A larger laboratory catalog made similar names difficult to distinguish. Long labels and the history diagram also had to fit on narrow screens.",
+      "decisions": [
+        "Make the catalog searchable and preserve enough of the selected label and unit to distinguish similar tests. Wrap diagram headers at narrow widths.",
+        "Repeat targeted browser checks during refinement, then run the complete Python suite and independent browser passes on the expanded build."
+      ],
+      "evidence": {
+        "overlapping_development_check_counts": [50, 72, 56],
+        "expanded_build_python": {"passed": 102, "failed": 0, "skipped": 0},
+        "expanded_build_browser_checks_passed": {"chrome": 46, "edge": 46},
+        "limit": "The three development runs repeated checks. The integrated counts are historical and later suites expanded coverage."
+      },
+      "source": ["secondquery/catalog.py", "secondquery/static/app.js", "secondquery/static/styles.css"],
+      "regressions": ["tests/test_operator.py::test_all_numeric_loinc_labels_and_receipts_are_distinguishable", "tools/browser_test.py"]
+    },
+    {
+      "id": "demonstration-media",
+      "title": "Verify the recorded walkthrough after editing",
+      "problem": "An early audio edit introduced a click. A frame selection step also picked up small inspection images intended for visual review.",
+      "decisions": [
+        "Adjust the audio edit and review the narration in overlapping listening windows. Use hard cuts where text changes.",
+        "Restrict the composition to the intended live captures, encode again, decode the full video and compare the final sound with the reviewed audio."
+      ],
+      "evidence": {
+        "narration_segments": 14,
+        "approximate_duration_seconds": 81,
+        "listening_passes": 2,
+        "overlapping_windows_per_pass": 9
+      },
+      "source": ["docs/transcript.md"],
+      "regressions": ["reports/film.json"]
+    }
+  ],
+  "superseding_evidence": {
+    "interpretation": "Use these release records for current results. Historical milestones above preserve the scope of the earlier runs.",
+    "results": "docs/results.md",
+    "benchmark": "reports/benchmark.json",
+    "python": "reports/tests.json",
+    "chrome": "reports/browser.json",
+    "edge": "reports/browser-edge.json"
+  }
+}

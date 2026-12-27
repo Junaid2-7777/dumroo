@@ -159,6 +159,8 @@ Open [127.0.0.1:3000](http://127.0.0.1:3000). With the development dependencies 
 
 ## Project notes
 
+[Project data and evidence (JSON)](https://second-query-dumroo.vercel.app/info.json) includes benchmark samples, individual test results, the acceptance matrix, engineering changes and reproducible checks. The [builder](tools/project_info.py) assembles it from reviewed public files.
+
 [Architecture and AI use](docs/engineering.md) · [Ingestion policy](docs/ingest.md) · [Release policy and API](docs/release-policy.md) · [Video download](deliverables/Second-Query.mp4) · [Transcript](docs/transcript.md)
 
 Built for **Dumroo Hackathon 2026 · Problem 3 · Mini Clinical Data Platform**. Dumroo supplied a synthetic subset of the [MITRE Coherent Data Set](https://registry.opendata.aws/synthea-coherent-data/) by Walonoski et al., licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We normalized events, replaced identifiers, shifted dates and derived controlled test cases. The public project contains aggregate results and no source records.

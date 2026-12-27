@@ -1,0 +1,875 @@
+{
+  "schema_version": 1,
+  "title": "Second Query engineering review",
+  "scope": "A technical record of 43 corrections and verification gaps across the local application, evidence, distribution and browser preview. Each entry describes the original failure mode, the change and the check used to evaluate it. File references are relative to the repository root. Historical extraction and layout checks are summarized separately from repeatable public tests.",
+  "methods": [
+    "Construct inputs that produce the same headline count under both correct and faulty behavior. Compare membership, first dates, source positions and dispositions to expose hidden differences.",
+    "Mutate one condition at a time in test copies, including forbidden fields, report references, non-cohort dates and disclosure histories. Require the relevant check to fail.",
+    "Follow each question from the visible controls through request validation, exact comparison, history and receipt. Use controlled replies only for interface states that the healthy service should never emit.",
+    "Separate local HTTP timing, offline extraction, browser layout, generated practice cases and static evidence replay. Counts from these exercises have different denominators."
+  ],
+  "findings": [
+    {
+      "id": "C01",
+      "severity": "critical",
+      "status": "fixed",
+      "area": "Literal input paths",
+      "issue": "A folder name containing square brackets could redirect a database scan to a sibling. Matching row totals and a matching preset could conceal the substitution.",
+      "change": "Escape pattern characters in scan paths and disable directory-based partition inference.",
+      "verification": "Construct two folders with identical row counts and the same preset result. A second diagnosis distinguishes which source was read.",
+      "references": [
+        "secondquery/ingest.py",
+        "tests/test_judge_ingest.py"
+      ],
+      "tests": [
+        "test_literal_path_even_when_sibling_has_same_size_and_same_study"
+      ]
+    },
+    {
+      "id": "C02",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Medication recognition",
+      "issue": "Word matching could accept a drug described as absent or accept a mixture with an unknown component. Both implementations could agree on the same mistake.",
+      "change": "Apply bounded ingredient rules independently in the importer and reference reader. Reject ambiguous product wording, preserve strength denominators and withhold affected questions when the first exposure is uncertain.",
+      "verification": "Test negative wording and incomplete combinations alongside valid combinations and dose strings. The vocabulary remains limited to supported products.",
+      "references": [
+        "secondquery/ingest.py",
+        "tests/test_judge_ingest.py",
+        "secondquery/normalize.py",
+        "secondquery/reference.py"
+      ],
+      "tests": [
+        "test_ambiguous_labels_cannot_certify_an_exposure",
+        "test_recognized_combo_and_strength_still_work"
+      ]
+    },
+    {
+      "id": "C03",
+      "severity": "high",
+      "status": "fixed",
+      "area": "CSV structure",
+      "issue": "Two readers could silently accept a NUL in a header or a quote inside an unquoted field.",
+      "change": "Check the input stream for structural errors before publishing a store. Preserve quoted line breaks and doubled quotes.",
+      "verification": "Corrupt each structural boundary independently and require the import to fail without publishing partial results.",
+      "references": [
+        "secondquery/ingest.py",
+        "tests/test_judge_ingest.py"
+      ],
+      "tests": [
+        "test_corrupt_header_or_bare_quote_cannot_publish"
+      ]
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Transformation accounting",
+      "issue": "String length misclassified invalid timestamps as conversions. Counts also conflated fields, source rows and expanded ingredients.",
+      "change": "Count valid timestamp conversions and trimming across the relevant fields. Separate unit changes and key replacements from row dispositions. Count a shifted source row once even when it supplies several ingredients.",
+      "verification": "Compare both shift modes on rows with overlapping changes. Only the mutually exclusive disposition counts should sum to the input total.",
+      "references": [
+        "secondquery/ingest.py",
+        "tests/test_judge_ingest.py",
+        "docs/ingest.md"
+      ],
+      "tests": [
+        "test_transformation_denominators_and_chronology_warnings"
+      ]
+    },
+    {
+      "id": "C05",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Chronology and range warnings",
+      "issue": "A parseable date or number could still describe an implausible clinical sequence or HbA1c percentage.",
+      "change": "Report diagnoses and measurements before birth, drug starts and measurements after death, and HbA1c outside 0–100 percent. Keep these warnings separate from exclusion criteria.",
+      "verification": "Check warning counts on controlled rows. The measured input produced 141 starts and 2,081 measurements after death. These warnings did not add a study filter.",
+      "references": [
+        "secondquery/ingest.py",
+        "tests/test_judge_ingest.py",
+        "docs/results.md"
+      ],
+      "tests": [
+        "test_transformation_denominators_and_chronology_warnings"
+      ]
+    },
+    {
+      "id": "C06",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Diagnosis syntax",
+      "issue": "Import accepted codes that could never be selected through the query model.",
+      "change": "Require 6–18 digits with a nonzero first digit for diagnoses. Keep product identifiers under their own syntax rules.",
+      "verification": "Exercise both boundaries and leading zeros. Syntax alone cannot establish a valid clinical concept.",
+      "references": [
+        "secondquery/ingest.py",
+        "tests/test_judge_ingest.py",
+        "secondquery/query.py"
+      ],
+      "tests": [
+        "test_condition_code_syntax_matches_public_model"
+      ]
+    },
+    {
+      "id": "C07",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Mixed line endings",
+      "issue": "A structurally sound CSV combining LF and CRLF could pass the first reader and fail the database load.",
+      "change": "Handle the mixed-ending case after structural validation, retain parser errors and compare source counts between readers.",
+      "verification": "Use mixed separators, multiline quoted values and duplicates in one file. Check parsed facts and links to earlier rows.",
+      "references": [
+        "secondquery/ingest.py",
+        "tests/test_judge_ingest.py"
+      ],
+      "tests": [
+        "test_mixed_line_endings_multiline_quotes_and_audit"
+      ]
+    },
+    {
+      "id": "C08",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Uncertain first exposure",
+      "issue": "An unidentified earlier prescription could cause a later refill to be treated as a first exposure.",
+      "change": "Check unknown products for the same person before a mapped exposure or where timing is unknown. Count each blocking row once and restrict the affected ingredient.",
+      "verification": "Verify the affected question is withheld while unrelated questions stay available. An unknown product with no identified exposure still requires mapping review.",
+      "references": [
+        "secondquery/ingest.py",
+        "tests/test_judge_ingest.py",
+        "docs/ingest.md",
+        "secondquery/query.py"
+      ],
+      "tests": [
+        "test_unidentified_product_can_block_a_later_refill_only_where_relevant"
+      ]
+    },
+    {
+      "id": "P01",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Static resources",
+      "issue": "An unrestricted directory mount could serve an unrelated file placed beside the interface.",
+      "change": "Serve nine explicit assets and constrain resolved paths to the static directory.",
+      "verification": "Place an extra file in a test directory and require both GET and HEAD to deny it. Check the intended assets separately.",
+      "references": [
+        "tests/test_judge_privacy.py",
+        "docs/release-policy.md",
+        "secondquery/api.py"
+      ],
+      "tests": [
+        "test_static_resources_are_explicit_even_when_other_files_exist"
+      ]
+    },
+    {
+      "id": "P02",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Custom diagnosis receipts",
+      "issue": "An arbitrary digit string entered as a diagnosis could be copied verbatim into a result.",
+      "change": "Use a generic label for unreviewed codes and derive a short workspace-specific receipt from the definition using a keyed digest. Keep named conditions legible.",
+      "verification": "Compare two custom questions and inspect their replies for reflected input. Short labels can collide and confer no access rights.",
+      "references": [
+        "tests/test_judge_privacy.py",
+        "docs/release-policy.md",
+        "secondquery/query.py",
+        "secondquery/ledger.py",
+        "secondquery/study.py"
+      ],
+      "tests": [
+        "test_custom_diagnoses_do_not_echo_input_and_have_distinct_receipts"
+      ]
+    },
+    {
+      "id": "P03",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Decimal comparisons",
+      "issue": "A valid ten-place JSON number could become exponential notation in the parser and fail validation.",
+      "change": "Bound magnitude and scale before fixed-point formatting. Remove redundant zeros without rounding and align with 14 integer and 10 fractional digits in storage.",
+      "verification": "Exercise the HTTP and database boundary with 0.0000000001, precision limits and equivalent representations.",
+      "references": [
+        "tests/test_judge_privacy.py",
+        "docs/release-policy.md",
+        "secondquery/api.py",
+        "secondquery/query.py"
+      ],
+      "tests": [
+        "test_decimal_precision_from_http_to_database"
+      ]
+    },
+    {
+      "id": "P04",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Request ambiguity",
+      "issue": "Conflicting headers or extra URL parameters could make the accepted question ambiguous.",
+      "change": "Reject duplicate security-sensitive metadata, unsupported encodings and URL parameters before evaluating the UTF-8 JSON body.",
+      "verification": "Send malformed requests and confirm rejection occurs before reading the study or advancing disclosure history.",
+      "references": [
+        "tests/test_judge_privacy.py",
+        "docs/release-policy.md",
+        "secondquery/api.py"
+      ],
+      "tests": [
+        "test_ambiguous_metadata_is_rejected_before_reading_the_study"
+      ]
+    },
+    {
+      "id": "P05",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Live history rollback",
+      "issue": "An older authentic ledger could erase a restriction during an open session. Comparing the number of groups would miss a different split of the same size.",
+      "change": "Retain the last committed partition in memory and verify each observed partition only subdivides its groups. Accept refinements from other writers under the transaction lock.",
+      "verification": "Restore older and incompatible histories, interleave writers and check a denied read. Detecting wholesale restoration across restarts still requires an independent record.",
+      "references": [
+        "tests/test_judge_privacy.py",
+        "docs/release-policy.md",
+        "secondquery/ledger.py",
+        "tests/test_privacy.py"
+      ],
+      "tests": [
+        "test_live_handle_refuses_older_or_differently_split_copy",
+        "test_witness_accepts_other_writers_and_remembers_denied_reads"
+      ]
+    },
+    {
+      "id": "P06",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Population boundaries",
+      "issue": "Checking only the main cohort left the minimum population and small complements untested on a fresh study.",
+      "change": "Add independent HTTP cases for populations of 9, 10 and 11 across the available predicate types.",
+      "verification": "Check the exact floor, empty matches and small complementary groups. Compare withheld response bytes to ensure the cause is indistinguishable in the payload.",
+      "references": [
+        "tests/test_judge_privacy.py",
+        "docs/release-policy.md",
+        "secondquery/api.py",
+        "secondquery/ledger.py"
+      ],
+      "tests": [
+        "test_fresh_population_floor_is_enforced_for_every_predicate"
+      ]
+    },
+    {
+      "id": "P07",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Home page entry",
+      "issue": "Following a link from the guide could fail the cross-site request guard.",
+      "change": "Permit user-activated top-level navigation to the bare home page. Keep embedded documents, assets, query strings and API requests under the stricter guard.",
+      "verification": "Exercise the permitted document request and rejected variants individually.",
+      "references": [
+        "tests/test_judge_privacy.py",
+        "docs/release-policy.md",
+        "secondquery/api.py",
+        "README.md"
+      ],
+      "tests": [
+        "test_external_link_only_opens_the_home_page_after_user_navigation"
+      ]
+    },
+    {
+      "id": "J01",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Identifier guard in the demonstration",
+      "issue": "An identifier-only request might fail merely because it lacked a valid selection.",
+      "change": "Add the forbidden field to a valid question and require exactly one unknown-field validation error.",
+      "verification": "Replace the guard in a controlled test and confirm the demonstration can no longer pass.",
+      "references": [
+        "secondquery/study.py",
+        "tests/test_judge_operator.py"
+      ],
+      "tests": [
+        "test_demo_needs_the_identifier_guard"
+      ]
+    },
+    {
+      "id": "J02",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Fault attribution",
+      "issue": "Correct totals could mask a different rejection on the wrong row.",
+      "change": "Inject faults into previously nonqualifying examples, match each source ordinal to its expected disposition and compare membership and first dates before and after.",
+      "verification": "Swap dispositions while preserving totals and require the demonstration to fail.",
+      "references": [
+        "secondquery/study.py",
+        "secondquery/fixtures.py",
+        "tests/test_judge_operator.py",
+        "reports/demo.json"
+      ],
+      "tests": [
+        "test_demo_needs_the_correct_disposition_on_each_row"
+      ]
+    },
+    {
+      "id": "J03",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Workspace ownership",
+      "issue": "Stale results could survive loss of both identity and history. An initial repair risked deleting an unrelated report.",
+      "change": "Acquire an exclusive workspace lease. Require an ownership marker or corroborating legacy store and report before invalidating old results. Refuse overlap with source or interface files.",
+      "verification": "Simulate lost state, unrelated legacy files and directory overlap. Check both invalidation and preservation.",
+      "references": [
+        "secondquery/__main__.py",
+        "secondquery/runtime.py",
+        "tests/test_judge_operator.py"
+      ],
+      "tests": [
+        "test_launcher_invalidates_stale_audit_even_if_both_state_files_lost",
+        "test_legacy_ownership_requires_corresponding_report",
+        "test_launcher_preserves_source_and_web_assets"
+      ]
+    },
+    {
+      "id": "J04",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Command-line diagnostics",
+      "issue": "Unknown options and invalid port values could echo untrusted arguments.",
+      "change": "Disable abbreviated options and emit bounded, structured errors with usage guidance.",
+      "verification": "Check invalid inputs for rejection and absence of the supplied values.",
+      "references": [
+        "secondquery/__main__.py",
+        "tests/test_judge_operator.py"
+      ],
+      "tests": [
+        "test_launcher_rejects_untrusted_options"
+      ]
+    },
+    {
+      "id": "J05",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Port contention",
+      "issue": "Binding a socket alone could leave a race until the expensive import finished.",
+      "change": "Listen on loopback before importing and provide a clear recovery instruction if the address is unavailable.",
+      "verification": "Assert that the socket is already listening at the first import.",
+      "references": [
+        "secondquery/__main__.py",
+        "tests/test_judge_operator.py"
+      ],
+      "tests": [
+        "test_loopback_is_listening_before_the_first_import"
+      ]
+    },
+    {
+      "id": "J06",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Audit reconciliation",
+      "issue": "Matching totals could conceal missing references or corrupt ingredient facts. An early check compared equivalent calculations.",
+      "change": "Validate types and rule ranges, require a contiguous disposition for every input ordinal, check rejection reasons and backward duplicate links, and count distinct ingredient facts independently.",
+      "verification": "Alter reports while keeping totals balanced, then corrupt fact counts and ingredient mappings. Both classes of mutation must fail.",
+      "references": [
+        "secondquery/audit.py",
+        "tools/benchmark.py",
+        "tests/test_judge_operator.py"
+      ],
+      "tests": [
+        "test_reject_balanced_but_inconsistent_operator_report",
+        "test_benchmark_detects_fact_count_and_ingredient_corruption"
+      ]
+    },
+    {
+      "id": "J07",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Shifted dates outside the cohort",
+      "issue": "Verifying only selected participants left the remainder of the event store unchecked.",
+      "change": "Join shifted and original facts by person, source position and ingredient where applicable. Derive each nonzero shift from birth dates, enforce the 182-day bound and compare nulls, ages and unchanged fields.",
+      "verification": "A changed measurement date outside the cohort fails the comparison. The complete measured run covered 1,927,193 facts.",
+      "references": [
+        "tools/benchmark.py",
+        "tests/test_judge_operator.py",
+        "reports/benchmark.json"
+      ],
+      "tests": [
+        "test_full_store_check_catches_date_drift_outside_cohort"
+      ]
+    },
+    {
+      "id": "J08",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Correctness during timing",
+      "issue": "Latency could appear healthy while a diagnosis-only question returned the wrong answer.",
+      "change": "Compute diagnosis membership independently and check the expected release decision, count and definition or uniform refusal for each timed replay.",
+      "verification": "Both measured templates released on the benchmark input. Checks run on uncached evaluations through the in-process HTTP interface.",
+      "references": [
+        "tools/benchmark.py",
+        "reports/benchmark.json",
+        "docs/benchmarks.md"
+      ]
+    },
+    {
+      "id": "J09",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Portable distribution",
+      "issue": "Stale evidence, premature replacement of a working archive and cross-volume hard links could make a packaged run unreliable.",
+      "change": "Check a fixed file list, measured inputs and media revisions. Stage and validate before replacement, with a file-copy fallback when linking is unavailable.",
+      "verification": "A separate historical extraction under a path containing spaces ran in 24.12 seconds with runtime dependencies and a Python socket guard. It returned 66 and passed demonstration and report checks. This check omitted dependency installation and did not monitor all system traffic.",
+      "references": [
+        "requirements.txt",
+        "tools/verify_evidence.py",
+        "tools/benchmark.py",
+        "README.md"
+      ]
+    },
+    {
+      "id": "J10",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Evidence freshness",
+      "issue": "A measured file could change mid-run, and a skipped test could be mistaken for a pass.",
+      "change": "Compare measured input fingerprints at both ends of the run, reject drift and report skips separately. Cross-check generated evidence against its source revision.",
+      "verification": "Verify dependencies in a fresh Python 3.14.7 environment. The completed suite records 147 passes with no skips. Dependency warnings remain separate from failures.",
+      "references": [
+        "tools/benchmark.py",
+        "tests/conftest.py",
+        "tools/verify_evidence.py",
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "J11",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Reproducible setup and edits",
+      "issue": "Setup variants, operator counters and the procedure for testing a changed question were scattered.",
+      "change": "Consolidate launch commands, alternate input locations, validation steps and an interval-edit exercise.",
+      "verification": "Check the inclusive window using measurements on days 29, 30, 90 and 91 and rehearse the change through the interface.",
+      "references": [
+        "README.md",
+        "docs/judge.md",
+        "tests/test_interval.py",
+        "reports/rehearsal.json"
+      ]
+    },
+    {
+      "id": "J12",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Demonstration and proposal",
+      "issue": "The main result arrived about 36 seconds into the film and the fault evidence was difficult to read.",
+      "change": "Lead with the result, enlarge the four fault examples and align narration with the transcript. Include exclusions, trade-offs and the reason for omitting an AI component in the one-page proposal.",
+      "verification": "Decode the full 81-second film, compare its audio with the narration and inspect the rendered A4 document and links.",
+      "references": [
+        "docs/transcript.md",
+        "deliverables/Second-Query.mp4",
+        "deliverables/Second-Query.pdf",
+        "reports/film.json",
+        "reports/proposal.json"
+      ]
+    },
+    {
+      "id": "J13",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Cumulative disclosure and utility",
+      "issue": "A pairwise comparison could permit a query that splits an earlier intersection into an unsafe group.",
+      "change": "Evaluate every group in the cumulative partition, including complements. Demonstrate two earlier counts of 40 and a third query that passes both pairwise checks but fails the joint check.",
+      "verification": "A separate 80-person utility exercise released four of five questions in one order and three in another. A simple floor released five. Refusal itself still conveys information.",
+      "references": [
+        "secondquery/history_test.py",
+        "tests/test_history_demo.py",
+        "reports/history-test.json",
+        "docs/benchmarks.md",
+        "docs/release-policy.md"
+      ]
+    },
+    {
+      "id": "J14",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Isolated replay",
+      "issue": "A browser test launched from an extracted copy could still be testing an existing service.",
+      "change": "Start a new server from the extraction on its own loopback port and check the browser against that process. Check the production build against the expected assets.",
+      "verification": "The historical isolated run recorded 147 Python tests, 80 Edge checks and 621 practice comparisons. These figures describe that replay and are not additional cases in the current suite.",
+      "references": [
+        "tools/browser_test.py",
+        "tools/build_preview.py",
+        "tools/verify_practice.py",
+        "README.md"
+      ]
+    },
+    {
+      "id": "U01",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Response validation",
+      "issue": "Malformed releases, a lowered minimum and an empty list of faults could appear verified.",
+      "change": "Require the expected response shape, a minimum of ten and four distinct successful fault checks. Clear incomplete results on retry.",
+      "verification": "Supply incomplete and inconsistent replies in isolated browser tests and ensure that none receive a success state.",
+      "references": [
+        "secondquery/static/app.js",
+        "tools/browser_test.py",
+        "reports/browser.json",
+        "reports/browser-edge.json"
+      ]
+    },
+    {
+      "id": "U02",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Scope of independent verification",
+      "issue": "Edited questions could inherit the preset’s independent verification label.",
+      "change": "Reserve that label for the original preset and identify edited results and the active date mode.",
+      "verification": "Compare preset and edited receipts and exercise original and shifted date modes.",
+      "references": [
+        "secondquery/static/app.js",
+        "tools/browser_test.py",
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "secondquery/static/index.html"
+      ]
+    },
+    {
+      "id": "U03",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Optional criteria",
+      "issue": "An ambiguous unrestricted option could leave an inactive dependent control in the question.",
+      "change": "Label disabled criteria as No filter and exclude their dependent values from both the summary and request.",
+      "verification": "Inspect the diagnosis-only request after clearing the other criteria.",
+      "references": [
+        "secondquery/static/app.js",
+        "tools/browser_test.py",
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "secondquery/static/index.html"
+      ]
+    },
+    {
+      "id": "U04",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Inclusive first day",
+      "issue": "Preset start days prevented direct testing of an arbitrary interval.",
+      "change": "Accept a custom starting day within 1–36,500, validate both ends and preserve the presets.",
+      "verification": "Exercise days 7–14, zero, reversed intervals and restoration of preset values. A valid interval may still be withheld.",
+      "references": [
+        "secondquery/static/app.js",
+        "tools/browser_test.py",
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "secondquery/static/index.html",
+        "reports/interval-ui.json"
+      ]
+    },
+    {
+      "id": "U05",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Keyboard focus",
+      "issue": "Asynchronous results could steal focus after the reader moved elsewhere or leave a keyboard user behind.",
+      "change": "Move focus to a receipt only while the original control still has focus. For multiple results, target the first one.",
+      "verification": "Activate the lab by keyboard and move focus while a response is pending.",
+      "references": [
+        "secondquery/static/app.js",
+        "tools/browser_test.py",
+        "reports/browser.json",
+        "reports/browser-edge.json"
+      ]
+    },
+    {
+      "id": "U06",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Narrow and short screens",
+      "issue": "A picker could shrink to 24 pixels at 680 × 260. Long codes, signed decimals and timing text could push other controls out of view.",
+      "change": "Reserve room for the picker and wrap long values and timing labels.",
+      "verification": "The short-screen picker grew to 114 pixels. Check long values at 320 pixels and timing at 481 pixels within an 11-width sweep.",
+      "references": [
+        "secondquery/static/app.js",
+        "tools/browser_test.py",
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "secondquery/static/styles.css"
+      ]
+    },
+    {
+      "id": "U07",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Browser test assumptions",
+      "issue": "The test runner assumed every replacement input would release a result and use shifted dates.",
+      "change": "Handle legitimate refusals and original dates. Separate controlled editor and retry cases from checks backed by the running application.",
+      "verification": "Keep the preset and fixed demonstrations on the live local service and distinguish them from browser-only responses.",
+      "references": [
+        "secondquery/static/app.js",
+        "tools/browser_test.py",
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "reports/audit-ui.json"
+      ]
+    },
+    {
+      "id": "U08",
+      "severity": "low",
+      "status": "fixed",
+      "area": "Privacy lab interpretation",
+      "issue": "The fixed lab example could be confused with an edited query, and the wider split was hard to interpret.",
+      "change": "State the fixed criteria, explain the wider split and distinguish the receipt from the uniform refusal.",
+      "verification": "Read the released and withheld states together and verify their explanations remain visible.",
+      "references": [
+        "secondquery/static/app.js",
+        "tools/browser_test.py",
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "secondquery/static/index.html",
+        "docs/release-policy.md"
+      ]
+    },
+    {
+      "id": "U09",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Pasted values",
+      "issue": "An input length cap could silently turn an invalid code or overprecise negative number into a valid prefix.",
+      "change": "Validate the complete pasted text before enabling a request and reject exponent notation in the editor.",
+      "verification": "Paste a 19-digit code and a negative decimal beyond the supported scale. Neither may send a truncated request.",
+      "references": [
+        "secondquery/static/app.js",
+        "tools/browser_test.py",
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "secondquery/static/index.html"
+      ]
+    },
+    {
+      "id": "V01",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Scope of the hosted preview",
+      "issue": "A static replay could be mistaken for a live query against the full local study.",
+      "change": "Separate read-only study evidence, browser practice and the persistent local service in the navigation and explanations.",
+      "verification": "Check the displayed study result against the exported aggregate and inspect the practice and replay labels independently.",
+      "references": [
+        "hosted/index.html",
+        "hosted/ui.js",
+        "hosted/evidence.json",
+        "tools/build_preview.py"
+      ]
+    },
+    {
+      "id": "V02",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Practice semantics",
+      "issue": "Binary rounding and inconsistent history could cause the browser exercise to disagree with the Python service.",
+      "change": "Use fixed-point comparisons and a cumulative partition for 40 generated cases held in browser memory.",
+      "verification": "Compare 621 questions across 11 histories against the Python implementation. The exercise does not estimate accuracy on a clinical population.",
+      "references": [
+        "hosted/practice.js",
+        "tools/verify_practice.py",
+        "reports/practice.json"
+      ]
+    },
+    {
+      "id": "V03",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Hosted data boundary",
+      "issue": "A public build could inadvertently include local inputs or send practice questions to a service.",
+      "change": "Restrict exported assets and network access, omit upload controls and keep exercise history in memory.",
+      "verification": "Inspect built assets and browser requests for unexpected files, persistence and service calls. Artifact screening has limited coverage and cannot establish anonymity.",
+      "references": [
+        "tools/build_preview.py",
+        "tools/verify_preview.py",
+        "hosted/next.config.mjs",
+        "hosted/practice.js"
+      ]
+    },
+    {
+      "id": "V04",
+      "severity": "high",
+      "status": "fixed",
+      "area": "Scene fallback",
+      "issue": "A graphics failure, smaller screen or motion preference could make the opening page difficult to read.",
+      "change": "Capture desktop and mobile stills of the scene, provide pause and reduced-motion behavior, and adjust contrast and title spacing.",
+      "verification": "Inspect both stills and test the page with motion reduced and rendering unavailable.",
+      "references": [
+        "hosted/app/BloodScene.jsx",
+        "hosted/app/experience.jsx",
+        "hosted/app/site.css",
+        "hosted/scene.webp",
+        "hosted/scene-mobile.webp"
+      ]
+    },
+    {
+      "id": "V05",
+      "severity": "medium",
+      "status": "fixed",
+      "area": "Element-level overflow",
+      "issue": "A header extended to pixel 321 on a 320-pixel viewport even though the document reported no overflow.",
+      "change": "Reduce spacing at widths up to 400 pixels, hide the decorative arrow below 360 pixels and measure individual controls.",
+      "verification": "Repeat the original check across 17 widths and expand the follow-up sweep to 20 widths. Emulated sizes do not represent physical-device testing.",
+      "references": [
+        "hosted/app/site.css",
+        "hosted/hosted.css",
+        "tools/verify_preview.py"
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "subject": "Regression development",
+      "observations": [
+        "An initial suite had 46 passes and one skipped full-input test. A focused import run first passed 22 of 24 because two expected counts included rejected rows in retained totals. Correcting the expectations yielded 24 of 24, followed by 71 of 71 combined checks.",
+        "The privacy subset passed 55 checks twice. A 20-case operator run and a 145-test run preceded additional ownership and reconciliation cases. The final full run passed 147 tests with no skips."
+      ],
+      "references": [
+        "reports/tests.json",
+        "tests/conftest.py"
+      ]
+    },
+    {
+      "subject": "Measured import and study",
+      "observations": [
+        "Three imports used the supplied input, a renamed copy and original dates. Individual import times were approximately 23.09, 20.22 and 19.96 seconds. The complete benchmark took 67.98 seconds including verification.",
+        "Of 1,891,032 input rows, 1,875,113 were retained, 1,249 were repeats and 14,670 were rejected for unit handling. Ingredient expansion accounts for the difference between retained rows and 1,927,193 facts. An independent reader agreed on all 66 selected people and first dates.",
+        "The first full-store comparison encountered a date arithmetic type mismatch. Converting the bounded day offset to an integer fixed the comparison code. A later check verified 17 file fingerprints and all 50 preset samples, ranging from 23.442 to 29.2789 ms, without repeating the timings."
+      ],
+      "references": [
+        "reports/benchmark.json",
+        "docs/results.md",
+        "tools/benchmark.py",
+        "tools/verify_evidence.py"
+      ]
+    },
+    {
+      "subject": "Latency",
+      "observations": [
+        "On Windows 11 with a Ryzen 9 5900HX, Python 3.14.7 and four DuckDB threads, each template had five warmups and 50 serial in-process HTTP measurements. Median and 95th percentile were 24.54 and 27.39 ms for the preset and 11.11 and 12.03 ms for the diagnosis-only question.",
+        "The measurements include validation and release decisions. They exclude network transport and browser rendering and do not establish concurrent throughput."
+      ],
+      "references": [
+        "docs/benchmarks.md",
+        "reports/benchmark.json"
+      ]
+    },
+    {
+      "subject": "Interface and practice",
+      "observations": [
+        "A case-sensitive browser assertion initially interrupted the run. Matching the intended label consistently allowed the remaining checks to run. Chrome and Edge each completed 80 checks.",
+        "Separate local interval runs withheld days 7–14 and 30–90 and released days 1–36,500. Decisions depend on input and earlier disclosures.",
+        "An exploratory comparison used a separate membership-vector calculation over 100 sequences of 30 questions with seed 128705. All 3,000 decisions agreed, including 1,453 releases and 1,547 refusals. This exercise was separate from the 621-case Python comparison."
+      ],
+      "references": [
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "reports/interval-ui.json",
+        "reports/practice.json",
+        "tools/verify_practice.py"
+      ]
+    },
+    {
+      "subject": "Presentation retest",
+      "observations": [
+        "The hosted presentation review recorded 102 preview checks and 232 navigation checks in each of Chrome and Edge. The 566 total includes repeated behavior across browsers.",
+        "Each browser exercised 12 native transitions and two fallback crossings. Delaying the workbench script by 1.1 seconds produced zero observed frames with the wrong panel. This samples tested conditions and cannot rule out all timing races."
+      ],
+      "references": [
+        "tools/verify_preview.py",
+        "hosted/passage.js",
+        "hosted/ui.js"
+      ]
+    }
+  ],
+  "presentation_refresh": [
+    {
+      "id": "R01",
+      "area": "Guide navigation",
+      "issue": "The setup path and evidence competed for space on small screens.",
+      "change": "Add an opening overview, an actual workbench capture and expandable procedures.",
+      "verification": "Inspect the rendered guide at 1,400 and 390 pixels, including three tables, three expandable sections and two images.",
+      "references": [
+        "README.md",
+        "docs/second-query.png",
+        "docs/workbench.png"
+      ]
+    },
+    {
+      "id": "R02",
+      "area": "Reading and exploring results",
+      "issue": "Long sections made it difficult to keep the study, source choices and thresholds in context.",
+      "change": "Keep reading navigation available and expose the four sources and three threshold choices in the explainer.",
+      "verification": "Check the study anchor below the sticky navigation, selections and keyboard navigation.",
+      "references": [
+        "hosted/app/chapters.jsx",
+        "hosted/app/experience.jsx",
+        "hosted/app/site.css"
+      ]
+    },
+    {
+      "id": "R03",
+      "area": "Workbench alignment",
+      "issue": "The header extended five pixels beyond its intended gutter.",
+      "change": "Use internal spacing and align the workbench controls across all four views.",
+      "verification": "Inspect 84 layout combinations across 21 widths and four views, plus 24 interaction cases across two browsers and three profiles.",
+      "references": [
+        "hosted/hosted.css",
+        "hosted/index.html"
+      ]
+    },
+    {
+      "id": "R04",
+      "area": "Deep links during startup",
+      "issue": "Deep links displaced the header by 81 pixels on desktop and 101 on phones. A slow script could reveal an unrelated panel.",
+      "change": "Reserve the header offset, hide script-dependent panels until selection and provide links for readers without JavaScript.",
+      "verification": "Check 32 deep links for correct placement and delay startup scripts by 1.1 seconds to inspect the first visible panel.",
+      "references": [
+        "hosted/index.html",
+        "hosted/ui.js",
+        "hosted/hosted.css"
+      ]
+    },
+    {
+      "id": "R05",
+      "area": "Cross-document navigation",
+      "issue": "Late transition opt-in could invalidate a transition. Referrer suppression also made the previous URL unreliable.",
+      "change": "Declare eligibility in the initial document, allow the specific inline style by hash, use an explicit top anchor on return and retain the referrer policy. Provide a fallback and respect reduced motion.",
+      "verification": "Observe page lifecycle events across direct entry, keyboard activation, history traversal and fallback. Account for restored pages when counting events.",
+      "references": [
+        "hosted/app/layout.jsx",
+        "hosted/passage.js",
+        "hosted/passage.css",
+        "hosted/index.html",
+        "hosted/next.config.mjs"
+      ]
+    },
+    {
+      "id": "R06",
+      "area": "Rapid tab changes and playback",
+      "issue": "A superseded transition could compete with a newer tab selection. Closing the video could leave playback running.",
+      "change": "Skip obsolete transitions, preserve history, respect intentional focus changes and stop video on close or Escape.",
+      "verification": "Exercise rapid tab changes and dismissal. Poll media duration without evaluating strings under the content security policy.",
+      "references": [
+        "hosted/ui.js",
+        "hosted/app/experience.jsx",
+        "hosted/passage.js"
+      ]
+    },
+    {
+      "id": "R07",
+      "area": "Arrow clearance",
+      "issue": "An SVG container appeared to protrude by three pixels, raising a possible overlap with a nearby label.",
+      "change": "Measure the visible paths and their clearance separately from the transparent SVG box.",
+      "verification": "The checked layout retained at least 1.65 pixels of edge clearance and 53.3 pixels to the label.",
+      "references": [
+        "hosted/app/marks.jsx",
+        "hosted/app/site.css"
+      ]
+    }
+  ],
+  "limits": [
+    "The disclosure rule protects groups within the tracked history. It offers no differential privacy guarantee. A refusal, auxiliary knowledge or a complete history rollback may reveal information.",
+    "The benchmark describes one synthetic input and one machine. Practice cases and presentation checks are separate from clinical validation.",
+    "Chrome and Edge share Chromium. Emulated widths and a limited set of delayed-load cases cannot establish compatibility with all rendering engines and devices."
+  ]
+}

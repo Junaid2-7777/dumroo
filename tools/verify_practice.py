@@ -191,6 +191,12 @@ def compare(browser, script: str, study, questions: list[dict], run: dict):
                 run["mismatched_steps"].append(number)
             else:
                 run["matched"][status] += 1
+                # Record only matched exercise questions and public decisions.
+                # No oracle rows, membership, or count for a refused question.
+                case = {"step": number, "question": body, "decision": status, "matched": True}
+                if status == "released":
+                    case["count"] = actual["count"]
+                run["cases"].append(case)
             run["checked"] += 1
 
 
@@ -226,6 +232,7 @@ def main() -> int:
                     "matched": {"released": 0, "withheld": 0, "invalid": 0},
                     "mismatched_steps": [],
                     "unexpected_requests": 0,
+                    "cases": [],
                 }
                 attempt["runs"].append(run)
                 with closing(prepare(source, Path(temp) / name)) as study:

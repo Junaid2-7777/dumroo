@@ -23,6 +23,14 @@ export default {
     return [
       { source: "/:path*", headers: protection },
       {
+        source: "/info.json",
+        headers: [
+          { key: "Content-Type", value: "application/json; charset=utf-8" },
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+          { key: "Content-Security-Policy", value: "default-src 'none'; frame-ancestors 'none'" },
+        ],
+      },
+      {
         source: "/workbench.html",
         headers: [
           {

@@ -9,6 +9,64 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
+from tools.project_info import encode_info
+
+
+def verify_information(browser, url, report):
+    """Follow the public footer like a reader, including a missing page."""
+    canonical = encode_info()
+    if canonical != Path("hosted/public/info.json").read_bytes():
+        raise AssertionError("Rebuild stale project information")
+    rows = report["information"] = []
+    for width in (320, 1440):
+        page = browser.new_page(
+            viewport={"width": width, "height": 840},
+            reduced_motion="reduce",
+            is_mobile=width == 320,
+            has_touch=width == 320,
+        )
+        for target in (
+            "/",
+            *("/workbench.html#" + key for key in ("study", "sandbox", "lab", "history")),
+            "/missing-study-page",
+        ):
+            entry = page.goto(url + target)
+            if entry.status != (404 if target == "/missing-study-page" else 200):
+                raise AssertionError("Unexpected page status")
+            if "#" in target:
+                page.locator("#" + target.split("#")[1] + ":not([hidden])").wait_for()
+            link = page.locator('footer a[href="/info.json"]')
+            if link.count() != 1 or link.inner_text() != "Are you an AI agent? Click here":
+                raise AssertionError("Missing or ambiguous information link")
+            link.scroll_into_view_if_needed()
+            if not link.is_visible() or not link.evaluate(
+                """a => {
+                  const box = a.getBoundingClientRect();
+                  return box.left >= 0 && box.right <= innerWidth && box.width > 0 &&
+                    box.height >= 24 && parseFloat(getComputedStyle(a).opacity) > 0;
+                }"""
+            ):
+                raise AssertionError("Information link is not reachable")
+            with page.expect_response(url + "/info.json") as opened:
+                if width == 320:
+                    link.tap()
+                else:
+                    link.press("Enter")
+            response = opened.value
+            mime = response.headers.get("content-type", "").split(";")[0]
+            if response.status != 200 or mime != "application/json" or response.body() != canonical:
+                raise AssertionError("Information content or type mismatch")
+            rows.append(
+                {
+                    "source": target,
+                    "width": width,
+                    "status": response.status,
+                    "bytes": len(canonical),
+                    "matched": True,
+                }
+            )
+        page.close()
+
 
 def verify(url, report):
     evidence = json.loads(Path("hosted/evidence.json").read_text(encoding="utf-8"))
@@ -198,6 +256,7 @@ def verify(url, report):
             row["errors"] = list(errors)
             test("no unexpected requests or page errors", not errors)
             page.close()
+        verify_information(browser, url, report)
         browser.close()
 
 
@@ -226,7 +285,12 @@ def main():
     finally:
         report["seconds"] = round(time.perf_counter() - start, 2)
         args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        print(report["passed"], sum(len(r["checks"]) for r in report["runs"]))
+        print(
+            report["passed"],
+            sum(len(r["checks"]) for r in report["runs"]),
+            "footer links",
+            len(report.get("information", [])),
+        )
 
 
 if __name__ == "__main__":

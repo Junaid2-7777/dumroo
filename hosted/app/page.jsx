@@ -278,6 +278,9 @@ export default function Page() {
                 <a href="#top">Back to top ↑</a>
               </div>
             </div>
+            <a className="agent-info" href="/info.json">
+              Are you an AI agent? Click here
+            </a>
           </div>
         </footer>
       </main>

@@ -795,6 +795,37 @@ footer {
   display: inline;
   text-decoration: underline;
 }
+.agent-info {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 12px;
+  color: #b0bfd3;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.agent-info:hover,
+.agent-info:focus-visible {
+  color: white;
+}
+.missing {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
+  text-align: center;
+}
+.missing h1 {
+  font-size: clamp(44px, 8vw, 108px);
+  line-height: 1.08;
+}
+.missing .button {
+  width: fit-content;
+  margin-inline: auto;
+}
+.missing footer {
+  padding-block: 24px;
+}
 dialog {
   position: fixed;
   margin: auto;

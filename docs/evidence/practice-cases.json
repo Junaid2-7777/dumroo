@@ -1,0 +1,4761 @@
+{
+  "started": "2026-12-27T23:30:49.713482+00:00",
+  "completed": "2026-12-27T23:30:59.111194+00:00",
+  "elapsed_seconds": 9.398,
+  "seed": 28122026,
+  "checks": 621,
+  "chrome": "159.0.8154.113",
+  "script_sha256": "feb20d697a63aab7992ffd6bfcb882bb0644144a5c0720d05b5fba9620093b70",
+  "passed": true,
+  "scope": "Independent repeat of the recorded 621 decisions. Question references resolve in questions. Replay each history in step order, starting fresh between histories. The only patient field is the literal forbidden, an invalid-input control. Refusals include no count. These are constructed practice cases.",
+  "questions": {
+    "Q001": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "min_age": 18,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q002": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "min_age": 18,
+      "op": "gt",
+      "threshold": "6",
+      "unit": "%"
+    },
+    "Q003": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "min_age": 18,
+      "op": "gt",
+      "threshold": "7",
+      "unit": "%"
+    },
+    "Q004": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 90,
+      "min_age": 18,
+      "min_days": 30,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q005": {
+      "diagnosis": "44054006"
+    },
+    "Q006": {
+      "diagnosis": "15777000"
+    },
+    "Q007": {
+      "diagnosis": "44054006",
+      "drug": "metformin"
+    },
+    "Q008": {
+      "diagnosis": "44054006",
+      "drug": "aspirin"
+    },
+    "Q009": {
+      "diagnosis": "15777000",
+      "drug": "metformin"
+    },
+    "Q010": {
+      "diagnosis": "15777000",
+      "drug": "aspirin"
+    },
+    "Q011": {
+      "drug": "aspirin"
+    },
+    "Q012": {
+      "drug": "aspirin",
+      "min_age": 0
+    },
+    "Q013": {
+      "drug": "aspirin",
+      "min_age": 17
+    },
+    "Q014": {
+      "drug": "aspirin",
+      "min_age": 18
+    },
+    "Q015": {
+      "drug": "aspirin",
+      "min_age": 35
+    },
+    "Q016": {
+      "drug": "aspirin",
+      "min_age": 36
+    },
+    "Q017": {
+      "drug": "aspirin",
+      "min_age": 130
+    },
+    "Q018": {
+      "after": true,
+      "drug": "aspirin",
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "5",
+      "unit": "%"
+    },
+    "Q019": {
+      "drug": "metformin"
+    },
+    "Q020": {
+      "drug": "metformin",
+      "min_age": 0
+    },
+    "Q021": {
+      "drug": "metformin",
+      "min_age": 17
+    },
+    "Q022": {
+      "drug": "metformin",
+      "min_age": 18
+    },
+    "Q023": {
+      "drug": "metformin",
+      "min_age": 35
+    },
+    "Q024": {
+      "drug": "metformin",
+      "min_age": 36
+    },
+    "Q025": {
+      "drug": "metformin",
+      "min_age": 130
+    },
+    "Q026": {
+      "after": true,
+      "drug": "metformin",
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "5",
+      "unit": "%"
+    },
+    "Q027": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 29,
+      "min_age": 18,
+      "min_days": 1,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q028": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 30,
+      "min_age": 18,
+      "min_days": 1,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q029": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 30,
+      "min_age": 18,
+      "min_days": 30,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q030": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 119,
+      "min_age": 18,
+      "min_days": 30,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q031": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 119,
+      "min_age": 18,
+      "min_days": 31,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q032": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 120,
+      "min_age": 18,
+      "min_days": 31,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q033": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 120,
+      "min_age": 18,
+      "min_days": 120,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q034": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 36500,
+      "min_age": 18,
+      "min_days": 121,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q035": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 36500,
+      "min_age": 18,
+      "min_days": 1,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q036": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "min_age": 18,
+      "min_days": 120,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q037": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 30,
+      "min_age": 18,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q038": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "-99999999999999.9999999999",
+      "unit": "%"
+    },
+    "Q039": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "0",
+      "unit": "%"
+    },
+    "Q040": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "5.5",
+      "unit": "%"
+    },
+    "Q041": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q042": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "5.8",
+      "unit": "%"
+    },
+    "Q043": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "6.5",
+      "unit": "%"
+    },
+    "Q044": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "7.9999999999",
+      "unit": "%"
+    },
+    "Q045": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "8",
+      "unit": "%"
+    },
+    "Q046": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "8.0000000001",
+      "unit": "%"
+    },
+    "Q047": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "99999999999999.9999999999",
+      "unit": "%"
+    },
+    "Q048": {
+      "lab": "4548-4",
+      "op": "gte",
+      "threshold": "-99999999999999.9999999999",
+      "unit": "%"
+    },
+    "Q049": {
+      "lab": "4548-4",
+      "op": "gte",
+      "threshold": "0",
+      "unit": "%"
+    },
+    "Q050": {
+      "lab": "4548-4",
+      "op": "gte",
+      "threshold": "5.5",
+      "unit": "%"
+    },
+    "Q051": {
+      "lab": "4548-4",
+      "op": "gte",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q052": {
+      "lab": "4548-4",
+      "op": "gte",
+      "threshold": "5.8",
+      "unit": "%"
+    },
+    "Q053": {
+      "lab": "4548-4",
+      "op": "gte",
+      "threshold": "6.5",
+      "unit": "%"
+    },
+    "Q054": {
+      "lab": "4548-4",
+      "op": "gte",
+      "threshold": "7.9999999999",
+      "unit": "%"
+    },
+    "Q055": {
+      "lab": "4548-4",
+      "op": "gte",
+      "threshold": "8",
+      "unit": "%"
+    },
+    "Q056": {
+      "lab": "4548-4",
+      "op": "gte",
+      "threshold": "8.0000000001",
+      "unit": "%"
+    },
+    "Q057": {
+      "lab": "4548-4",
+      "op": "gte",
+      "threshold": "99999999999999.9999999999",
+      "unit": "%"
+    },
+    "Q058": {
+      "lab": "4548-4",
+      "op": "lt",
+      "threshold": "-99999999999999.9999999999",
+      "unit": "%"
+    },
+    "Q059": {
+      "lab": "4548-4",
+      "op": "lt",
+      "threshold": "0",
+      "unit": "%"
+    },
+    "Q060": {
+      "lab": "4548-4",
+      "op": "lt",
+      "threshold": "5.5",
+      "unit": "%"
+    },
+    "Q061": {
+      "lab": "4548-4",
+      "op": "lt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q062": {
+      "lab": "4548-4",
+      "op": "lt",
+      "threshold": "5.8",
+      "unit": "%"
+    },
+    "Q063": {
+      "lab": "4548-4",
+      "op": "lt",
+      "threshold": "6.5",
+      "unit": "%"
+    },
+    "Q064": {
+      "lab": "4548-4",
+      "op": "lt",
+      "threshold": "7.9999999999",
+      "unit": "%"
+    },
+    "Q065": {
+      "lab": "4548-4",
+      "op": "lt",
+      "threshold": "8",
+      "unit": "%"
+    },
+    "Q066": {
+      "lab": "4548-4",
+      "op": "lt",
+      "threshold": "8.0000000001",
+      "unit": "%"
+    },
+    "Q067": {
+      "lab": "4548-4",
+      "op": "lt",
+      "threshold": "99999999999999.9999999999",
+      "unit": "%"
+    },
+    "Q068": {
+      "lab": "4548-4",
+      "op": "lte",
+      "threshold": "-99999999999999.9999999999",
+      "unit": "%"
+    },
+    "Q069": {
+      "lab": "4548-4",
+      "op": "lte",
+      "threshold": "0",
+      "unit": "%"
+    },
+    "Q070": {
+      "lab": "4548-4",
+      "op": "lte",
+      "threshold": "5.5",
+      "unit": "%"
+    },
+    "Q071": {
+      "lab": "4548-4",
+      "op": "lte",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q072": {
+      "lab": "4548-4",
+      "op": "lte",
+      "threshold": "5.8",
+      "unit": "%"
+    },
+    "Q073": {
+      "lab": "4548-4",
+      "op": "lte",
+      "threshold": "6.5",
+      "unit": "%"
+    },
+    "Q074": {
+      "lab": "4548-4",
+      "op": "lte",
+      "threshold": "7.9999999999",
+      "unit": "%"
+    },
+    "Q075": {
+      "lab": "4548-4",
+      "op": "lte",
+      "threshold": "8",
+      "unit": "%"
+    },
+    "Q076": {
+      "lab": "4548-4",
+      "op": "lte",
+      "threshold": "8.0000000001",
+      "unit": "%"
+    },
+    "Q077": {
+      "lab": "4548-4",
+      "op": "lte",
+      "threshold": "99999999999999.9999999999",
+      "unit": "%"
+    },
+    "Q078": {
+      "lab": "4548-4",
+      "op": "eq",
+      "threshold": "-99999999999999.9999999999",
+      "unit": "%"
+    },
+    "Q079": {
+      "lab": "4548-4",
+      "op": "eq",
+      "threshold": "0",
+      "unit": "%"
+    },
+    "Q080": {
+      "lab": "4548-4",
+      "op": "eq",
+      "threshold": "5.5",
+      "unit": "%"
+    },
+    "Q081": {
+      "lab": "4548-4",
+      "op": "eq",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q082": {
+      "lab": "4548-4",
+      "op": "eq",
+      "threshold": "5.8",
+      "unit": "%"
+    },
+    "Q083": {
+      "lab": "4548-4",
+      "op": "eq",
+      "threshold": "6.5",
+      "unit": "%"
+    },
+    "Q084": {
+      "lab": "4548-4",
+      "op": "eq",
+      "threshold": "7.9999999999",
+      "unit": "%"
+    },
+    "Q085": {
+      "lab": "4548-4",
+      "op": "eq",
+      "threshold": "8",
+      "unit": "%"
+    },
+    "Q086": {
+      "lab": "4548-4",
+      "op": "eq",
+      "threshold": "8.0000000001",
+      "unit": "%"
+    },
+    "Q087": {
+      "lab": "4548-4",
+      "op": "eq",
+      "threshold": "99999999999999.9999999999",
+      "unit": "%"
+    },
+    "Q088": {},
+    "Q089": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "min_age": 18,
+      "op": "gt",
+      "patient": "forbidden",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q090": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "mg/dL"
+    },
+    "Q091": {
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "5.70000000001",
+      "unit": "%"
+    },
+    "Q092": {
+      "lab": "4548-4",
+      "op": "ne",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q093": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "min_age": -1,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q094": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "min_age": 131,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q095": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "min_age": 18,
+      "min_days": 0,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q096": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 36501,
+      "min_age": 18,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q097": {
+      "after": true,
+      "diagnosis": "44054006",
+      "drug": "metformin",
+      "lab": "4548-4",
+      "max_days": 90,
+      "min_age": 18,
+      "min_days": 91,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q098": {
+      "after": true,
+      "lab": "4548-4",
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q099": {
+      "lab": "4548-4",
+      "min_days": 30,
+      "op": "gt",
+      "threshold": "5.7",
+      "unit": "%"
+    },
+    "Q100": {
+      "diagnosis": "44054006",
+      "min_age": 18
+    }
+  },
+  "histories": [
+    {
+      "name": "threshold_first",
+      "checked": 7,
+      "steps": [
+        {
+          "step": 1,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 2,
+          "question": "Q002",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 3,
+          "question": "Q003",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 4,
+          "question": "Q004",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 5,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 6,
+          "question": "Q002",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 7,
+          "question": "Q003",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "name": "interval_first",
+      "checked": 6,
+      "steps": [
+        {
+          "step": 1,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 2,
+          "question": "Q004",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 3,
+          "question": "Q003",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 4,
+          "question": "Q002",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 5,
+          "question": "Q004",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 6,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "name": "selector_boundaries",
+      "checked": 23,
+      "steps": [
+        {
+          "step": 1,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 2,
+          "question": "Q005",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 3,
+          "question": "Q006",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 4,
+          "question": "Q007",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 5,
+          "question": "Q008",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 6,
+          "question": "Q009",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 7,
+          "question": "Q010",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 8,
+          "question": "Q011",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 9,
+          "question": "Q012",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 10,
+          "question": "Q013",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 11,
+          "question": "Q014",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 12,
+          "question": "Q015",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 13,
+          "question": "Q016",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 14,
+          "question": "Q017",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 15,
+          "question": "Q018",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 16,
+          "question": "Q019",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 17,
+          "question": "Q020",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 18,
+          "question": "Q021",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 19,
+          "question": "Q022",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 20,
+          "question": "Q023",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 21,
+          "question": "Q024",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 22,
+          "question": "Q025",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 23,
+          "question": "Q026",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        }
+      ]
+    },
+    {
+      "name": "calendar_boundaries",
+      "checked": 13,
+      "steps": [
+        {
+          "step": 1,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 2,
+          "question": "Q027",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 3,
+          "question": "Q028",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 4,
+          "question": "Q029",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 5,
+          "question": "Q004",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 6,
+          "question": "Q030",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 7,
+          "question": "Q031",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 8,
+          "question": "Q032",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 9,
+          "question": "Q033",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 10,
+          "question": "Q034",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 11,
+          "question": "Q035",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 12,
+          "question": "Q036",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 13,
+          "question": "Q037",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "name": "decimal_boundaries",
+      "checked": 51,
+      "steps": [
+        {
+          "step": 1,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 2,
+          "question": "Q038",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 3,
+          "question": "Q039",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 4,
+          "question": "Q040",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 5,
+          "question": "Q041",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 6,
+          "question": "Q042",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 7,
+          "question": "Q043",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 8,
+          "question": "Q044",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 9,
+          "question": "Q045",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 10,
+          "question": "Q046",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 11,
+          "question": "Q047",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 12,
+          "question": "Q048",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 13,
+          "question": "Q049",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 14,
+          "question": "Q050",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 15,
+          "question": "Q051",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 16,
+          "question": "Q052",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 17,
+          "question": "Q053",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 18,
+          "question": "Q054",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 19,
+          "question": "Q055",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 20,
+          "question": "Q056",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 21,
+          "question": "Q057",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 22,
+          "question": "Q058",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 23,
+          "question": "Q059",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 24,
+          "question": "Q060",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 25,
+          "question": "Q061",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 26,
+          "question": "Q062",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 27,
+          "question": "Q063",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 28,
+          "question": "Q064",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 29,
+          "question": "Q065",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 30,
+          "question": "Q066",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 31,
+          "question": "Q067",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 32,
+          "question": "Q068",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 33,
+          "question": "Q069",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 34,
+          "question": "Q070",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 35,
+          "question": "Q071",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 36,
+          "question": "Q072",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 37,
+          "question": "Q073",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 38,
+          "question": "Q074",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 39,
+          "question": "Q075",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 40,
+          "question": "Q076",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 41,
+          "question": "Q077",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 42,
+          "question": "Q078",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 43,
+          "question": "Q079",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 44,
+          "question": "Q080",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 45,
+          "question": "Q081",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 46,
+          "question": "Q082",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 47,
+          "question": "Q083",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 48,
+          "question": "Q084",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 49,
+          "question": "Q085",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 50,
+          "question": "Q086",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 51,
+          "question": "Q087",
+          "decision": "withheld",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "invalid_controls",
+      "checked": 16,
+      "steps": [
+        {
+          "step": 1,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 2,
+          "question": "Q088",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 3,
+          "question": "Q089",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 4,
+          "question": "Q090",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 5,
+          "question": "Q091",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 6,
+          "question": "Q092",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 7,
+          "question": "Q093",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 8,
+          "question": "Q094",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 9,
+          "question": "Q095",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 10,
+          "question": "Q096",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 11,
+          "question": "Q097",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 12,
+          "question": "Q098",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 13,
+          "question": "Q099",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 14,
+          "question": "Q100",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 15,
+          "question": "Q004",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 16,
+          "question": "Q003",
+          "decision": "withheld",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "seeded_order_1",
+      "checked": 101,
+      "steps": [
+        {
+          "step": 1,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 2,
+          "question": "Q100",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 3,
+          "question": "Q005",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 4,
+          "question": "Q094",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 5,
+          "question": "Q012",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 6,
+          "question": "Q037",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 7,
+          "question": "Q090",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 8,
+          "question": "Q091",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 9,
+          "question": "Q087",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 10,
+          "question": "Q085",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 11,
+          "question": "Q077",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 12,
+          "question": "Q016",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 13,
+          "question": "Q050",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 14,
+          "question": "Q020",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 15,
+          "question": "Q004",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 16,
+          "question": "Q014",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 17,
+          "question": "Q022",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 18,
+          "question": "Q067",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 19,
+          "question": "Q006",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 20,
+          "question": "Q029",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 21,
+          "question": "Q030",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 22,
+          "question": "Q079",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 23,
+          "question": "Q045",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 24,
+          "question": "Q084",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 25,
+          "question": "Q075",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 26,
+          "question": "Q009",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 27,
+          "question": "Q080",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 28,
+          "question": "Q060",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 29,
+          "question": "Q049",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 30,
+          "question": "Q055",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 31,
+          "question": "Q081",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 32,
+          "question": "Q027",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 33,
+          "question": "Q070",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 34,
+          "question": "Q018",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 35,
+          "question": "Q088",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 36,
+          "question": "Q010",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 37,
+          "question": "Q068",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 38,
+          "question": "Q039",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 39,
+          "question": "Q011",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 40,
+          "question": "Q097",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 41,
+          "question": "Q072",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 42,
+          "question": "Q066",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 43,
+          "question": "Q023",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 44,
+          "question": "Q046",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 45,
+          "question": "Q092",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 46,
+          "question": "Q063",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 47,
+          "question": "Q034",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 48,
+          "question": "Q095",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 49,
+          "question": "Q059",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 50,
+          "question": "Q021",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 51,
+          "question": "Q052",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 52,
+          "question": "Q099",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 53,
+          "question": "Q003",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 54,
+          "question": "Q061",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 55,
+          "question": "Q074",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 56,
+          "question": "Q053",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 57,
+          "question": "Q008",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 58,
+          "question": "Q083",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 59,
+          "question": "Q038",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 60,
+          "question": "Q062",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 61,
+          "question": "Q032",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 62,
+          "question": "Q017",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 63,
+          "question": "Q035",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 64,
+          "question": "Q069",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 65,
+          "question": "Q076",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 66,
+          "question": "Q015",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 67,
+          "question": "Q044",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 68,
+          "question": "Q082",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 69,
+          "question": "Q031",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 70,
+          "question": "Q089",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 71,
+          "question": "Q028",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 72,
+          "question": "Q013",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 73,
+          "question": "Q093",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 74,
+          "question": "Q040",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 75,
+          "question": "Q002",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 76,
+          "question": "Q086",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 77,
+          "question": "Q019",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 78,
+          "question": "Q048",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 79,
+          "question": "Q073",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 80,
+          "question": "Q047",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 81,
+          "question": "Q041",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 82,
+          "question": "Q042",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 83,
+          "question": "Q096",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 84,
+          "question": "Q071",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 85,
+          "question": "Q033",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 86,
+          "question": "Q078",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 87,
+          "question": "Q057",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 88,
+          "question": "Q026",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 89,
+          "question": "Q051",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 90,
+          "question": "Q058",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 91,
+          "question": "Q036",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 92,
+          "question": "Q025",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 93,
+          "question": "Q024",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 94,
+          "question": "Q056",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 95,
+          "question": "Q054",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 96,
+          "question": "Q065",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 97,
+          "question": "Q098",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 98,
+          "question": "Q064",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 99,
+          "question": "Q043",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 100,
+          "question": "Q007",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 101,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "name": "seeded_order_2",
+      "checked": 101,
+      "steps": [
+        {
+          "step": 1,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 2,
+          "question": "Q053",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 3,
+          "question": "Q080",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 4,
+          "question": "Q082",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 5,
+          "question": "Q034",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 6,
+          "question": "Q007",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 7,
+          "question": "Q057",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 8,
+          "question": "Q015",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 9,
+          "question": "Q079",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 10,
+          "question": "Q066",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 11,
+          "question": "Q062",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 12,
+          "question": "Q058",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 13,
+          "question": "Q025",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 14,
+          "question": "Q030",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 15,
+          "question": "Q013",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 16,
+          "question": "Q039",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 17,
+          "question": "Q040",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 18,
+          "question": "Q035",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 19,
+          "question": "Q098",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 20,
+          "question": "Q009",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 21,
+          "question": "Q050",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 22,
+          "question": "Q049",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 23,
+          "question": "Q002",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 24,
+          "question": "Q075",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 25,
+          "question": "Q045",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 26,
+          "question": "Q041",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 27,
+          "question": "Q042",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 28,
+          "question": "Q037",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 29,
+          "question": "Q032",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 30,
+          "question": "Q089",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 31,
+          "question": "Q012",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 32,
+          "question": "Q036",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 33,
+          "question": "Q090",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 34,
+          "question": "Q069",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 35,
+          "question": "Q072",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 36,
+          "question": "Q093",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 37,
+          "question": "Q065",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 38,
+          "question": "Q077",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 39,
+          "question": "Q095",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 40,
+          "question": "Q068",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 41,
+          "question": "Q055",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 42,
+          "question": "Q094",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 43,
+          "question": "Q005",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 44,
+          "question": "Q091",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 45,
+          "question": "Q029",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 46,
+          "question": "Q064",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 47,
+          "question": "Q054",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 48,
+          "question": "Q017",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 49,
+          "question": "Q076",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 50,
+          "question": "Q056",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 51,
+          "question": "Q083",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 52,
+          "question": "Q073",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 53,
+          "question": "Q021",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 54,
+          "question": "Q010",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 55,
+          "question": "Q086",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 56,
+          "question": "Q016",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 57,
+          "question": "Q038",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 58,
+          "question": "Q014",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 59,
+          "question": "Q084",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 60,
+          "question": "Q024",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 61,
+          "question": "Q011",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 62,
+          "question": "Q100",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 63,
+          "question": "Q063",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 64,
+          "question": "Q027",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 65,
+          "question": "Q004",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 66,
+          "question": "Q099",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 67,
+          "question": "Q006",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 68,
+          "question": "Q088",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 69,
+          "question": "Q087",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 70,
+          "question": "Q003",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 71,
+          "question": "Q043",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 72,
+          "question": "Q060",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 73,
+          "question": "Q028",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 74,
+          "question": "Q031",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 75,
+          "question": "Q018",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 76,
+          "question": "Q085",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 77,
+          "question": "Q092",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 78,
+          "question": "Q047",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 79,
+          "question": "Q048",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 80,
+          "question": "Q078",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 81,
+          "question": "Q020",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 82,
+          "question": "Q097",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 83,
+          "question": "Q074",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 84,
+          "question": "Q070",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 85,
+          "question": "Q026",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 86,
+          "question": "Q044",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 87,
+          "question": "Q052",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 88,
+          "question": "Q008",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 89,
+          "question": "Q096",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 90,
+          "question": "Q081",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 91,
+          "question": "Q067",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 92,
+          "question": "Q071",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 93,
+          "question": "Q046",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 94,
+          "question": "Q019",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 95,
+          "question": "Q059",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 96,
+          "question": "Q061",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 97,
+          "question": "Q033",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 98,
+          "question": "Q023",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 99,
+          "question": "Q051",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 100,
+          "question": "Q022",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 101,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "name": "seeded_order_3",
+      "checked": 101,
+      "steps": [
+        {
+          "step": 1,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 2,
+          "question": "Q087",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 3,
+          "question": "Q046",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 4,
+          "question": "Q045",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 5,
+          "question": "Q026",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 6,
+          "question": "Q035",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 7,
+          "question": "Q007",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 8,
+          "question": "Q099",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 9,
+          "question": "Q062",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 10,
+          "question": "Q016",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 11,
+          "question": "Q065",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 12,
+          "question": "Q020",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 13,
+          "question": "Q009",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 14,
+          "question": "Q012",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 15,
+          "question": "Q057",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 16,
+          "question": "Q039",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 17,
+          "question": "Q033",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 18,
+          "question": "Q043",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 19,
+          "question": "Q095",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 20,
+          "question": "Q021",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 21,
+          "question": "Q074",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 22,
+          "question": "Q070",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 23,
+          "question": "Q004",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 24,
+          "question": "Q072",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 25,
+          "question": "Q034",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 26,
+          "question": "Q094",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 27,
+          "question": "Q059",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 28,
+          "question": "Q023",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 29,
+          "question": "Q052",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 30,
+          "question": "Q088",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 31,
+          "question": "Q006",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 32,
+          "question": "Q049",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 33,
+          "question": "Q042",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 34,
+          "question": "Q011",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 35,
+          "question": "Q013",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 36,
+          "question": "Q031",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 37,
+          "question": "Q098",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 38,
+          "question": "Q066",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 39,
+          "question": "Q024",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 40,
+          "question": "Q032",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 41,
+          "question": "Q056",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 42,
+          "question": "Q028",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 43,
+          "question": "Q047",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 44,
+          "question": "Q029",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 45,
+          "question": "Q015",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 46,
+          "question": "Q002",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 47,
+          "question": "Q060",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 48,
+          "question": "Q058",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 49,
+          "question": "Q079",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 50,
+          "question": "Q086",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 51,
+          "question": "Q073",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 52,
+          "question": "Q048",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 53,
+          "question": "Q100",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 54,
+          "question": "Q003",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 55,
+          "question": "Q005",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 56,
+          "question": "Q022",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 57,
+          "question": "Q018",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 58,
+          "question": "Q008",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 59,
+          "question": "Q078",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 60,
+          "question": "Q061",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 61,
+          "question": "Q037",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 62,
+          "question": "Q068",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 63,
+          "question": "Q077",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 64,
+          "question": "Q089",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 65,
+          "question": "Q064",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 66,
+          "question": "Q096",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 67,
+          "question": "Q053",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 68,
+          "question": "Q081",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 69,
+          "question": "Q054",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 70,
+          "question": "Q019",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 71,
+          "question": "Q080",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 72,
+          "question": "Q090",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 73,
+          "question": "Q055",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 74,
+          "question": "Q097",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 75,
+          "question": "Q014",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 76,
+          "question": "Q091",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 77,
+          "question": "Q036",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 78,
+          "question": "Q025",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 79,
+          "question": "Q071",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 80,
+          "question": "Q050",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 81,
+          "question": "Q041",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 82,
+          "question": "Q082",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 83,
+          "question": "Q067",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 84,
+          "question": "Q084",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 85,
+          "question": "Q093",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 86,
+          "question": "Q030",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 87,
+          "question": "Q083",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 88,
+          "question": "Q063",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 89,
+          "question": "Q010",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 90,
+          "question": "Q027",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 91,
+          "question": "Q069",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 92,
+          "question": "Q017",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 93,
+          "question": "Q076",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 94,
+          "question": "Q075",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 95,
+          "question": "Q044",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 96,
+          "question": "Q085",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 97,
+          "question": "Q040",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 98,
+          "question": "Q092",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 99,
+          "question": "Q038",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 100,
+          "question": "Q051",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 101,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "name": "seeded_order_4",
+      "checked": 101,
+      "steps": [
+        {
+          "step": 1,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 2,
+          "question": "Q033",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 3,
+          "question": "Q067",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 4,
+          "question": "Q056",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 5,
+          "question": "Q091",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 6,
+          "question": "Q057",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 7,
+          "question": "Q039",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 8,
+          "question": "Q053",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 9,
+          "question": "Q013",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 10,
+          "question": "Q073",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 11,
+          "question": "Q092",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 12,
+          "question": "Q006",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 13,
+          "question": "Q081",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 14,
+          "question": "Q028",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 15,
+          "question": "Q072",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 16,
+          "question": "Q043",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 17,
+          "question": "Q087",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 18,
+          "question": "Q042",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 19,
+          "question": "Q029",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 20,
+          "question": "Q094",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 21,
+          "question": "Q034",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 22,
+          "question": "Q025",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 23,
+          "question": "Q052",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 24,
+          "question": "Q089",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 25,
+          "question": "Q096",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 26,
+          "question": "Q080",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 27,
+          "question": "Q050",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 28,
+          "question": "Q048",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 29,
+          "question": "Q069",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 30,
+          "question": "Q037",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 31,
+          "question": "Q063",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 32,
+          "question": "Q019",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 33,
+          "question": "Q071",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 34,
+          "question": "Q031",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 35,
+          "question": "Q035",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 36,
+          "question": "Q005",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 37,
+          "question": "Q046",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 38,
+          "question": "Q058",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 39,
+          "question": "Q084",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 40,
+          "question": "Q018",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 41,
+          "question": "Q020",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 42,
+          "question": "Q083",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 43,
+          "question": "Q097",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 44,
+          "question": "Q003",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 45,
+          "question": "Q082",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 46,
+          "question": "Q015",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 47,
+          "question": "Q098",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 48,
+          "question": "Q010",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 49,
+          "question": "Q093",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 50,
+          "question": "Q061",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 51,
+          "question": "Q077",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 52,
+          "question": "Q017",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 53,
+          "question": "Q088",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 54,
+          "question": "Q075",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 55,
+          "question": "Q009",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 56,
+          "question": "Q049",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 57,
+          "question": "Q040",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 58,
+          "question": "Q012",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 59,
+          "question": "Q026",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 60,
+          "question": "Q079",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 61,
+          "question": "Q064",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 62,
+          "question": "Q085",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 63,
+          "question": "Q014",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 64,
+          "question": "Q099",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 65,
+          "question": "Q095",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 66,
+          "question": "Q086",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 67,
+          "question": "Q007",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 68,
+          "question": "Q055",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 69,
+          "question": "Q074",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 70,
+          "question": "Q036",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 71,
+          "question": "Q032",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 72,
+          "question": "Q027",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 73,
+          "question": "Q062",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 74,
+          "question": "Q021",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 75,
+          "question": "Q024",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 76,
+          "question": "Q002",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 77,
+          "question": "Q023",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 78,
+          "question": "Q030",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 79,
+          "question": "Q066",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 80,
+          "question": "Q016",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 81,
+          "question": "Q068",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 82,
+          "question": "Q045",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 83,
+          "question": "Q076",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 84,
+          "question": "Q090",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 85,
+          "question": "Q078",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 86,
+          "question": "Q011",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 87,
+          "question": "Q008",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 88,
+          "question": "Q022",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 89,
+          "question": "Q047",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 90,
+          "question": "Q070",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 91,
+          "question": "Q044",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 92,
+          "question": "Q054",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 93,
+          "question": "Q065",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 94,
+          "question": "Q060",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 95,
+          "question": "Q100",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 96,
+          "question": "Q004",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 97,
+          "question": "Q059",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 98,
+          "question": "Q038",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 99,
+          "question": "Q041",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 100,
+          "question": "Q051",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 101,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "name": "seeded_order_5",
+      "checked": 101,
+      "steps": [
+        {
+          "step": 1,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 2,
+          "question": "Q079",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 3,
+          "question": "Q023",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 4,
+          "question": "Q043",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 5,
+          "question": "Q008",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 6,
+          "question": "Q021",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 7,
+          "question": "Q064",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 8,
+          "question": "Q099",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 9,
+          "question": "Q003",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 10,
+          "question": "Q085",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 11,
+          "question": "Q055",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 12,
+          "question": "Q100",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 13,
+          "question": "Q034",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 14,
+          "question": "Q031",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 15,
+          "question": "Q096",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 16,
+          "question": "Q086",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 17,
+          "question": "Q081",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 18,
+          "question": "Q061",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 19,
+          "question": "Q053",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 20,
+          "question": "Q037",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 21,
+          "question": "Q027",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 22,
+          "question": "Q046",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 23,
+          "question": "Q073",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 24,
+          "question": "Q054",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 25,
+          "question": "Q094",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 26,
+          "question": "Q088",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 27,
+          "question": "Q063",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 28,
+          "question": "Q056",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 29,
+          "question": "Q014",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 30,
+          "question": "Q012",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 31,
+          "question": "Q047",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 32,
+          "question": "Q050",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 33,
+          "question": "Q070",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 34,
+          "question": "Q022",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 35,
+          "question": "Q011",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 36,
+          "question": "Q082",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 37,
+          "question": "Q024",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 38,
+          "question": "Q071",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 39,
+          "question": "Q025",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 40,
+          "question": "Q020",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 41,
+          "question": "Q067",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 42,
+          "question": "Q058",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 43,
+          "question": "Q013",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 44,
+          "question": "Q028",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 45,
+          "question": "Q095",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 46,
+          "question": "Q010",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 47,
+          "question": "Q098",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 48,
+          "question": "Q083",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 49,
+          "question": "Q016",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 50,
+          "question": "Q040",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 51,
+          "question": "Q066",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 52,
+          "question": "Q069",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 53,
+          "question": "Q045",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 54,
+          "question": "Q068",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 55,
+          "question": "Q039",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 56,
+          "question": "Q092",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 57,
+          "question": "Q041",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 58,
+          "question": "Q087",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 59,
+          "question": "Q009",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 60,
+          "question": "Q042",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 61,
+          "question": "Q077",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 62,
+          "question": "Q060",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 63,
+          "question": "Q089",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 64,
+          "question": "Q091",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 65,
+          "question": "Q080",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 66,
+          "question": "Q038",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 67,
+          "question": "Q084",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 68,
+          "question": "Q026",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 69,
+          "question": "Q075",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 70,
+          "question": "Q074",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 71,
+          "question": "Q059",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 72,
+          "question": "Q076",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 73,
+          "question": "Q044",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 74,
+          "question": "Q017",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 75,
+          "question": "Q072",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 76,
+          "question": "Q065",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 77,
+          "question": "Q097",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 78,
+          "question": "Q090",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 79,
+          "question": "Q035",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 80,
+          "question": "Q002",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 81,
+          "question": "Q015",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 82,
+          "question": "Q019",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 83,
+          "question": "Q030",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 84,
+          "question": "Q093",
+          "decision": "invalid",
+          "matched": true
+        },
+        {
+          "step": 85,
+          "question": "Q005",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 86,
+          "question": "Q036",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 87,
+          "question": "Q078",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 88,
+          "question": "Q049",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 89,
+          "question": "Q052",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 90,
+          "question": "Q051",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 91,
+          "question": "Q062",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        },
+        {
+          "step": 92,
+          "question": "Q033",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 93,
+          "question": "Q057",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 94,
+          "question": "Q048",
+          "decision": "released",
+          "matched": true,
+          "count": 40
+        },
+        {
+          "step": 95,
+          "question": "Q004",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 96,
+          "question": "Q018",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 97,
+          "question": "Q032",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 98,
+          "question": "Q007",
+          "decision": "released",
+          "matched": true,
+          "count": 30
+        },
+        {
+          "step": 99,
+          "question": "Q006",
+          "decision": "released",
+          "matched": true,
+          "count": 10
+        },
+        {
+          "step": 100,
+          "question": "Q029",
+          "decision": "withheld",
+          "matched": true
+        },
+        {
+          "step": 101,
+          "question": "Q001",
+          "decision": "released",
+          "matched": true,
+          "count": 20
+        }
+      ]
+    }
+  ]
+}

@@ -162,7 +162,19 @@ h3 { font-weight: 605; }
 .secondary:hover, .lab-link:hover { background: #f0f6fe; border-color: var(--line); }
 :focus-visible { outline-color: #3174c9; outline-offset: 4px; }
 :is(.top, .heading, .receipt, .measured) :focus-visible { outline-color: #aad7ff; }
-footer { padding-block: 22px 32px; }
+footer { flex-wrap: wrap; gap: 4px 12px; padding-block: 22px 32px; }
+.agent-info {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.agent-info:hover, .agent-info:focus-visible { color: var(--teal); }
+@media (max-width: 680px) {
+  .agent-info { flex-basis: 100%; }
+}
 
 /* Recorded study and evidence. */
 .study-actions,

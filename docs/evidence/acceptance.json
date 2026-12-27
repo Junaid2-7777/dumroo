@@ -1,0 +1,481 @@
+{
+  "scope": "35 planned scenarios. Test IDs refer to recorded pytest cases, and report links also cover manual checks or benchmarks. These group existing checks rather than adding to the test count.",
+  "reviewed_at": "2026-12-27T23:09:05.100297+05:30",
+  "cases": [
+    {
+      "id": "I01",
+      "scenario": "Import the supplied folder, then a renamed copy with spaces",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_I01_I02_P01_stable_references_no_source_export",
+        "tests/test_workflow.py::test_i01_p01_p07_rename_restart_and_key_loss"
+      ],
+      "evidence": [
+        "reports/audit-ui.json",
+        "reports/benchmark.json",
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "I02",
+      "scenario": "A new same-layout folder with remapped IDs, changed membership, reordered rows and different counts",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_I01_I02_P01_stable_references_no_source_export",
+        "tests/test_workflow.py::test_i02_replacement_population"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "I03",
+      "scenario": "Empty file without header, missing column, duplicate header and malformed quoting",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_I03_no_partial_generation",
+        "tests/test_ingest.py::test_I03_no_partial_generation",
+        "tests/test_ingest.py::test_I03_no_partial_generation",
+        "tests/test_ingest.py::test_I03_no_partial_generation",
+        "tests/test_ingest.py::test_I03_no_partial_generation",
+        "tests/test_ingest.py::test_I03_no_partial_generation",
+        "tests/test_ingest.py::test_I03_no_partial_generation",
+        "tests/test_ingest.py::test_I03_no_partial_generation",
+        "tests/test_workflow.py::test_i03_cli_sanitized_stale_result"
+      ],
+      "evidence": [
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "I04",
+      "scenario": "Quoted comma, valid multiline text, row with two invalid fields",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_I04_I05_multiline_duplicate_and_two_errors"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "I05",
+      "scenario": "Exact duplicate versus distinct events same day",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_I04_I05_multiline_duplicate_and_two_errors"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "I06",
+      "scenario": "Missing key, identical patient doublet and conflicting patient records",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_I06_ambiguous_people_do_not_multiply_children"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "I07",
+      "scenario": "Unknown patient in a child row",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_I07_I08_unknown_person_and_blank_optional_fields"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "I08",
+      "scenario": "Blank optional stop, diagnosis reason, death date or encounter",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_I07_I08_unknown_person_and_blank_optional_fields"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "N01",
+      "scenario": "Wrong lab unit on 4548-4, blank numeric unit and a genuine text observation with no unit",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_N01_N03_N06_decimal_unit_and_type_policy",
+        "tests/test_ingest.py::test_N01_reviewed_text_markers_are_not_numeric_units"
+      ],
+      "evidence": [
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "N02",
+      "scenario": "Impossible date such as 31 April, truncated timestamp, plus an otherwise valid date-time whose UTC day differs",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_N02_all_shifted_days_and_pre_shift_age",
+        "tests/test_ingest.py::test_N02_overflow_cannot_publish"
+      ],
+      "evidence": [
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "N03",
+      "scenario": "g/dL against g/L on compatible observations, unreviewed body-area normalization and ambiguous enzyme variants",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_N01_N03_N06_decimal_unit_and_type_policy"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "N04",
+      "scenario": "Case variants, bracketed brands, salt forms, combination with slash and strength in MG/ML",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_N04_N05_mapped_ingredients_and_uncertain_start"
+      ],
+      "evidence": [
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "N05",
+      "scenario": "Unseen generic description with clear ingredient, conflicting name and code, unresolved start of an earlier metformin row",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_N04_N05_mapped_ingredients_and_uncertain_start"
+      ],
+      "evidence": [
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "N06",
+      "scenario": "Nonfinite, unparseable and overprecision numeric values, plus text that looks numeric",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_N01_N03_N06_decimal_unit_and_type_policy"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "C01",
+      "scenario": "First start one day before birthday, on birthday, then one day after",
+      "exercised": true,
+      "tests": [
+        "tests/test_semantics.py::test_C01_eighteenth_birthday"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "C02",
+      "scenario": "First start at age 17 and refill at 20, then reverse row order",
+      "exercised": true,
+      "tests": [
+        "tests/test_semantics.py::test_C02_first_ever_before_age_filter_even_if_refill_appears_first"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "C03",
+      "scenario": "Diagnosis occurs after the qualifying lab, or has an earlier STOP",
+      "exercised": true,
+      "tests": [
+        "tests/test_semantics.py::test_C03_diagnosis_on_any_day_but_only_exact_code"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "C04",
+      "scenario": "Value exactly 5.7, just below, just above and a subsequent lower value",
+      "exercised": true,
+      "tests": [
+        "tests/test_semantics.py::test_C04_threshold_and_existential_lab"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "C05",
+      "scenario": "Same day later hour, next calendar day, earlier day",
+      "exercised": true,
+      "tests": [
+        "tests/test_semantics.py::test_C05_calendar_as_written_and_bounded_window"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "C06",
+      "scenario": "Multiple conditions, prescriptions and labs for one person",
+      "exercised": true,
+      "tests": [
+        "tests/test_semantics.py::test_C06_join_multiplicity"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "C07",
+      "scenario": "Move the only qualifying lab from next day to start day",
+      "exercised": true,
+      "tests": [
+        "tests/test_semantics.py::test_C07_moving_only_qualifying_lab_changes_membership",
+        "tests/test_semantics.py::test_C07_equal_totals_do_not_prove_equal_membership"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "C08",
+      "scenario": "Shuffle source order and inject exact repeats",
+      "exercised": true,
+      "tests": [
+        "tests/test_semantics.py::test_C08_shuffle_and_exact_duplicates"
+      ],
+      "evidence": [
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "C09",
+      "scenario": "Shift dates consistently on all four inputs after preserving calendar-age evidence",
+      "exercised": true,
+      "tests": [
+        "tests/test_semantics.py::test_C09_shift_dates_preserves_membership_and_intervals"
+      ],
+      "evidence": [
+        "reports/benchmark.json",
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "P01",
+      "scenario": "Patient and encounter IDs in different domains, repeat import with the same local secret",
+      "exercised": true,
+      "tests": [
+        "tests/test_ingest.py::test_I01_I02_P01_stable_references_no_source_export",
+        "tests/test_privacy.py::test_p01_separate_domains_and_secrets",
+        "tests/test_workflow.py::test_i01_p01_p07_rename_restart_and_key_loss"
+      ],
+      "evidence": [
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "P02",
+      "scenario": "Count groups of 0, 1, 9, 10 and 11 in separate sufficiently large derived universes",
+      "exercised": true,
+      "tests": [
+        "tests/test_privacy.py::test_p02_boundaries",
+        "tests/test_privacy.py::test_p02_boundaries",
+        "tests/test_privacy.py::test_p02_boundaries",
+        "tests/test_privacy.py::test_p02_boundaries",
+        "tests/test_privacy.py::test_p02_boundaries",
+        "tests/test_privacy.py::test_p02_boundaries",
+        "tests/test_privacy.py::test_p02_boundaries",
+        "tests/test_privacy.py::test_p02_boundaries",
+        "tests/test_privacy.py::test_p02_boundaries"
+      ],
+      "evidence": [
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "P03",
+      "scenario": "Identifying predicate, free SQL, name filter, query body with unknown fields or an unsupported unit",
+      "exercised": true,
+      "tests": [
+        "tests/test_api.py::test_p03_reject_unsafe_language_before_evaluation"
+      ],
+      "evidence": [
+        "reports/demo.json",
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "P04",
+      "scenario": "Broad group, nested group and useful permitted split from the 40-person exercise",
+      "exercised": true,
+      "tests": [
+        "tests/test_api.py::test_p04_p07_repeat_alternate_session_and_demo",
+        "tests/test_privacy.py::test_p04_refusal_does_not_change_history"
+      ],
+      "evidence": [
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "reports/demo.json",
+        "reports/tests.json"
+      ]
+    },
+    {
+      "id": "P05",
+      "scenario": "Eighty-person three-question case",
+      "exercised": true,
+      "tests": [
+        "tests/test_history_demo.py::test_compare_to_real_separate_histories",
+        "tests/test_history_demo.py::test_demo_does_not_touch_real_ledger",
+        "tests/test_privacy.py::test_p05_pairwise_is_insufficient"
+      ],
+      "evidence": [
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "reports/history-test.json",
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "P06",
+      "scenario": "Two sessions simultaneously request individually legal but jointly unsafe counts",
+      "exercised": true,
+      "tests": [
+        "tests/test_privacy.py::test_p06_concurrent_independent_connections",
+        "tests/test_privacy.py::test_p06_concurrent_processes_share_the_committed_history",
+        "tests/test_privacy.py::test_p06_concurrent_overlapping_enrollments_have_one_winner",
+        "tests/test_privacy.py::test_p06_busy_writer_can_retry_without_losing_prior_releases"
+      ],
+      "evidence": [
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "P07",
+      "scenario": "Repeat, reorder predicates, refresh browser, rename source path, reimport, simulate failed commit",
+      "exercised": true,
+      "tests": [
+        "tests/test_api.py::test_p04_p07_repeat_alternate_session_and_demo",
+        "tests/test_privacy.py::test_p07_failed_commit_rolls_back",
+        "tests/test_privacy.py::test_p07_missing_damaged_overlapping_and_wrong_key",
+        "tests/test_privacy.py::test_p07_loss_of_partition_and_all_its_index_entries",
+        "tests/test_privacy.py::test_p07_loss_of_partition_and_all_its_index_entries",
+        "tests/test_privacy.py::test_p07_restoring_only_an_earlier_authentic_partition_fails",
+        "tests/test_privacy.py::test_p07_live_handles_revalidate_workspace",
+        "tests/test_privacy.py::test_p07_live_handles_revalidate_workspace",
+        "tests/test_privacy.py::test_p07_live_handles_revalidate_workspace",
+        "tests/test_privacy.py::test_p07_live_handles_revalidate_workspace",
+        "tests/test_privacy.py::test_p07_live_handles_revalidate_workspace",
+        "tests/test_privacy.py::test_p07_live_handles_revalidate_workspace",
+        "tests/test_privacy.py::test_p07_legacy_upgrade_keeps_decisions_and_is_transactional",
+        "tests/test_privacy.py::test_p07_new_registry_never_falls_back_to_legacy_binding",
+        "tests/test_privacy.py::test_p07_legacy_upgrade_rejects_corruption_without_sealing_it",
+        "tests/test_privacy.py::test_p07_failed_seal_rolls_back_prior_writes_and_allows_retry",
+        "tests/test_privacy.py::test_p07_failed_seal_rolls_back_prior_writes_and_allows_retry",
+        "tests/test_privacy.py::test_p07_complete_rollback_requires_an_external_trust_anchor",
+        "tests/test_workflow.py::test_i01_p01_p07_rename_restart_and_key_loss"
+      ],
+      "evidence": [
+        "reports/benchmark.json",
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "P08",
+      "scenario": "Review all outputs including server logs, errors, docs examples, charts, headers, reports, temporary files and recording",
+      "exercised": true,
+      "tests": [
+        "tests/test_api.py::test_p08_no_export_or_cross_site",
+        "tests/test_api.py::test_p08_sanitized_unavailable"
+      ],
+      "evidence": [
+        "reports/audit-ui.json",
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "reports/film.json",
+        "reports/proposal.json",
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "P09",
+      "scenario": "Test diagnosis-only, lab-only, drug-only, compound, unsupported and second research questions",
+      "exercised": true,
+      "tests": [
+        "tests/test_api.py::test_p09_all_predicates_same_gate"
+      ],
+      "evidence": [
+        "reports/browser.json",
+        "reports/browser-edge.json",
+        "reports/interval-ui.json",
+        "reports/tests.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "P10",
+      "scenario": "Compare two prespecified useful-question orders on separate isolated test fixtures",
+      "exercised": true,
+      "tests": [],
+      "evidence": [
+        "reports/benchmark.json"
+      ]
+    },
+    {
+      "id": "R01",
+      "scenario": "Clean checkout, new environment, separate permitted data folder, no network during run",
+      "exercised": true,
+      "tests": [],
+      "evidence": [
+        "reports/benchmark.json",
+        "reports/browser-edge.json",
+        "docs/evidence/validation-history.json"
+      ]
+    },
+    {
+      "id": "R02",
+      "scenario": "Simulate the live round with a new comparator or time window",
+      "exercised": true,
+      "tests": [
+        "tests/test_interval.py::test_interval_boundary_and_release_history"
+      ],
+      "evidence": [
+        "reports/interval-ui.json",
+        "reports/rehearsal.json",
+        "reports/tests.json"
+      ]
+    }
+  ],
+  "dependency_warnings": [
+    "FastAPI dependency uses deprecated OpenTelemetry logs module",
+    "Starlette TestClient uses pinned HTTPX, with a dependency warning recommending httpx2"
+  ],
+  "interval_rehearsal": {
+    "started": "2026-12-27T20:40:30.4187227+05:30",
+    "completed": "2026-12-27T20:41:14.5085951+05:30",
+    "elapsed_seconds": 44.09,
+    "change": "Support inclusive minimum follow-up days, exercise days 29/30/90/91 and withholding. Local edit and focused tests only. Separate live browser verification followed."
+  }
+}

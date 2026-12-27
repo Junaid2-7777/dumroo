@@ -11,6 +11,7 @@ from pathlib import Path
 
 from secondquery.api import PUBLIC_ASSETS
 from secondquery.query import LABS
+from tools.project_info import encode_info
 
 
 def read(name):
@@ -122,6 +123,7 @@ def build(output):
             Path("hosted") / name
         ).read_bytes()
     files["static/app.js"] = adapter().encode()
+    files["info.json"] = encode_info()
     files["static/evidence.js"] = (
         "const evidence = " + json.dumps(approved(), allow_nan=False) + ";\n"
     ).encode()
