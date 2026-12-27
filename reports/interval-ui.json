@@ -1,0 +1,253 @@
+{
+  "scope": "Local interval-control regression only, native Python + Playwright Chrome, live Uvicorn on temporary loopback sockets. No production or existing workspace access.",
+  "attempts": [
+    {
+      "started": "2026-12-27T15:14:01.471183+00:00",
+      "passed": true,
+      "python": "3.14.7",
+      "method": "Disposable source-derived test_interval.py boundary fixture, measurements on days 29, 30, 90 and 91. Independent histories per viewport allow different first releases. Durations from automated button click to matching result DOM include HTTP and browser automation. HTTP duration from Resource Timing. No raw or suppressed answers logged.",
+      "events": [
+        {
+          "test": "desktop baseline preset",
+          "passed": true
+        },
+        {
+          "test": "desktop timing controls",
+          "passed": true
+        },
+        {
+          "test": "desktop rejects max < 30 before network and focuses upper bound",
+          "passed": true,
+          "click_to_validation_ms": 68.19
+        },
+        {
+          "test": "desktop rejects max < 90 before network and focuses upper bound",
+          "passed": true,
+          "click_to_validation_ms": 63.1
+        },
+        {
+          "test": "desktop min 30 days, max 90 days",
+          "passed": true,
+          "status": "released",
+          "released_count": 10,
+          "samples": 6,
+          "click_to_result_ms": [
+            365.25,
+            51.01,
+            50.47,
+            51.72,
+            53.7,
+            48.15
+          ],
+          "http_ms": [
+            24.7,
+            20.5,
+            19.6,
+            20.2,
+            19.1,
+            18.3
+          ],
+          "median_click_to_result_ms": 51.36,
+          "median_http_ms": 19.9
+        },
+        {
+          "test": "desktop min 30 days, max 89 days",
+          "passed": true,
+          "status": "withheld",
+          "samples": 1,
+          "click_to_result_ms": [
+            43.74
+          ],
+          "http_ms": [
+            16.6
+          ],
+          "median_click_to_result_ms": 43.74,
+          "median_http_ms": 16.6
+        },
+        {
+          "test": "desktop min 30 days unbounded",
+          "passed": true,
+          "status": "withheld",
+          "samples": 6,
+          "click_to_result_ms": [
+            38.14,
+            50.89,
+            49.03,
+            46.94,
+            45.23,
+            47.1
+          ],
+          "http_ms": [
+            15.4,
+            19.4,
+            17.8,
+            16.2,
+            16.6,
+            18
+          ],
+          "median_click_to_result_ms": 47.02,
+          "median_http_ms": 17.2
+        },
+        {
+          "test": "desktop min 90 days unbounded",
+          "passed": true,
+          "status": "withheld",
+          "samples": 1,
+          "click_to_result_ms": [
+            48.71
+          ],
+          "http_ms": [
+            19.2
+          ],
+          "median_click_to_result_ms": 48.71,
+          "median_http_ms": 19.2
+        },
+        {
+          "test": "desktop reset restores preset, clears both bounds",
+          "passed": true,
+          "status": "released",
+          "released_count": 20,
+          "samples": 1,
+          "click_to_result_ms": [
+            49.88
+          ],
+          "http_ms": [
+            19.5
+          ],
+          "median_click_to_result_ms": 49.88,
+          "median_http_ms": 19.5
+        },
+        {
+          "test": "desktop loopback requests and clean browser",
+          "passed": true,
+          "study_posts": 16,
+          "browser_errors": []
+        },
+        {
+          "test": "mobile baseline preset",
+          "passed": true
+        },
+        {
+          "test": "mobile timing controls",
+          "passed": true
+        },
+        {
+          "test": "mobile rejects max < 30 before network and focuses upper bound",
+          "passed": true,
+          "click_to_validation_ms": 30.52
+        },
+        {
+          "test": "mobile rejects max < 90 before network and focuses upper bound",
+          "passed": true,
+          "click_to_validation_ms": 26.23
+        },
+        {
+          "test": "mobile min 90 days unbounded",
+          "passed": true,
+          "status": "released",
+          "released_count": 10,
+          "samples": 6,
+          "click_to_result_ms": [
+            52.67,
+            43.61,
+            43.83,
+            45.64,
+            52.83,
+            52.22
+          ],
+          "http_ms": [
+            26.1,
+            16.2,
+            15.4,
+            15.8,
+            19.6,
+            17.7
+          ],
+          "median_click_to_result_ms": 48.93,
+          "median_http_ms": 16.95
+        },
+        {
+          "test": "mobile min 90 days, max 90 days",
+          "passed": true,
+          "status": "withheld",
+          "samples": 1,
+          "click_to_result_ms": [
+            45.38
+          ],
+          "http_ms": [
+            14.8
+          ],
+          "median_click_to_result_ms": 45.38,
+          "median_http_ms": 14.8
+        },
+        {
+          "test": "mobile min 90 days, max 91 days",
+          "passed": true,
+          "status": "released",
+          "released_count": 10,
+          "samples": 1,
+          "click_to_result_ms": [
+            48.85
+          ],
+          "http_ms": [
+            16.4
+          ],
+          "median_click_to_result_ms": 48.85,
+          "median_http_ms": 16.4
+        },
+        {
+          "test": "mobile min 30 days, max 90 days",
+          "passed": true,
+          "status": "withheld",
+          "samples": 6,
+          "click_to_result_ms": [
+            47.32,
+            46.69,
+            46.34,
+            41.96,
+            41.12,
+            42.39
+          ],
+          "http_ms": [
+            17.4,
+            17.3,
+            17.1,
+            14.4,
+            14.7,
+            14.4
+          ],
+          "median_click_to_result_ms": 44.37,
+          "median_http_ms": 15.9
+        },
+        {
+          "test": "mobile reset restores preset, clears both bounds",
+          "passed": true,
+          "status": "released",
+          "released_count": 20,
+          "samples": 1,
+          "click_to_result_ms": [
+            41.68
+          ],
+          "http_ms": [
+            16.9
+          ],
+          "median_click_to_result_ms": 41.68,
+          "median_http_ms": 16.9
+        },
+        {
+          "test": "mobile loopback requests and clean browser",
+          "passed": true,
+          "study_posts": 16,
+          "browser_errors": []
+        },
+        {
+          "test": "Disposable servers stopped and temporary state removed",
+          "passed": true
+        }
+      ],
+      "browser": "159.0.8154.113",
+      "finished": "2026-12-27T15:14:06.863066+00:00",
+      "seconds": 5.392
+    }
+  ]
+}

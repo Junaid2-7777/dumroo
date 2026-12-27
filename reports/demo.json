@@ -1,0 +1,42 @@
+{
+  "steps": [
+    {
+      "status": "released",
+      "count": 20,
+      "definition": "Diabetes at any time \u00b7 First metformin start at age 18+ \u00b7 HbA1c > 5.7 % on a later day",
+      "receipt": "SQ-78F09868"
+    },
+    {
+      "status": "withheld"
+    },
+    {
+      "status": "released",
+      "count": 10,
+      "definition": "Diabetes at any time \u00b7 First metformin start at age 18+ \u00b7 HbA1c > 7 % on a later day",
+      "receipt": "SQ-84C84C9D"
+    }
+  ],
+  "faults": [
+    {
+      "label": "Wrong lab unit",
+      "passed": true,
+      "detail": "A result in mg/dL was rejected because HbA1c requires percent."
+    },
+    {
+      "label": "Impossible date",
+      "passed": true,
+      "detail": "31 April was rejected before comparing calendar days."
+    },
+    {
+      "label": "Unknown patient",
+      "passed": true,
+      "detail": "An observation without a matching patient was rejected."
+    },
+    {
+      "label": "Identifying request",
+      "passed": true,
+      "detail": "The query language refused a patient identifier."
+    }
+  ],
+  "verified": true
+}

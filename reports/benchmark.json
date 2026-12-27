@@ -1,0 +1,1229 @@
+{
+  "schema": "secondquery-benchmark-v1",
+  "development": [
+    {
+      "start": "2026-12-27T14:57:55.329650+00:00",
+      "command": "Pinned Python prepare + Study.count(OFFICIAL), temporary fresh shifted study",
+      "python": "3.14.7",
+      "status": "failed",
+      "exception": "InvalidInputException",
+      "location": [
+        "<stdin>:16",
+        "study.py:128",
+        "ingest.py:392"
+      ],
+      "seconds": 0.27957,
+      "finding": "NumPy absent from the in-progress environment. DuckDB failed while registering the importer function."
+    },
+    {
+      "start": "2026-12-27T14:58:11.583940+00:00",
+      "command": "Pinned Python prepare + Study.count(OFFICIAL), temporary fresh shifted derived study",
+      "python": "3.14.7",
+      "status": "failed",
+      "exception": "InvalidInputException",
+      "location": [
+        "<stdin>:16",
+        "study.py:128",
+        "ingest.py:392"
+      ],
+      "seconds": 0.06615,
+      "finding": "NumPy absent from the in-progress environment. DuckDB failed while registering the importer function."
+    },
+    {
+      "start": "2026-12-27T14:58:21.803055+00:00",
+      "command": "Native Python prepare + Study.count(OFFICIAL), temporary fresh shifted study",
+      "python": "3.14.7",
+      "status": "passed",
+      "report": {
+        "reference": {
+          "same_members": true,
+          "same_index_dates": true
+        },
+        "input_sha256": "ae79661d8d7b0d764326437975d5dfbae2eed33c93c1e58db40c14739bd2199d",
+        "balanced": true,
+        "store_bytes": 52965376,
+        "seconds": {
+          "preflight": 0.246622,
+          "ingest": 18.386331,
+          "reference": 3.625693,
+          "finalize": 0.288304,
+          "total": 22.546951
+        }
+      },
+      "answer": {
+        "status": "released",
+        "count": 66,
+        "definition": "Diabetes at any time \u00b7 First metformin start at age 18+ \u00b7 HbA1c > 5.7 % on a later day",
+        "receipt": "SQ-78F09868"
+      },
+      "count_seconds": 0.038722,
+      "seconds": 22.61593,
+      "finding": "Native Python succeeded. Confirmed missing dependency before retry in locked environment."
+    },
+    {
+      "at": "2026-12-27T15:01:40.516309+00:00",
+      "command": "python -m ruff format tools/benchmark.py",
+      "seconds": 0.19552,
+      "exit": 0,
+      "summary": "1 file reformatted\n"
+    },
+    {
+      "at": "2026-12-27T15:01:40.712402+00:00",
+      "command": "python -m ruff check tools/benchmark.py",
+      "seconds": 0.12313,
+      "exit": 0,
+      "summary": "All checks passed!\n"
+    },
+    {
+      "probe": "DuckDB Python scalar callback loop over integer range",
+      "started_utc": "2026-12-27T15:03:21.283320+00:00",
+      "python": "3.14.7",
+      "duckdb": "1.5.6",
+      "virtualenv": true,
+      "available": {
+        "numpy": true,
+        "pandas": false,
+        "pyarrow": false,
+        "polars": false,
+        "torch": false,
+        "tensorflow": false
+      },
+      "runs": [
+        {
+          "calls": 1,
+          "seconds": 0.007918,
+          "other_io": 78
+        },
+        {
+          "calls": 1000,
+          "seconds": 1.000919,
+          "other_io": 24000
+        },
+        {
+          "calls": 10000,
+          "seconds": 8.70723,
+          "other_io": 240000
+        }
+      ]
+    },
+    {
+      "probe": "DuckDB Python scalar callback loop over integer range",
+      "started_utc": "2026-12-27T15:03:31.373958+00:00",
+      "python": "3.14.7",
+      "duckdb": "1.5.6",
+      "virtualenv": false,
+      "available": {
+        "numpy": true,
+        "pandas": true,
+        "pyarrow": true,
+        "polars": false,
+        "torch": false,
+        "tensorflow": false
+      },
+      "runs": [
+        {
+          "calls": 1,
+          "seconds": 0.563665,
+          "other_io": 5125
+        },
+        {
+          "calls": 1000,
+          "seconds": 0.001593,
+          "other_io": 0
+        },
+        {
+          "calls": 10000,
+          "seconds": 0.008045,
+          "other_io": 0
+        }
+      ]
+    },
+    {
+      "probe": "DuckDB Python scalar callback loop over integer range",
+      "started_utc": "2026-12-27T15:03:54.835863+00:00",
+      "python": "3.14.7",
+      "duckdb": "1.5.6",
+      "virtualenv": true,
+      "available": {
+        "numpy": true,
+        "pandas": false,
+        "pyarrow": false,
+        "polars": false,
+        "torch": false,
+        "tensorflow": false
+      },
+      "runs": [
+        {
+          "calls": 1,
+          "seconds": 0.006005,
+          "other_io": 78
+        },
+        {
+          "calls": 100,
+          "seconds": 0.103684,
+          "other_io": 2400
+        }
+      ],
+      "imports": [
+        [
+          "pandas",
+          202
+        ],
+        [
+          "decimal",
+          1
+        ],
+        [
+          "_decimal",
+          1
+        ],
+        [
+          "uuid",
+          1
+        ],
+        [
+          "_uuid",
+          1
+        ]
+      ]
+    },
+    {
+      "at": "2026-12-27T15:04:54.985340+00:00",
+      "finding": "A Python scalar callback probe with 101 rows attempted to import pandas twice per row in the environment missing pandas. Native Python with pandas 3.0.6 was much faster."
+    },
+    {
+      "at": "2026-12-27T15:05:28.548873+00:00",
+      "command": "python -m ruff format tools/benchmark.py",
+      "seconds": 0.11262,
+      "exit": 0,
+      "summary": "1 file left unchanged\n"
+    },
+    {
+      "at": "2026-12-27T15:05:28.662244+00:00",
+      "command": "python -m ruff check tools/benchmark.py",
+      "seconds": 0.11397,
+      "exit": 0,
+      "summary": "All checks passed!\n"
+    },
+    {
+      "at": "2026-12-27T15:07:35.010651+00:00",
+      "activity": "Read-only metadata check of interrupted workspace. No content or path in this report.",
+      "files_or_directories": 5
+    },
+    {
+      "at": "2026-12-27T15:07:35.010663+00:00",
+      "command": "python -m ruff format tools/benchmark.py",
+      "seconds": 0.12253,
+      "exit": 0,
+      "summary": "1 file reformatted\n"
+    },
+    {
+      "at": "2026-12-27T15:07:35.134038+00:00",
+      "command": "python -m ruff check tools/benchmark.py",
+      "seconds": 0.11693,
+      "exit": 0,
+      "summary": "All checks passed!\n"
+    },
+    {
+      "at": "2026-12-27T15:08:32.079337+00:00",
+      "activity": "Benchmark methodology references and output path review",
+      "all_references_resolve": true,
+      "links": 5,
+      "doc_sha256": "ddfe8d5d8560892e6766f17229051d349a695f40a25d405961c740160a14fc8c",
+      "report_without_local_paths": true
+    }
+  ],
+  "attempts": [
+    {
+      "started_utc": "2026-12-27T15:01:45.573+00:00",
+      "stage": "fresh",
+      "status": "interrupted",
+      "command": "python -m tools.benchmark --data <input> --output <report>",
+      "protocol": {
+        "api": "FastAPI TestClient, serial POST /api/count, nearest rank",
+        "warmups": 5,
+        "timed_calls": 50,
+        "orders": {
+          "thresholds_first": [
+            "official",
+            "above_6",
+            "above_7",
+            "above_8",
+            "within_90_days"
+          ],
+          "time_first": [
+            "official",
+            "within_90_days",
+            "above_6",
+            "above_7",
+            "above_8"
+          ]
+        },
+        "key": "fresh random key, retained across three imports"
+      },
+      "environment": {
+        "python": "3.14.7",
+        "virtualenv": true,
+        "packages": {
+          "duckdb": "1.5.6",
+          "numpy": "2.5.4",
+          "psutil": "7.2.2",
+          "fastapi": "0.143.0",
+          "pydantic": "2.14.1",
+          "starlette": "1.11.2",
+          "httpx": "0.28.1",
+          "anyio": "4.16.0"
+        },
+        "os": [
+          "Windows",
+          "11",
+          "10.0.26300",
+          "AMD64"
+        ],
+        "cpu": "AMD Ryzen 9 5900HX with Radeon Graphics",
+        "cores": 8,
+        "logical_processors": 16,
+        "ram_bytes": 16477028352,
+        "policy": "partition-v1",
+        "minimum": 10,
+        "sha256": {
+          "benchmark.py": "a4e0fc7415290acd6faebb4bd29a7e62cd6da48dbb75e7f1a987075e361fd15c",
+          "requirements-dev.txt": "93d5f5cddd2b0e9fa4cf5cef933c3f363bf9c89c4d96d3c566eed9af9ebbc375",
+          "requirements.txt": "395196f736c2b66dd8347d0ce94a969b4bf2695c51d585fb100ea5e801f6d016",
+          "__init__.py": "800259a3e40c943419b1b3e615063d9d1a05070fb2fcb62433ec0c8cdbdb71b9",
+          "__main__.py": "1e2174dcdd22c487d851d1957aa465a5234d76fbf7a4ef318d9d0301fd999085",
+          "api.py": "00c9021485a9d5fc9eafb03af0c0b4f9e0aa7781622e19219331ab0689ddb27d",
+          "fixtures.py": "276e3e003b6d9a3e0519fd3780105e9afc36f3f7dcd8d8be81d13eb23846fbcf",
+          "ingest.py": "fad1b606c46526db097032d647ec0e475c760243e1249663fec48ec24667c58a",
+          "ledger.py": "293d0b61e1c0f46e3f6287a8f800eaa5d03c50c53ed01c8e9b51044dcd49770a",
+          "normalize.py": "290fd2c8f51c1016f9fa898ccc170bc4e54c6d88a5c1eece5a811e15075133ba",
+          "query.py": "31d44926da494b5adf2d7a91b251b638a806e78d416470c1abab13cc020f56c2",
+          "reference.py": "c80b4da3b3009630e48a8b080b1060b3fc682b1005384827ff96d517981e2a80",
+          "study.py": "279b9c5a9138d95131d92816295fc12dda0c6bb4a59b15e2d12a6b122aac78b6"
+        },
+        "paid_services": 0
+      },
+      "input_bytes": 340933852,
+      "imports": [
+        {
+          "scenario": "fresh",
+          "shifted": true,
+          "resources": {}
+        }
+      ],
+      "recorded_utc": "2026-12-27T15:04:54.985288+00:00",
+      "reason": "Stopped slow preparation during the first import after reproducing repeated optional import overhead. No completed timing.",
+      "scratch_removed": false,
+      "cleanup": "Interrupted workspace retained privately for inspection."
+    },
+    {
+      "started_utc": "2026-12-27T15:05:29.395+00:00",
+      "stage": "complete",
+      "status": "passed",
+      "command": "python -m tools.benchmark --data <input> --output <report>",
+      "protocol": {
+        "api": "FastAPI TestClient, serial POST /api/count, nearest rank",
+        "warmups": 5,
+        "timed_calls": 50,
+        "orders": {
+          "thresholds_first": [
+            "official",
+            "above_6",
+            "above_7",
+            "above_8",
+            "within_90_days"
+          ],
+          "time_first": [
+            "official",
+            "within_90_days",
+            "above_6",
+            "above_7",
+            "above_8"
+          ]
+        },
+        "key": "fresh random key, retained across three imports"
+      },
+      "environment": {
+        "python": "3.14.7",
+        "virtualenv": false,
+        "packages": {
+          "duckdb": "1.5.6",
+          "numpy": "2.5.4",
+          "pandas": "3.0.6",
+          "psutil": "7.2.2",
+          "fastapi": "0.143.0",
+          "pydantic": "2.14.1",
+          "starlette": "1.8.0",
+          "httpx": "0.28.1",
+          "anyio": "4.15.1"
+        },
+        "os": [
+          "Windows",
+          "11",
+          "10.0.26300",
+          "AMD64"
+        ],
+        "cpu": "AMD Ryzen 9 5900HX with Radeon Graphics",
+        "cores": 8,
+        "logical_processors": 16,
+        "ram_bytes": 16477028352,
+        "policy": "partition-v1",
+        "minimum": 10,
+        "sha256": {
+          "benchmark.py": "d97c560965bd46784803a62bc605bd93ec5badd78707be4759f3e419a1cd606f",
+          "requirements-dev.txt": "e1326604cf1cad1a0532067dade54de74e881a18f3cf47e3821e513b8140a9d1",
+          "requirements.txt": "5db15f53f608d3142751d7f3d5632806bc4cd900bfa06212630e27b60768cb5c",
+          "__init__.py": "800259a3e40c943419b1b3e615063d9d1a05070fb2fcb62433ec0c8cdbdb71b9",
+          "__main__.py": "1e2174dcdd22c487d851d1957aa465a5234d76fbf7a4ef318d9d0301fd999085",
+          "api.py": "00c9021485a9d5fc9eafb03af0c0b4f9e0aa7781622e19219331ab0689ddb27d",
+          "fixtures.py": "276e3e003b6d9a3e0519fd3780105e9afc36f3f7dcd8d8be81d13eb23846fbcf",
+          "ingest.py": "fad1b606c46526db097032d647ec0e475c760243e1249663fec48ec24667c58a",
+          "ledger.py": "293d0b61e1c0f46e3f6287a8f800eaa5d03c50c53ed01c8e9b51044dcd49770a",
+          "normalize.py": "290fd2c8f51c1016f9fa898ccc170bc4e54c6d88a5c1eece5a811e15075133ba",
+          "query.py": "31d44926da494b5adf2d7a91b251b638a806e78d416470c1abab13cc020f56c2",
+          "reference.py": "c80b4da3b3009630e48a8b080b1060b3fc682b1005384827ff96d517981e2a80",
+          "study.py": "279b9c5a9138d95131d92816295fc12dda0c6bb4a59b15e2d12a6b122aac78b6"
+        },
+        "paid_services": 0
+      },
+      "input_bytes": 340933852,
+      "imports": [
+        {
+          "scenario": "fresh",
+          "shifted": true,
+          "resources": {
+            "interval_ms": 50,
+            "samples": 407,
+            "sampled_rss_bytes": 1642196992,
+            "sampled_disk_bytes": 57793833,
+            "final_disk_bytes": 53987932
+          },
+          "prepare_s": 23.951984,
+          "phases_s": {
+            "preflight": 0.212961,
+            "ingest": 19.353318,
+            "reference": 4.092534,
+            "finalize": 0.275171,
+            "total": 23.933985
+          },
+          "by_file_s": {
+            "patients": 0.58663,
+            "conditions": 0.406827,
+            "medications": 4.818954,
+            "observations": 13.179493
+          },
+          "reference": {
+            "same_members": true,
+            "same_index_dates": true
+          },
+          "source_sha256": "ae79661d8d7b0d764326437975d5dfbae2eed33c93c1e58db40c14739bd2199d",
+          "store_bytes": 52703232,
+          "threads": 4,
+          "first_count_ms": 37.0116,
+          "rows": {
+            "patients": {
+              "input": 3539,
+              "retained": 3539,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 3539
+            },
+            "conditions": {
+              "input": 35874,
+              "retained": 35874,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 35874
+            },
+            "medications": {
+              "input": 371210,
+              "retained": 371210,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 423290
+            },
+            "observations": {
+              "input": 1480409,
+              "retained": 1464490,
+              "removed": 1249,
+              "rejected": 14670,
+              "facts": 1464490
+            }
+          },
+          "api": {
+            "official": {
+              "warmup_ms": [
+                30.1641,
+                27.2762,
+                26.8111,
+                26.4155,
+                25.6746
+              ],
+              "timed_ms": [
+                25.5368,
+                27.2566,
+                26.0405,
+                25.6272,
+                26.3847,
+                25.94,
+                25.2819,
+                25.7922,
+                25.3148,
+                25.2041,
+                24.19,
+                24.6446,
+                22.9734,
+                25.9697,
+                25.046,
+                26.4155,
+                24.6358,
+                24.4978,
+                23.3921,
+                24.8524,
+                24.7424,
+                24.666,
+                23.7616,
+                24.8389,
+                26.537,
+                25.5133,
+                24.6182,
+                24.2634,
+                24.5811,
+                23.0732,
+                25.5517,
+                24.8922,
+                24.4043,
+                23.9173,
+                23.886,
+                24.7426,
+                25.332,
+                24.7376,
+                25.2738,
+                24.6962,
+                23.8887,
+                25.711,
+                24.2714,
+                24.7484,
+                24.0716,
+                24.6761,
+                23.458,
+                25.7131,
+                25.3962,
+                25.1247
+              ],
+              "p50_ms": 24.7484,
+              "p95_ms": 26.4155,
+              "valid_responses": 55
+            },
+            "diagnosis": {
+              "warmup_ms": [
+                10.8755,
+                6.599,
+                5.3669,
+                5.0092,
+                5.4699
+              ],
+              "timed_ms": [
+                5.7412,
+                5.2446,
+                5.9382,
+                5.2469,
+                5.3052,
+                5.5415,
+                4.9214,
+                7.2853,
+                5.5168,
+                5.2859,
+                5.4284,
+                5.5732,
+                5.3074,
+                5.6533,
+                5.1488,
+                4.944,
+                5.3643,
+                5.2115,
+                4.9897,
+                5.2427,
+                5.0877,
+                5.1586,
+                4.9907,
+                5.3242,
+                5.2972,
+                5.0472,
+                5.1547,
+                5.122,
+                5.1615,
+                7.3958,
+                5.6134,
+                5.3901,
+                5.3424,
+                5.2878,
+                5.6076,
+                5.3227,
+                5.0813,
+                5.3408,
+                5.5566,
+                5.3366,
+                5.1771,
+                5.4793,
+                5.0615,
+                5.1686,
+                5.1299,
+                5.1424,
+                5.4652,
+                5.2164,
+                4.9876,
+                4.9962
+              ],
+              "p50_ms": 5.2859,
+              "p95_ms": 5.9382,
+              "valid_responses": 55
+            }
+          }
+        },
+        {
+          "scenario": "renamed",
+          "shifted": true,
+          "resources": {
+            "interval_ms": 50,
+            "samples": 356,
+            "sampled_rss_bytes": 1670447104,
+            "sampled_disk_bytes": 112568416,
+            "final_disk_bytes": 54250077
+          },
+          "prepare_s": 22.421962,
+          "phases_s": {
+            "preflight": 0.202572,
+            "ingest": 18.105254,
+            "reference": 3.765872,
+            "finalize": 0.328066,
+            "total": 22.401764
+          },
+          "by_file_s": {
+            "patients": 0.106433,
+            "conditions": 0.307133,
+            "medications": 5.305579,
+            "observations": 12.180735
+          },
+          "reference": {
+            "same_members": true,
+            "same_index_dates": true
+          },
+          "source_sha256": "ae79661d8d7b0d764326437975d5dfbae2eed33c93c1e58db40c14739bd2199d",
+          "store_bytes": 52965376,
+          "threads": 4,
+          "first_count_ms": 30.9606,
+          "rows": {
+            "patients": {
+              "input": 3539,
+              "retained": 3539,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 3539
+            },
+            "conditions": {
+              "input": 35874,
+              "retained": 35874,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 35874
+            },
+            "medications": {
+              "input": 371210,
+              "retained": 371210,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 423290
+            },
+            "observations": {
+              "input": 1480409,
+              "retained": 1464490,
+              "removed": 1249,
+              "rejected": 14670,
+              "facts": 1464490
+            }
+          },
+          "same_as_fresh": {
+            "receipt": true,
+            "membership": true,
+            "history_file": true,
+            "source": true,
+            "row_audit": true
+          }
+        },
+        {
+          "scenario": "unshifted",
+          "shifted": false,
+          "resources": {
+            "interval_ms": 50,
+            "samples": 360,
+            "sampled_rss_bytes": 1687404544,
+            "sampled_disk_bytes": 112571447,
+            "final_disk_bytes": 54512223
+          },
+          "prepare_s": 22.578046,
+          "phases_s": {
+            "preflight": 0.203979,
+            "ingest": 17.949642,
+            "reference": 4.040965,
+            "finalize": 0.354977,
+            "total": 22.549565
+          },
+          "by_file_s": {
+            "patients": 0.108289,
+            "conditions": 0.297224,
+            "medications": 4.795795,
+            "observations": 12.501706
+          },
+          "reference": {
+            "same_members": true,
+            "same_index_dates": true
+          },
+          "source_sha256": "ae79661d8d7b0d764326437975d5dfbae2eed33c93c1e58db40c14739bd2199d",
+          "store_bytes": 53227520,
+          "threads": 4,
+          "first_count_ms": 41.1594,
+          "rows": {
+            "patients": {
+              "input": 3539,
+              "retained": 3539,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 3539
+            },
+            "conditions": {
+              "input": 35874,
+              "retained": 35874,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 35874
+            },
+            "medications": {
+              "input": 371210,
+              "retained": 371210,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 423290
+            },
+            "observations": {
+              "input": 1480409,
+              "retained": 1464490,
+              "removed": 1249,
+              "rejected": 14670,
+              "facts": 1464490
+            }
+          },
+          "same_as_fresh": {
+            "receipt": true,
+            "membership": true,
+            "history_file": true,
+            "source": true,
+            "row_audit": true
+          }
+        }
+      ],
+      "official": {
+        "status": "released",
+        "count": 66,
+        "definition": "Diabetes at any time \u00b7 First metformin start at age 18+ \u00b7 HbA1c > 5.7 % on a later day",
+        "receipt": "SQ-78F09868"
+      },
+      "renamed_method": {
+        "patients": "hardlink",
+        "conditions": "hardlink",
+        "medications": "hardlink",
+        "observations": "hardlink"
+      },
+      "utility": {
+        "thresholds_first": {
+          "order": [
+            "official",
+            "above_6",
+            "above_7",
+            "above_8",
+            "within_90_days"
+          ],
+          "questions": 5,
+          "threshold_only": 5,
+          "history_aware": 4,
+          "extra_withheld": 1,
+          "retained_fraction": 0.8
+        },
+        "time_first": {
+          "order": [
+            "official",
+            "within_90_days",
+            "above_6",
+            "above_7",
+            "above_8"
+          ],
+          "questions": 5,
+          "threshold_only": 5,
+          "history_aware": 3,
+          "extra_withheld": 2,
+          "retained_fraction": 0.6
+        }
+      },
+      "unchanged_code": false,
+      "scratch_removed": true,
+      "elapsed_s": 72.199165,
+      "process_peak_rss_bytes": 1691910144,
+      "ended_utc": "2026-12-27T15:06:41.596+00:00",
+      "drift_review": "After the development run the on-disk versions of fixtures.py, ledger.py, reference.py and study.py differed from the startup hashes. Exclude these timings from final figures."
+    },
+    {
+      "started_utc": "2026-12-27T15:15:27.655+00:00",
+      "stage": "complete",
+      "status": "passed",
+      "command": "python -m tools.benchmark --data <input> --output <report>",
+      "protocol": {
+        "api": "FastAPI TestClient, serial POST /api/count, nearest rank",
+        "warmups": 5,
+        "timed_calls": 50,
+        "orders": {
+          "thresholds_first": [
+            "official",
+            "above_6",
+            "above_7",
+            "above_8",
+            "within_90_days"
+          ],
+          "time_first": [
+            "official",
+            "within_90_days",
+            "above_6",
+            "above_7",
+            "above_8"
+          ]
+        },
+        "key": "fresh random key, retained across three imports"
+      },
+      "environment": {
+        "python": "3.14.7",
+        "virtualenv": true,
+        "packages": {
+          "duckdb": "1.5.6",
+          "numpy": "2.5.4",
+          "pandas": "3.0.6",
+          "psutil": "7.2.2",
+          "fastapi": "0.143.0",
+          "pydantic": "2.14.1",
+          "starlette": "1.11.2",
+          "httpx": "0.28.1",
+          "anyio": "4.16.0"
+        },
+        "os": [
+          "Windows",
+          "11",
+          "10.0.26300",
+          "AMD64"
+        ],
+        "cpu": "AMD Ryzen 9 5900HX with Radeon Graphics",
+        "cores": 8,
+        "logical_processors": 16,
+        "ram_bytes": 16477028352,
+        "policy": "partition-v1",
+        "minimum": 10,
+        "sha256": {
+          "benchmark.py": "aea1518b15400b8743ee76b83f43919fc1c5cfbbe4a382aff69cc6dcdc7a745f",
+          "requirements-dev.txt": "7e50321e73fbce82420ac910f6aa29ccd42263ad6ecc30e9a5bb4b0bc99ae404",
+          "requirements.txt": "0dbd465a3a735d193050fe66a3626be6eaf77412ae0ae7d6239fe2fb8fce0c7e",
+          "__init__.py": "800259a3e40c943419b1b3e615063d9d1a05070fb2fcb62433ec0c8cdbdb71b9",
+          "__main__.py": "68b76c942e9664b975a04250ef30bad3a49b409589a84f878ded07ee0acfc32d",
+          "api.py": "3877d6a0dcd9c8bb4495c8cf0334a5d9f2ad238fc3ef716525b14131837810ed",
+          "fixtures.py": "db8f47a74aba2b33ae755934c11125c104b3efd2c15c6e3eaaa619035e37f0c4",
+          "ingest.py": "fad1b606c46526db097032d647ec0e475c760243e1249663fec48ec24667c58a",
+          "ledger.py": "285837e8c945107d5a718068cc65ad89629ab3bd24552880e52713368469f781",
+          "normalize.py": "290fd2c8f51c1016f9fa898ccc170bc4e54c6d88a5c1eece5a811e15075133ba",
+          "query.py": "024f9af41c5ab1c71be7e9e365b60f1fa1c8cfc4cf2286f1596e8af455fcdb01",
+          "reference.py": "0f5ee492f3218c0e04d1bcf0c5ab66b42a211aa497ac015c7a0195ae70903990",
+          "study.py": "1ecda6c80b5daf93e4249d7b7b5aa6b5146cd2ed203d4878bed8a01acc24dafe"
+        },
+        "paid_services": 0
+      },
+      "input_bytes": 340933852,
+      "imports": [
+        {
+          "scenario": "fresh",
+          "shifted": true,
+          "resources": {
+            "interval_ms": 50,
+            "samples": 444,
+            "sampled_rss_bytes": 1627533312,
+            "sampled_disk_bytes": 57010748,
+            "final_disk_bytes": 53996125
+          },
+          "prepare_s": 25.855746,
+          "phases_s": {
+            "preflight": 0.227198,
+            "ingest": 20.266935,
+            "reference": 5.026185,
+            "finalize": 0.315017,
+            "total": 25.835336
+          },
+          "by_file_s": {
+            "patients": 0.532168,
+            "conditions": 0.304956,
+            "medications": 4.663347,
+            "observations": 14.471799
+          },
+          "reference": {
+            "same_members": true,
+            "same_index_dates": true
+          },
+          "source_sha256": "ae79661d8d7b0d764326437975d5dfbae2eed33c93c1e58db40c14739bd2199d",
+          "store_bytes": 52703232,
+          "threads": 4,
+          "first_count_ms": 36.8738,
+          "rows": {
+            "patients": {
+              "input": 3539,
+              "retained": 3539,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 3539
+            },
+            "conditions": {
+              "input": 35874,
+              "retained": 35874,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 35874
+            },
+            "medications": {
+              "input": 371210,
+              "retained": 371210,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 423290
+            },
+            "observations": {
+              "input": 1480409,
+              "retained": 1464490,
+              "removed": 1249,
+              "rejected": 14670,
+              "facts": 1464490
+            }
+          },
+          "api": {
+            "official": {
+              "warmup_ms": [
+                32.1999,
+                30.7701,
+                29.9509,
+                28.653,
+                28.1819
+              ],
+              "timed_ms": [
+                29.8766,
+                30.2545,
+                29.7903,
+                28.8979,
+                29.9809,
+                32.0749,
+                27.2982,
+                27.2455,
+                28.1923,
+                27.426,
+                27.485,
+                25.9912,
+                27.7919,
+                28.0812,
+                26.2307,
+                23.5702,
+                27.1165,
+                27.8769,
+                28.8515,
+                26.762,
+                26.4041,
+                27.0758,
+                26.4543,
+                28.1837,
+                28.188,
+                26.0868,
+                26.1829,
+                26.5551,
+                28.8804,
+                27.3247,
+                26.836,
+                26.8722,
+                27.0116,
+                27.8861,
+                28.3459,
+                27.2824,
+                26.0508,
+                26.808,
+                26.4046,
+                26.8719,
+                26.3594,
+                26.6844,
+                28.4419,
+                27.1369,
+                29.3391,
+                30.2009,
+                28.1612,
+                27.0521,
+                27.9939,
+                27.4072
+              ],
+              "p50_ms": 27.2982,
+              "p95_ms": 30.2009,
+              "valid_responses": 55
+            },
+            "diagnosis": {
+              "warmup_ms": [
+                15.1639,
+                12.5199,
+                9.4148,
+                9.76,
+                9.1681
+              ],
+              "timed_ms": [
+                8.9209,
+                9.5666,
+                7.4304,
+                8.7261,
+                7.5496,
+                7.4434,
+                7.5392,
+                7.5771,
+                7.4331,
+                7.3815,
+                8.0671,
+                8.2041,
+                7.8335,
+                7.7181,
+                8.5172,
+                8.4527,
+                8.2661,
+                8.1144,
+                6.9859,
+                7.935,
+                9.2681,
+                8.0439,
+                7.9315,
+                8.7881,
+                7.4558,
+                7.3882,
+                7.1038,
+                9.0404,
+                7.3066,
+                8.4073,
+                7.3364,
+                8.0513,
+                7.943,
+                7.9089,
+                7.7947,
+                7.4425,
+                6.9085,
+                8.1466,
+                6.9135,
+                7.1152,
+                7.5582,
+                7.9471,
+                8.9786,
+                7.158,
+                8.0883,
+                7.1054,
+                8.9006,
+                6.7689,
+                8.1907,
+                6.7857
+              ],
+              "p50_ms": 7.8335,
+              "p95_ms": 9.0404,
+              "valid_responses": 55
+            }
+          }
+        },
+        {
+          "scenario": "renamed",
+          "shifted": true,
+          "resources": {
+            "interval_ms": 50,
+            "samples": 349,
+            "sampled_rss_bytes": 1660551168,
+            "sampled_disk_bytes": 110211333,
+            "final_disk_bytes": 55568989
+          },
+          "prepare_s": 21.899186,
+          "phases_s": {
+            "preflight": 0.210554,
+            "ingest": 18.055269,
+            "reference": 3.339433,
+            "finalize": 0.274798,
+            "total": 21.880055
+          },
+          "by_file_s": {
+            "patients": 0.115752,
+            "conditions": 0.317701,
+            "medications": 5.395023,
+            "observations": 12.006526
+          },
+          "reference": {
+            "same_members": true,
+            "same_index_dates": true
+          },
+          "source_sha256": "ae79661d8d7b0d764326437975d5dfbae2eed33c93c1e58db40c14739bd2199d",
+          "store_bytes": 54276096,
+          "threads": 4,
+          "first_count_ms": 31.7941,
+          "rows": {
+            "patients": {
+              "input": 3539,
+              "retained": 3539,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 3539
+            },
+            "conditions": {
+              "input": 35874,
+              "retained": 35874,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 35874
+            },
+            "medications": {
+              "input": 371210,
+              "retained": 371210,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 423290
+            },
+            "observations": {
+              "input": 1480409,
+              "retained": 1464490,
+              "removed": 1249,
+              "rejected": 14670,
+              "facts": 1464490
+            }
+          },
+          "same_as_fresh": {
+            "receipt": true,
+            "membership": true,
+            "history_file": true,
+            "source": true,
+            "row_audit": true
+          }
+        },
+        {
+          "scenario": "unshifted",
+          "shifted": false,
+          "resources": {
+            "interval_ms": 50,
+            "samples": 368,
+            "sampled_rss_bytes": 1681932288,
+            "sampled_disk_bytes": 112574019,
+            "final_disk_bytes": 54520415
+          },
+          "prepare_s": 23.268203,
+          "phases_s": {
+            "preflight": 0.203051,
+            "ingest": 18.817661,
+            "reference": 3.934074,
+            "finalize": 0.293378,
+            "total": 23.248164
+          },
+          "by_file_s": {
+            "patients": 0.093349,
+            "conditions": 0.288484,
+            "medications": 5.448025,
+            "observations": 12.784211
+          },
+          "reference": {
+            "same_members": true,
+            "same_index_dates": true
+          },
+          "source_sha256": "ae79661d8d7b0d764326437975d5dfbae2eed33c93c1e58db40c14739bd2199d",
+          "store_bytes": 53227520,
+          "threads": 4,
+          "first_count_ms": 35.2405,
+          "rows": {
+            "patients": {
+              "input": 3539,
+              "retained": 3539,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 3539
+            },
+            "conditions": {
+              "input": 35874,
+              "retained": 35874,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 35874
+            },
+            "medications": {
+              "input": 371210,
+              "retained": 371210,
+              "removed": 0,
+              "rejected": 0,
+              "facts": 423290
+            },
+            "observations": {
+              "input": 1480409,
+              "retained": 1464490,
+              "removed": 1249,
+              "rejected": 14670,
+              "facts": 1464490
+            }
+          },
+          "same_as_fresh": {
+            "receipt": true,
+            "membership": true,
+            "history_file": true,
+            "source": true,
+            "row_audit": true
+          }
+        }
+      ],
+      "official": {
+        "status": "released",
+        "count": 66,
+        "definition": "Diabetes at any time \u00b7 First metformin start at age 18+ \u00b7 HbA1c > 5.7 % on a later day",
+        "receipt": "SQ-78F09868"
+      },
+      "renamed_method": {
+        "patients": "hardlink",
+        "conditions": "hardlink",
+        "medications": "hardlink",
+        "observations": "hardlink"
+      },
+      "utility": {
+        "thresholds_first": {
+          "order": [
+            "official",
+            "above_6",
+            "above_7",
+            "above_8",
+            "within_90_days"
+          ],
+          "questions": 5,
+          "threshold_only": 5,
+          "history_aware": 4,
+          "extra_withheld": 1,
+          "retained_fraction": 0.8
+        },
+        "time_first": {
+          "order": [
+            "official",
+            "within_90_days",
+            "above_6",
+            "above_7",
+            "above_8"
+          ],
+          "questions": 5,
+          "threshold_only": 5,
+          "history_aware": 3,
+          "extra_withheld": 2,
+          "retained_fraction": 0.6
+        }
+      },
+      "unchanged_code": true,
+      "scratch_removed": true,
+      "elapsed_s": 74.472035,
+      "process_peak_rss_bytes": 1683185664,
+      "ended_utc": "2026-12-27T15:16:42.131+00:00"
+    }
+  ]
+}

@@ -1,0 +1,1217 @@
+{
+  "completed": "2026-12-27T15:17:31.889236+00:00",
+  "seconds": 37.7004,
+  "full": true,
+  "exit_code": 0,
+  "collected": 71,
+  "failed": 0,
+  "results": [
+    {
+      "name": "tests/test_api.py::test_p03_reject_unsafe_language_before_evaluation",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.629478
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.074121
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.004471
+        }
+      }
+    },
+    {
+      "name": "tests/test_api.py::test_p04_p07_repeat_alternate_session_and_demo",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.196389
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.295154
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.003851
+        }
+      }
+    },
+    {
+      "name": "tests/test_api.py::test_p08_no_export_or_cross_site",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.19211
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.050251
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.00388
+        }
+      }
+    },
+    {
+      "name": "tests/test_api.py::test_p08_sanitized_unavailable",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.191516
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.014885
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.004193
+        }
+      }
+    },
+    {
+      "name": "tests/test_api.py::test_p09_all_predicates_same_gate",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.212081
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.077604
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.003993
+        }
+      }
+    },
+    {
+      "name": "tests/test_api.py::test_uncertain_drug_only_blocks_affected_question",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007704
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.196925
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000276
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I01_I02_P01_stable_references_no_source_export",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006273
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.309909
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000209
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I03_no_partial_generation",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.016684
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.151398
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.004028
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I03_no_partial_generation",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.018142
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.149593
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.00326
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I03_no_partial_generation",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.015736
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.149752
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.004972
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I03_no_partial_generation",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.016621
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.164043
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.003313
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I03_no_partial_generation",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.015896
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.162472
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.003085
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I03_no_partial_generation",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.015782
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.151618
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.006912
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I03_no_partial_generation",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.015474
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.155233
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.003209
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I03_no_partial_generation",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.01604
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.150058
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.003215
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I04_I05_multiline_duplicate_and_two_errors",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.015574
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.102195
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.00466
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I06_ambiguous_people_do_not_multiply_children",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.016062
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.112825
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.002869
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_I07_I08_unknown_person_and_blank_optional_fields",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.015928
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.106198
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.002898
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_N01_N03_N06_decimal_unit_and_type_policy",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.015486
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.102076
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.002813
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_N02_all_shifted_days_and_pre_shift_age",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.015833
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.101288
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.004568
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_N04_N05_mapped_ingredients_and_uncertain_start",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.0158
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.112585
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.002766
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_N02_overflow_cannot_publish",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.015142
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.029337
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.002597
+        }
+      }
+    },
+    {
+      "name": "tests/test_ingest.py::test_mapping_invariants",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000127
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.000872
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000138
+        }
+      }
+    },
+    {
+      "name": "tests/test_interval.py::test_interval_boundary_and_release_history",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007174
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.22739
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000245
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p01_separate_domains_and_secrets",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000126
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.000163
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000207
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001679
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011574
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000202
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001745
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011288
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000192
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001501
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011428
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000193
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00182
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.014751
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000199
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001545
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.017217
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000206
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001685
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.01358
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000239
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001543
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011357
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000236
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001776
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011569
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000236
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001705
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011256
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000243
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p04_refusal_does_not_change_history",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001783
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.019083
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000194
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p05_pairwise_is_insufficient",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001544
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.01908
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000241
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p06_concurrent_independent_connections",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001738
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.0395
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000226
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p07_failed_commit_rolls_back",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001599
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.017305
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000262
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p07_missing_damaged_overlapping_and_wrong_key",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.002209
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.018645
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000235
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_index_loss_does_not_enable_fresh_history",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001661
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.016048
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000248
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_partition_matches_membership_vectors",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000173
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.111914
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000187
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_independent_product_controls",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000133
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.001567
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000134
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_uncertain_first_start_blocks_related_questions_only",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007677
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.187587
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000265
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_uncertain_first_start_blocks_related_questions_only",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006969
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.184461
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.00027
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_uncertain_first_start_blocks_related_questions_only",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.008346
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.18164
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000253
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_uncertain_first_start_blocks_related_questions_only",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007827
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.186216
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.00027
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_uncertain_first_start_blocks_related_questions_only",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007377
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.194195
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.00023
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_uncertain_first_start_blocks_related_questions_only",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007186
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.210031
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000268
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_uncertain_first_start_blocks_related_questions_only",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.009567
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.229081
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000299
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_reordered_mixed_case_headers_work_end_to_end",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.010118
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.507295
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000254
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_demo_uses_only_layout_and_calendar_seed",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.009834
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.265227
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000221
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_offset_precision_and_zero_padding_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.006984
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.205814
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000262
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_unexplained_reference_disagreement_is_fatal",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007758
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.178154
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000308
+        }
+      }
+    },
+    {
+      "name": "tests/test_reference.py::test_unexplained_reference_disagreement_is_fatal",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007048
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.168928
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000295
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_C01_eighteenth_birthday",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.011976
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.150804
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000253
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_C02_first_ever_before_age_filter_even_if_refill_appears_first",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.012902
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.30842
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000311
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_C03_diagnosis_on_any_day_but_only_exact_code",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.013879
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.149545
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000266
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_C04_threshold_and_existential_lab",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.013146
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.158532
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000317
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_C05_calendar_as_written_and_bounded_window",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.013421
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.307261
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000245
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_C06_join_multiplicity",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.012972
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.158368
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000274
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_C07_moving_only_qualifying_lab_changes_membership",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.014041
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.288413
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000251
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_C08_shuffle_and_exact_duplicates",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.010965
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.306981
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000223
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_C09_shift_dates_preserves_membership_and_intervals",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.012674
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.436914
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000265
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_derived_faults_and_no_source_overwrite",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.010416
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.121483
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000257
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_C07_equal_totals_do_not_prove_equal_membership",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.011187
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.246126
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000256
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_varied_event_histories_with_known_eligibility",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.002728
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.241345
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000211
+        }
+      }
+    },
+    {
+      "name": "tests/test_semantics.py::test_official_source_differential",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.002291
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 22.15483
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000288
+        }
+      }
+    },
+    {
+      "name": "tests/test_workflow.py::test_i01_p01_p07_rename_restart_and_key_loss",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.008261
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.386828
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000211
+        }
+      }
+    },
+    {
+      "name": "tests/test_workflow.py::test_i02_replacement_population",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00718
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.568336
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000191
+        }
+      }
+    },
+    {
+      "name": "tests/test_workflow.py::test_moving_source_and_reference_mismatch",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007239
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.298538
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000226
+        }
+      }
+    },
+    {
+      "name": "tests/test_workflow.py::test_i03_cli_sanitized_stale_result",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.007016
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 2.677835
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000449
+        }
+      }
+    }
+  ]
+}

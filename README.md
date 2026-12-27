@@ -1,0 +1,61 @@
+# Second Query
+
+**66 distinct patients qualified** in the Dumroo synthetic dataset. A second implementation read the four source files directly and matched every qualifying person and every first metformin date. The application computes the answer from the folder you give it.
+
+[Watch the 81-second demo](deliverables/Second-Query.mp4) · [Read the one-page proposal](deliverables/Second-Query.pdf) · [Measured results](docs/results.md) · [Benchmark JSON](reports/benchmark.json)
+
+![Local workbench showing the study criteria and released count](deliverables/Study.png)
+
+## Run it
+
+Use 64-bit Python 3.12–3.14 in a new virtual environment. The measured environment was Python 3.14 on Windows. Get the linked synthetic dataset from page one of the [Dumroo clinical brief](https://xazzsjczyjrggfokgowy.supabase.co/functions/v1/hackathon-materials/brief/f97537e1f7d63eb1a56983e4d5ef1ead9032ec2a12f1e899573f42f5e2d1dbee.pdf?name=Dumroo-Hackathon-3-Clinical-Data-Platform). Extract it locally. Keep the CSVs outside version control.
+
+```sh
+python -m venv .venv
+```
+
+Activate with `.venv\Scripts\Activate.ps1` on PowerShell or `source .venv/bin/activate` on macOS and Linux. Install once with `python -m pip install -r requirements.txt`. From the project root run the entire pipeline with one command.
+
+```sh
+python -m secondquery --data "path/to/coherent-clinical-data-csv"
+```
+
+Point `--data` at the folder containing `patients.csv`, `conditions.csv`, `medications.csv` and `observations.csv`. After the study checks finish, open [127.0.0.1:8765](http://127.0.0.1:8765). No network service, model, account, API key or database setup is required for execution. The local operator controls the files. Researchers use the browser. Use synthetic records only.
+
+- For a terminal-only run, append `--no-serve --demo`. The command prints the study receipt and executes the isolated bad-input tests.
+- To compare against unshifted dates, stop the server and rerun with `--no-shift`. The study uses the same release history.
+- To try new patients, stop the server, change `--data` and rerun. Every run reads the files again. New, disjoint patient keys can share the workspace. A changed dataset overlapping a prior population requires operator review. This prevents silent resets between related snapshots.
+- The operator's `.secondquery/` holds the key, history, private audit and clinical store. Never distribute this directory, serve it, or discard it to retry a denied query. Use one operator and one workspace per study. Choose `--port` if the local port is occupied.
+
+## What counts
+
+The study requires diagnosis **44054006** on any date. Find the earliest metformin-containing prescription first, then check whether the patient was at least 18 on that date. A refill after the eighteenth birthday cannot rescue an earlier start. At least one HbA1c observation **4548-4** in percent must exceed **5.7** on a later calendar day as written. Exactly 5.7 and later hours of the start day both fail. A later normal result leaves an earlier qualifying result valid.
+
+The local store reconciled **1,891,032 rows**. It kept all 3,539 patient records, 35,874 diagnoses and 371,210 medication rows. Of 1,480,409 observations, it kept 1,464,490, removed 1,249 exact repeats and quarantined 14,670 incompatible units. Each rejected row has a private reason. See the [mapping and audit policy](docs/ingest.md).
+
+## Try to isolate someone
+
+Select **Privacy lab** and choose **Begin test**, **Check follow-up**, then **Check wider split**. This uses a controlled population derived from the supplied file templates. Its release history is separate. The lab also tries a wrong unit, April 31, a missing patient reference and an identifying field.
+
+![The isolated lab shows a permitted answer, a withheld answer, a useful alternative and four rejected inputs](deliverables/Privacy-Lab.png)
+
+A floor of 10 alone allows subtraction between nearly identical groups. Second Query tests every intersection and complement created by prior releases. In this demonstration it returns **20**, withholds the close follow-up, then returns **10**. A useful answer can still be refused, and a refusal can give clues. [Read the rule, limitations and API](docs/release-policy.md).
+
+## Verify or extend it
+
+```sh
+python -m pip install -r requirements-dev.txt
+```
+
+Set `SQ_DATA` to the extracted folder, `SQ_FULL_TEST` to `1` and `SQ_REPORT` to `.private/tests.json`. Use `$env:SQ_DATA="..."` in PowerShell or `export SQ_DATA="..."` in a POSIX shell. Then run the following from the root.
+
+```sh
+python -m pytest -q
+python -m tools.benchmark --data "path/to/coherent-clinical-data-csv" --output .private/benchmark.json
+```
+
+Missing data skips the tests that need the source. Check the skip count. The benchmark runs three complete imports and two query orders on test populations. With the server running and Chrome installed, `python -m tools.browser_test --channel chrome` checks desktop and mobile layouts. [Benchmark methodology](docs/benchmarks.md) · [Tests](reports/tests.json) · [Browser results](reports/browser.json) · [AI decisions and limitations](docs/engineering.md).
+
+## Credits
+
+Built for Dumroo Hackathon 2026, Problem 3. The [MITRE Coherent Data Set](https://registry.opendata.aws/synthea-coherent-data/) by Walonoski et al. is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Dumroo supplied the synthetic subset. We normalize events, replace identifiers, shift dates, derive controlled test cases and present approved aggregates. No records are distributed. Instrument Sans and IBM Plex Mono ship locally with their [font licenses](secondquery/static/fonts/).

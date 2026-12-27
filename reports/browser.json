@@ -1,0 +1,176 @@
+{
+  "started": "2026-12-27T20:42:45.568496+05:30",
+  "scope": "Local study preset and isolated lab, Playwright Chromium emulation",
+  "channel": "chrome",
+  "events": [
+    {
+      "viewport": "desktop",
+      "test": "default automatic study release matches API",
+      "passed": true,
+      "navigation_to_result_ms": 312.14
+    },
+    {
+      "viewport": "desktop",
+      "test": "same-origin policy",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "study checks",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "local fonts",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "study width",
+      "passed": true,
+      "pixels": [
+        1440,
+        900
+      ],
+      "screenshot": "study-desktop.png"
+    },
+    {
+      "viewport": "desktop",
+      "test": "protocol close button",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "protocol Escape",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "isolated test step 1 released",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "isolated test step 2 withheld",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "isolated test step 3 released",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "withholding and fault checks",
+      "passed": true,
+      "three_lab_interactions_ms": 369.69
+    },
+    {
+      "viewport": "desktop",
+      "test": "lab width",
+      "passed": true,
+      "pixels": [
+        1440,
+        900
+      ],
+      "screenshot": "lab-desktop.png"
+    },
+    {
+      "viewport": "desktop",
+      "test": "unchanged receipt after lab",
+      "passed": true
+    },
+    {
+      "viewport": "desktop",
+      "test": "only default question and isolated lab, no browser errors",
+      "passed": true,
+      "browser_errors": []
+    },
+    {
+      "viewport": "mobile",
+      "test": "default automatic study release matches API",
+      "passed": true,
+      "navigation_to_result_ms": 149.73
+    },
+    {
+      "viewport": "mobile",
+      "test": "same-origin policy",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "study checks",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "local fonts",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "study width",
+      "passed": true,
+      "pixels": [
+        390,
+        844
+      ],
+      "screenshot": "study-mobile.png"
+    },
+    {
+      "viewport": "mobile",
+      "test": "protocol close button",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "protocol Escape",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "isolated test step 1 released",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "isolated test step 2 withheld",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "isolated test step 3 released",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "withholding and fault checks",
+      "passed": true,
+      "three_lab_interactions_ms": 382.71
+    },
+    {
+      "viewport": "mobile",
+      "test": "lab width",
+      "passed": true,
+      "pixels": [
+        390,
+        844
+      ],
+      "screenshot": "lab-mobile.png"
+    },
+    {
+      "viewport": "mobile",
+      "test": "unchanged receipt after lab",
+      "passed": true
+    },
+    {
+      "viewport": "mobile",
+      "test": "only default question and isolated lab, no browser errors",
+      "passed": true,
+      "browser_errors": []
+    }
+  ],
+  "passed": true,
+  "version": "159.0.8154.113",
+  "finished": "2026-12-27T20:42:48.764527+05:30"
+}

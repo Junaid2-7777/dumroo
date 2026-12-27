@@ -1,0 +1,267 @@
+{
+  "events": [
+    {
+      "time": "2026-12-27T20:31:51.726232+05:30",
+      "event": "PDF environment",
+      "passed": true,
+      "modules": {
+        "reportlab": true,
+        "fontTools": true,
+        "brotli": true,
+        "pypdf": true,
+        "pdfplumber": true,
+        "fitz": true
+      },
+      "poppler": true
+    },
+    {
+      "time": "2026-12-27T20:31:52.144620+05:30",
+      "event": "Read official brief",
+      "passed": true,
+      "pages": 2
+    },
+    {
+      "time": "2026-12-27T20:32:37.948047+05:30",
+      "event": "Runtime packages identified",
+      "passed": true,
+      "python": "3.14.7",
+      "dependencies": {
+        "reportlab": "5.0.1",
+        "pypdf": "6.20.1",
+        "fonttools": "4.66.1",
+        "brotli": "1.2.1"
+      }
+    },
+    {
+      "time": "2026-12-27T20:32:42.499053+05:30",
+      "event": "Strict CSV pass counts agree with the brief's public counts",
+      "passed": true,
+      "rows": {
+        "patients": 3539,
+        "conditions": 35874,
+        "medications": 371210,
+        "observations": 1480409
+      },
+      "total": 1891032,
+      "seconds": 4.55
+    },
+    {
+      "time": "2026-12-27T20:32:42.500393+05:30",
+      "event": "Published study answer and reference matching",
+      "passed": true,
+      "released": 66,
+      "reference": {
+        "same_members": true,
+        "same_index_dates": true
+      }
+    },
+    {
+      "time": "2026-12-27T20:32:42.501073+05:30",
+      "event": "Demo sequence and four input checks",
+      "passed": true,
+      "states": [
+        "released",
+        "withheld",
+        "released"
+      ]
+    },
+    {
+      "time": "2026-12-27T20:35:13.622303+05:30",
+      "event": "ReportLab one-page generation",
+      "passed": true,
+      "source": "verified early study",
+      "seconds": 1.261,
+      "bytes": 36864,
+      "sha256": "17c2c7dfce8d3e21a2781221fd349a1d0f649037ec42afa6d27c9802ce1d26f2"
+    },
+    {
+      "time": "2026-12-27T20:35:14.038169+05:30",
+      "event": "Poppler 140 dpi render",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "time": "2026-12-27T20:35:41.294590+05:30",
+      "event": "ReportLab one-page generation",
+      "passed": true,
+      "source": "verified early study",
+      "seconds": 1.751,
+      "bytes": 36906,
+      "sha256": "0ad19cf3e5af68c2b7359720a04573d1b08c67ab58221c966e1d023e5685c3f0"
+    },
+    {
+      "time": "2026-12-27T20:35:41.632284+05:30",
+      "event": "Poppler 140 dpi render",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "time": "2026-12-27T20:36:46.878196+05:30",
+      "event": "Ruff format for proposal generator",
+      "passed": true,
+      "result": "1 file reformatted\n"
+    },
+    {
+      "time": "2026-12-27T20:36:46.996675+05:30",
+      "event": "Ruff check for proposal generator",
+      "passed": true,
+      "result": "All checks passed!\n"
+    },
+    {
+      "time": "2026-12-27T20:36:52.979698+05:30",
+      "event": "ReportLab one-page generation",
+      "passed": true,
+      "source": "verified benchmark",
+      "seconds": 1.213,
+      "bytes": 36924,
+      "sha256": "80d32f4f4d45c163208bf128b518035d25a74d568f7985b19ca65d22c2a4122c"
+    },
+    {
+      "time": "2026-12-27T20:36:53.331320+05:30",
+      "event": "Poppler 140 dpi render",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "time": "2026-12-27T20:37:06.003973+05:30",
+      "event": "Reflow trial for right-hand design column",
+      "passed": true,
+      "lines": 6,
+      "last_line_words": 2
+    },
+    {
+      "time": "2026-12-27T20:37:06.004908+05:30",
+      "event": "Reflow trial for right-hand design column",
+      "passed": true,
+      "lines": 6,
+      "last_line_words": 1
+    },
+    {
+      "time": "2026-12-27T20:37:24.869822+05:30",
+      "event": "ReportLab one-page generation",
+      "passed": true,
+      "source": "verified benchmark",
+      "seconds": 1.651,
+      "bytes": 36937,
+      "sha256": "9833993d9a9829ae01172e1bd88e6965de565baacbc42025b4281d720fb57514"
+    },
+    {
+      "time": "2026-12-27T20:37:25.235685+05:30",
+      "event": "Poppler 140 dpi render",
+      "passed": true,
+      "error": ""
+    },
+    {
+      "time": "2026-12-27T20:37:48.292307+05:30",
+      "event": "python -m ruff format --check tools/proposal.py",
+      "passed": true,
+      "exit": 0
+    },
+    {
+      "time": "2026-12-27T20:37:48.395752+05:30",
+      "event": "python -m ruff check tools/proposal.py",
+      "passed": true,
+      "exit": 0
+    },
+    {
+      "time": "2026-12-27T20:37:49.688603+05:30",
+      "event": "python -m tools.proposal",
+      "passed": true,
+      "exit": 0
+    },
+    {
+      "time": "2026-12-27T20:37:49.706539+05:30",
+      "event": "Repeat build byte-identical",
+      "passed": true,
+      "sha256": "9833993d9a9829ae01172e1bd88e6965de565baacbc42025b4281d720fb57514"
+    },
+    {
+      "time": "2026-12-27T20:37:49.708035+05:30",
+      "event": "One unencrypted A4 page",
+      "passed": true,
+      "pages": 1,
+      "size_pt": [
+        595.2756,
+        841.8898
+      ]
+    },
+    {
+      "time": "2026-12-27T20:37:49.711143+05:30",
+      "event": "Three embedded local font faces",
+      "passed": true,
+      "embedded": [
+        "/AAAAAA+InstrumentSans-Bold",
+        "/AAAAAA+IBMPlexMono-Medium",
+        "/AAAAAA+InstrumentSans-Text"
+      ]
+    },
+    {
+      "time": "2026-12-27T20:37:49.712481+05:30",
+      "event": "Only three public source and license links, no forms or attachments",
+      "passed": true,
+      "domains": [
+        "registry.opendata.aws",
+        "creativecommons.org",
+        "docs.opensafely.org"
+      ]
+    },
+    {
+      "time": "2026-12-27T20:37:49.750308+05:30",
+      "event": "Result, evidence, design, origin, limits, omissions, AI corrections and source text",
+      "passed": true,
+      "missing": [],
+      "words": 418
+    },
+    {
+      "time": "2026-12-27T20:37:49.752202+05:30",
+      "event": "No email, raw IDs, embedded credentials, local paths or broken glyphs in text/metadata",
+      "passed": true
+    },
+    {
+      "time": "2026-12-27T20:37:49.865992+05:30",
+      "event": "Printable text bounds and font sizes",
+      "passed": true,
+      "bounds": [
+        34.0,
+        27.8,
+        561.3,
+        812.3
+      ],
+      "minimum_size_pt": 8.4
+    },
+    {
+      "time": "2026-12-27T20:37:50.228964+05:30",
+      "event": "Latest PDF rasterized for final visual review",
+      "passed": true,
+      "sha256": "9833993d9a9829ae01172e1bd88e6965de565baacbc42025b4281d720fb57514",
+      "dpi": 140
+    },
+    {
+      "time": "2026-12-27T20:37:57.668837+05:30",
+      "event": "Poppler render at 108 dpi to review the full page at reading scale",
+      "passed": true,
+      "dpi": 108
+    },
+    {
+      "time": "2026-12-27T20:38:14.994228+05:30",
+      "event": "Visual QA of the finished page",
+      "passed": true,
+      "reviews": [
+        "Reviewed each Poppler rendering. Reflowed the right-hand column, refined the study explanation and gave the result label extra spacing.",
+        "Final 140 and 108 dpi views show separated columns, unobstructed header, clear lab outcomes, readable source links and no broken characters or clipped text."
+      ],
+      "sha256": "9833993d9a9829ae01172e1bd88e6965de565baacbc42025b4281d720fb57514"
+    },
+    {
+      "time": "2026-12-27T20:38:15.002246+05:30",
+      "event": "AI log cross-check against initial and corrected CSV probes",
+      "passed": true
+    },
+    {
+      "time": "2026-12-27T20:38:15.007947+05:30",
+      "event": "Removed temporary draft renders, retained private integrated screenshots",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,316 @@
+{
+  "completed": "2026-12-27T15:11:13.793396+00:00",
+  "seconds": 1.9053,
+  "full": false,
+  "exit_code": 0,
+  "collected": 18,
+  "failed": 0,
+  "results": [
+    {
+      "name": "tests/test_interval.py::test_interval_boundary_and_release_history",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.015586
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.957103
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000278
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p01_separate_domains_and_secrets",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00017
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.000173
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000208
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001589
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.01448
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000205
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001538
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011513
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.00023
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001488
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011123
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000194
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001484
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.01387
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000223
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001516
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.013953
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000247
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001519
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.014639
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000217
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001794
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011825
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000238
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001566
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011348
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000184
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p02_boundaries",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.00153
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.011581
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000205
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p04_refusal_does_not_change_history",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001492
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.019137
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000223
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p05_pairwise_is_insufficient",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001463
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.019633
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000206
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p06_concurrent_independent_connections",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001522
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.047858
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000198
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p07_failed_commit_rolls_back",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001555
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.016036
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000226
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_p07_missing_damaged_overlapping_and_wrong_key",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001645
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.022142
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000192
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_index_loss_does_not_enable_fresh_history",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.001507
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.016498
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000235
+        }
+      }
+    },
+    {
+      "name": "tests/test_privacy.py::test_partition_matches_membership_vectors",
+      "stages": {
+        "setup": {
+          "outcome": "passed",
+          "seconds": 0.000142
+        },
+        "call": {
+          "outcome": "passed",
+          "seconds": 0.102999
+        },
+        "teardown": {
+          "outcome": "passed",
+          "seconds": 0.000325
+        }
+      }
+    }
+  ]
+}
