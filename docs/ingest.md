@@ -1,0 +1,68 @@
+# What happened to each row?
+
+Use this guide to explain an import to a judge. The source files, database, operator report, row ordinals and any exact quality counts stay private. The researcher sees only the response from the count gate. Pseudonymization leaves the operator with sensitive data.
+
+## File contract
+
+[The importer](../secondquery/ingest.py) takes a fresh DuckDB connection, a folder and the local study secret. It expects the four UTF-8 CSVs in that folder. A byte-order mark, reordered columns, additional columns, quoted commas and embedded newlines in data fields are supported. Headers occupy one physical line. Header matching ignores case and outer whitespace.
+
+| File | Required columns | Optional references |
+| --- | --- | --- |
+| patients.csv | Id, BIRTHDATE, DEATHDATE | None |
+| conditions.csv | PATIENT, CODE, START, STOP | ENCOUNTER |
+| medications.csv | PATIENT, CODE, DESCRIPTION, START, STOP | ENCOUNTER, PAYER |
+| observations.csv | PATIENT, CODE, DATE, VALUE, TYPE, UNITS | ENCOUNTER |
+
+A required column can contain a missing value. The policy below determines whether the row is usable. Empty or duplicate column names, missing columns, malformed quoting, blank records, unexpected field counts and disagreements between the strict Python CSV reader and DuckDB on record count abort the transaction. The separate streaming pass catches malformed final quotes and blank records that a database scan alone can skip. DuckDB reads text with a single ordered CSV reader. No data-derived header, label or identifier is interpolated into SQL. The folder should remain unchanged during import.
+
+## Reconciliation
+
+Each row has one one-based logical record number after the header. Hashing all original parsed fields shortlists possible duplicates. Full field equality determines a match before trimming or normalizing. Differences in encounter, time or discarded fields preserve both records. Differences in equivalent CSV quoting alone do not.
+
+| Outcome | Rule |
+| --- | --- |
+| Rejected | Any rejection rule applies, even on an otherwise identical repeat. Save all applicable rejection codes in the private audit table. |
+| Removed | The row is valid and exactly repeats an earlier row. Save the first ordinal as its representative. |
+| Retained | The row is valid and is the first instance. Materialize its fact or facts. |
+
+For each file the importer checks `input = retained + removed + rejected`. It also checks the fact count against retained records, counting distinct source ordinals for medications. A two-ingredient product creates two facts from one retained row. The private `audit` table stores the file role, source ordinal, disposition, representative ordinal and rejection or duplicate reasons. No raw reject values are written.
+
+The JSON report gives source counts, fact counts, stage times and rule hits. Hits can overlap. For example, a malformed observation can have both `invalid_date` and `wrong_unit`. Transformation and missing-field counters cover the input including later rejects or repeats. The `exact_duplicate` counter covers removals only. A balanced file can contain rejected rows. A count describes accepted records.
+
+## Identity and time
+
+- Strip outer spaces on keys and preserve case. Reject a missing key, missing or invalid birth date, or different patient records with one key. Reject children without exactly one retained parent. A unique index enforces distinct patient references.
+- Replace person, encounter and payer IDs using the full HMAC-SHA-256 digest under separate domains. Derive independent synthetic name and address references from the person key. Drop direct identifiers, free text and unused demographics. Replace text categories with keyed references in a separate domain.
+- Raw strings exist in process memory, including temporary tables. Disable DuckDB temporary disk spill and fail the import under memory pressure. Clear the per-run reference cache and remove the two functions that hold the secret. The database and OS still need local access controls. This process cannot protect a compromised host or prevent OS paging.
+- Accept a valid calendar date in `YYYY-MM-DD` form, or a full date-time with seconds, optional fractional seconds and optional UTC designator or numeric offset. Use the day as printed. Ignore the clock and offset after validating them. For example, an observation at 23:30 followed by one at 00:30 the following day belongs to two distinct calendar days even when their UTC day matches.
+- Quarantine invalid required dates and drug starts before birth. Preserve a blank diagnosis start as unknown for an any-date diagnosis. Reject an impossible nonblank diagnosis start. Accept blank stops, death, payer and encounter fields as unknown. Record malformed stops, stops earlier than the known start and invalid death dates separately and null those fields. Reason columns are outside the query model.
+- Calculate completed years at each drug start using the original dates. A leap-day birth advances a year on March 1 in non-leap years. By default a separate keyed digest selects one nonzero displacement of up to 182 days in either direction for each patient. Shift birth, death, every start and stop and every observation by that displacement. Abort on calendar overflow. Within-person order and intervals survive. Calendar comparisons between people and ages recomputed from shifted dates would be misleading.
+
+## Clinical vocabulary
+
+[The terminology policy](../secondquery/normalize.py) covers the supplied product and observation concepts. It contains no people or expected cohort totals. It is a small vocabulary for the challenge. It does not provide clinical guidance.
+
+**Medications.** Keep the product code and emit one lower-case term per recognized ingredient. Normalize case and whitespace. Match whole terms, allow recognized brands and ignore dosage forms, strengths and salt suffixes. Keep dose denominators such as `MG/ML` together when separating components. Pack names map to their active treatment ingredients. A known code with a blank description is counted as `code_only`. A recognized ingredient set matching the product counts as `reviewed_product`. For an unseen numeric product, an explicit recognized name in each delimited component allows an audited `generic_fallback`. Conflicts or incomplete combinations are rejected. A rejected drug record linked to a known patient puts all identifiable ingredients in `uncertain_drugs` so the release gate can withhold affected questions. A later refill cannot establish an uncertain first start.
+
+This is a bounded dictionary. A completely unrecognized product is quarantined. It has no known ingredient to flag and does not disable unrelated questions. This means an unfamiliar brand could conceal an earlier exposure. The parser cannot disambiguate arbitrary narrative text. Review new descriptions and unknown product counts before interpreting a new study. A prescription record does not prove administration.
+
+Examples of brand cross-checks include the DailyMed labels for [Estrostep Fe](https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setid=9d22f708-09bb-41e1-97d3-ddf591cb3f94#page=1), [Natazia](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02c91fba-9c47-43ef-ac78-e82369798834), [Seasonique](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76f677b5-48f0-4fda-90c5-34756d7ea87b), [Yaz](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=065f33e4-b587-4e66-b896-ca9ab7b7c876), [NuvaRing](https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=7e6f14df-1ce5-43fa-ad21-90bc4d74bc6c&type=display), [Kyleena](https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=KYLEENA&setid=2e07c155-21e1-4781-9633-ce8bddd47080#page=5) and [Verzenio](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be4bc0de-0fdc-4d46-8d25-be43c79e6a06), together with the [Norinyl 1+50 RxNorm concept](https://ndclist.com/rxnorm/rxcui/749882). The importer performs no network lookups.
+
+**Observations.** Require a reviewed code, matching type and nonempty value. Each accepted numeric code has one canonical unit. Numeric input accepts a signed plain decimal with up to ten fractional places fitting `DECIMAL(24,10)`. Reject nonfinite values, scientific notation, comparators, excess precision and overflow. Text remains categorical even when it looks numeric and may have a blank unit. No unit is inferred from prevalence.
+
+| Code | Decision |
+| --- | --- |
+| 4548-4 | Accept percent only. A missing numeric unit or a mass concentration is rejected. |
+| 10834-0 | Accept g/L directly and convert g/dL to g/L by multiplying by ten. |
+| 3024-7 | Normalize the specific spelling ng/dl to ng/dL. |
+| 33914-3 | Require the reviewed body-area-indexed unit. Quarantine plain mL/min. |
+| 1742-6, 1920-8, 6768-6 | Accept U/L. Quarantine the unreviewed `[iU]/L` variant. |
+| Other numeric codes | Require exact agreement with the per-code table after trimming. |
+
+## Verification
+
+Before publication, [the independent reference](../secondquery/reference.py) reads the CSVs again using Python, compares the exact qualifying set and compares first metformin dates for every accepted exposure, including starts before age 18. It recognizes the same header variations, limits UTC offsets to 14 hours in either direction, and checks decimal magnitude after removing leading zeroes. It independently excludes starts before birth, malformed codes and conflicting products. A separately maintained list of non-metformin study codes and recognized partner terms prevents a conflicting product name from overriding a known code. When extending the clinical vocabulary, review this list independently and rerun [the reference checks](../tests/test_reference.py).
+
+Agreement on accepted rows cannot authorize a release. An unresolved earlier prescription can leave a valid refill as the first *accepted* date while the release guard still withholds metformin results. Unrelated questions remain available. Any unexplained difference in members or first dates aborts publication, even with equal counts. The demonstration inherits source column names, order and a usable calendar year. Its medication description is fixed clinical vocabulary so an ambiguous source label cannot enter the demonstration data.
+
+[The ingestion tests](../tests/test_ingest.py) exercise changed paths, reordered records, pseudonyms across domains, malformed input and rollback, duplicate lineage, conflicting people, shifted dates and overflow, precision, unit handling and combinations. Tests use only private variants derived from the supplied CSVs. Set `SQ_DATA` to the source folder when it is outside the expected private location. The tests skip data-dependent cases if the folder is unavailable. The complete study comparison is separate in [the semantics tests](../tests/test_semantics.py).

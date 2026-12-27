@@ -1,0 +1,20 @@
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+duckdb==1.5.6
+fastapi==0.143.0
+h11==0.16.0
+idna==3.22
+numpy==2.5.4
+opentelemetry-api==1.46.2
+pandas==3.0.6
+pydantic-core==2.50.1
+pydantic==2.14.1
+python-dateutil==2.9.0.post0
+six==1.17.0
+starlette==1.11.2
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.5 ; sys_platform == 'win32'
+uvicorn==0.54.0

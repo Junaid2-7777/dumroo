@@ -1,0 +1,36 @@
+# Local-only source packs and potentially sensitive material
+event/originals/
+.private/
+.env
+.env.*
+*.csv
+*.csv.*
+*.zip
+*.parquet
+*.duckdb*
+*.sqlite*
+*.db
+*.log
+*.har
+*.pem
+*.key
+*.pfx
+*.jsonl
+tmp/
+__pycache__/
+
+# Environment, derived state and local diagnostics
+.venv*/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.egg-info/
+.coverage*
+build/
+dist/
+.secondquery/
+*.sqlite3*
+*.mp4
+*.webm
+*.woff2.tmp
+*.tmp
